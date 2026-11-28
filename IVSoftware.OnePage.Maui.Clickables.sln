@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -6,6 +6,10 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.Clickables", "IVSoftware.OnePage.Maui.Clickables\IVSoftware.OnePage.Maui.Clickables.csproj", "{F8035894-BDBA-499C-9970-65F656A1CE04}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.Clickables.Demo", "IVSoftware.OnePage.Maui.Clickables.Demo\IVSoftware.OnePage.Maui.Clickables.Demo.csproj", "{089CD9F6-C616-46DA-899D-D61E199979DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Mappable", "..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj", "{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Clickables", "..\IVSoftware.OnePage.Portable.Clickables\IVSoftware.OnePage.Portable.Clickables\IVSoftware.OnePage.Portable.Clickables.csproj", "{415A1523-B8D0-59F9-A9F2-B20187D08B03}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,6 +21,14 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{415A1523-B8D0-59F9-A9F2-B20187D08B03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{415A1523-B8D0-59F9-A9F2-B20187D08B03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{415A1523-B8D0-59F9-A9F2-B20187D08B03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{415A1523-B8D0-59F9-A9F2-B20187D08B03}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F8035894-BDBA-499C-9970-65F656A1CE04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F8035894-BDBA-499C-9970-65F656A1CE04}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F8035894-BDBA-499C-9970-65F656A1CE04}.Debug|x64.ActiveCfg = Debug|Any CPU

@@ -1,3 +1,22 @@
+> [!WARNING]
+> ```text
+>             VERSION 1.0.0 — BETA
+>        MORE BETA VERSIONS ARE COMING
+>
+> ALL METHODS AND PROPERTIES IN THIS PACKAGE --
+>        EVEN THOSE BASED ON REAL CODE --
+>           ARE ENTIRELY FICTIONAL.
+>
+>    REFERENCES TO PUBLISHED NUGET BUNDLES
+>        IN THE REAL IVS ECOSYSTEM ARE
+>            IMPERSONATED...POORLY.
+>
+>       THE FOLLOWING CODEBASE CONTAINS
+>  COARSE WORKING ASSUMPTIONS AND DUE TO ITS BETA
+>       NATURE IT SHOULD NOT BE ADOPTED
+>                  BY ANYONE.
+> ```
+
 # IVSoftware.OnePage.Maui.Clickables
 
 .NET MAUI class library for OnePage clickable controls.
@@ -6,9 +25,9 @@
 
 Package ID: IVSoftware.OnePage.Maui.Clickables
 
-Version: 1.0.0-alpha
+Version: 1.0.0-beta.0
 
-This initial alpha establishes the package scaffold. Component implementations and a stable public API are pending.
+This initial beta establishes the package scaffold. Component implementations and a stable public API are pending.
 
 Build and generate the package from a Visual Studio Developer Command Prompt:
 
