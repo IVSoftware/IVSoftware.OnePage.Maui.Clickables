@@ -11,7 +11,8 @@ public static class MauiProgram
         {
             fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
             fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-            fonts.AddFont("onepage-icons.ttf", "one-page-icons");
+            fonts.AddFont("onepage-icons.ttf", "onepage-icons");
+            fonts.AddFont("icon-basics.ttf", "icon-basics");
         });
 
 #if WINDOWS

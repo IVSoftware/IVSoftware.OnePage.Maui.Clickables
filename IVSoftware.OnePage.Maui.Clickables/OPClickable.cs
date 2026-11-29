@@ -116,41 +116,41 @@ public partial class OPClickable
     /// Dispatches input through the retained portable owner.
     /// </summary>
     public Task PerformClickableEvent(object? sender, ClickableEventArgs e)
-        => Clickable.PerformClickableEvent(sender, e);
+        => ((IOnePageClickable)PortableContext).PerformClickableEvent(sender, e);
 
-    public event EventHandler? Clicked { add => Clickable.Clicked += value; remove => Clickable.Clicked -= value; }
-    public event EventHandler? Pressed { add => Clickable.Pressed += value; remove => Clickable.Pressed -= value; }
-    public event EventHandler? LongPressed { add => Clickable.LongPressed += value; remove => Clickable.LongPressed -= value; }
-    public event EventHandler? Released { add => Clickable.Released += value; remove => Clickable.Released -= value; }
+    public event EventHandler? Clicked { add => ((IOnePageClickable)PortableContext).Clicked += value; remove => ((IOnePageClickable)PortableContext).Clicked -= value; }
+    public event EventHandler? Pressed { add => ((IOnePageClickable)PortableContext).Pressed += value; remove => ((IOnePageClickable)PortableContext).Pressed -= value; }
+    public event EventHandler? LongPressed { add => ((IOnePageClickable)PortableContext).LongPressed += value; remove => ((IOnePageClickable)PortableContext).LongPressed -= value; }
+    public event EventHandler? Released { add => ((IOnePageClickable)PortableContext).Released += value; remove => ((IOnePageClickable)PortableContext).Released -= value; }
 
-    public event EventHandler<OnePagePointerEventArgs>? PointerEntered { add => Clickable.PointerEntered += value; remove => Clickable.PointerEntered -= value; }
-    public event EventHandler<OnePagePointerEventArgs>? PointerMoved { add => Clickable.PointerMoved += value; remove => Clickable.PointerMoved -= value; }
-    public event EventHandler<OnePagePointerEventArgs>? PointerExited { add => Clickable.PointerExited += value; remove => Clickable.PointerExited -= value; }
-    public event EventHandler<OnePagePointerEventArgs>? PointerProximityChanged { add => Clickable.PointerProximityChanged += value; remove => Clickable.PointerProximityChanged -= value; }
+    public event EventHandler<OnePagePointerEventArgs>? PointerEntered { add => ((IOnePageClickable)PortableContext).PointerEntered += value; remove => ((IOnePageClickable)PortableContext).PointerEntered -= value; }
+    public event EventHandler<OnePagePointerEventArgs>? PointerMoved { add => ((IOnePageClickable)PortableContext).PointerMoved += value; remove => ((IOnePageClickable)PortableContext).PointerMoved -= value; }
+    public event EventHandler<OnePagePointerEventArgs>? PointerExited { add => ((IOnePageClickable)PortableContext).PointerExited += value; remove => ((IOnePageClickable)PortableContext).PointerExited -= value; }
+    public event EventHandler<OnePagePointerEventArgs>? PointerProximityChanged { add => ((IOnePageClickable)PortableContext).PointerProximityChanged += value; remove => ((IOnePageClickable)PortableContext).PointerProximityChanged -= value; }
 
-    public event EventHandler<OnePagePanEventArgs>? PanStarted { add => Clickable.PanStarted += value; remove => Clickable.PanStarted -= value; }
-    public event EventHandler<OnePagePanEventArgs>? PanUpdated { add => Clickable.PanUpdated += value; remove => Clickable.PanUpdated -= value; }
-    public event EventHandler<OnePagePanEventArgs>? PanCompleted { add => Clickable.PanCompleted += value; remove => Clickable.PanCompleted -= value; }
-    public event EventHandler<OnePagePanEventArgs>? PanCanceled { add => Clickable.PanCanceled += value; remove => Clickable.PanCanceled -= value; }
+    public event EventHandler<OnePagePanEventArgs>? PanStarted { add => ((IOnePageClickable)PortableContext).PanStarted += value; remove => ((IOnePageClickable)PortableContext).PanStarted -= value; }
+    public event EventHandler<OnePagePanEventArgs>? PanUpdated { add => ((IOnePageClickable)PortableContext).PanUpdated += value; remove => ((IOnePageClickable)PortableContext).PanUpdated -= value; }
+    public event EventHandler<OnePagePanEventArgs>? PanCompleted { add => ((IOnePageClickable)PortableContext).PanCompleted += value; remove => ((IOnePageClickable)PortableContext).PanCompleted -= value; }
+    public event EventHandler<OnePagePanEventArgs>? PanCanceled { add => ((IOnePageClickable)PortableContext).PanCanceled += value; remove => ((IOnePageClickable)PortableContext).PanCanceled -= value; }
 
-    public bool IsPointerOver => Clickable.IsPointerOver;
-    public bool IsPanning => Clickable.IsPanning;
-    public OnePageModifier Modifiers => Clickable.Modifiers;
-    public OnePagePointerButton MouseButtons => Clickable.MouseButtons;
+    public bool IsPointerOver => ((IOnePageClickable)PortableContext).IsPointerOver;
+    public bool IsPanning => ((IOnePageClickable)PortableContext).IsPanning;
+    public OnePageModifier Modifiers => ((IOnePageClickable)PortableContext).Modifiers;
+    public OnePagePointerButton MouseButtons => ((IOnePageClickable)PortableContext).MouseButtons;
 
     public bool WidthTracksHeight
     {
-        get => Clickable.WidthTracksHeight;
-        set => Clickable.WidthTracksHeight = value;
+        get => ((IOnePageClickable)PortableContext).WidthTracksHeight;
+        set => ((IOnePageClickable)PortableContext).WidthTracksHeight = value;
     }
 
-    public string FontFamily
-    {
-        get => Clickable.FontFamily;
-        set => Clickable.FontFamily = value;
-    }
 
-    private IOnePageClickable Clickable => (IOnePageClickable)PortableContext;
+    public TimeSpan LongPressDelay { get => ((IOnePageClickable)PortableContext).LongPressDelay; set => ((IOnePageClickable)PortableContext).LongPressDelay = value; }
+    public Enum Glyph 
+    { 
+        get => ((IOnePageClickable)PortableContext).Glyph;
+        set => ((IOnePageClickable)PortableContext).Glyph = value; 
+    }
 
     private void AttachClickable(IOnePagePortableContext portable)
     {
@@ -167,7 +167,6 @@ public partial class OPClickable
     {
         _button.Text = Text;
         _button.FontSize = FontSize;
-        _button.FontFamily = FontFamily;
 #if ANDROID || WINDOWS
         // The outer control captures input so a pan release cannot activate the button.
         _button.InputTransparent = true;
@@ -221,8 +220,8 @@ public partial class OPClickable
                 case nameof(WidthTracksHeight):
                     ApplyWidthTracking();
                     break;
-                case nameof(FontFamily) when _button is not null:
-                    _button.FontFamily = FontFamily;
+                case nameof(Glyph) when _button is not null:
+                    // _button.FontFamily = FontFamily;
                     break;
             }
         }

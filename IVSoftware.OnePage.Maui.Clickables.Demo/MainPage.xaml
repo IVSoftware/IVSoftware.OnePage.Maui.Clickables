@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:clickables="clr-namespace:IVSoftware.OnePage.Maui.Clickables;assembly=IVSoftware.OnePage.Maui.Clickables"
+             xmlns:enum="clr-namespace:IVSoftware.OnePage.Maui.Mappable.Enums;assembly=IVSoftware.OnePage.Maui.Mappable"
              x:Class="IVSoftware.OnePage.Maui.Clickables.Demo.MainPage"
              Title="OnePage · Clickables Demo"
              BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}">
@@ -29,11 +30,10 @@
 
         <clickables:OPClickable
             Grid.Row="1" 
-            x:Name="DragButton"
+            Glyph="{x:Static enum:IconBasics.HelpCircledAlt}"
             AutomationId="DragButton"
             SemanticProperties.Description="Draggable button"
             FontSize="22" 
-            FontFamily="one-page-icons"
             WidthRequest="56" 
             HeightRequest="56"
             HorizontalOptions="Center"
