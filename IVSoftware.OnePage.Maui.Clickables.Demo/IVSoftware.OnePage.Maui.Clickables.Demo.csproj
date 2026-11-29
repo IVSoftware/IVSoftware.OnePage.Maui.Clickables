@@ -33,6 +33,8 @@
     <MauiSplashScreen Include="Resources\Images\onepage.png" Color="#002B36" BaseSize="220,220" />
     <MauiImage Include="Resources\Images\onepage.png" Resize="true" BaseSize="220,220" />
     <MauiFont Include="Resources\Fonts\*.ttf" />
+    <MauiFont Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\Resources\Fonts\onepage-icons\font\onepage-icons.ttf"
+              Link="Resources\Fonts\onepage-icons.ttf" />
   </ItemGroup>
 
   <ItemGroup>
