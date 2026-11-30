@@ -20,7 +20,7 @@
                 <Label Text="Clickables Demo" FontFamily="OpenSansSemibold" FontSize="28"
                        TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
                        SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="{OnPlatform Default='Drag the button around the viewport.', WinUI='Drag the button. With no mouse button held, move near an edge to highlight it.'}"
+                <Label Text="Press the button to see its status."
                        FontSize="14" TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
             </VerticalStackLayout>
             <Image Grid.Column="1" Source="onepage.png" WidthRequest="64" HeightRequest="64"
@@ -28,11 +28,11 @@
                    SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
         </Grid>
 
-        <clickables:OPClickable
+        <clickables:OPButton
             Grid.Row="1" 
             Glyph="{x:Static enum:IconBasics.HelpCircledAlt}"
             AutomationId="DragButton"
-            SemanticProperties.Description="Draggable button"
+            SemanticProperties.Description="Help icon button"
             FontSize="22" 
             WidthRequest="56" 
             HeightRequest="56"
