@@ -1,6 +1,7 @@
 using IVSoftware.OnePage.Maui.Mappable.Util;
 using IVSoftware.OnePage.Portable;
 using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.Policies;
 using IVSoftware.Portable;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq;
@@ -63,110 +64,6 @@ public partial class OPButton
         }
     }
 
-    public event EventHandler<OnePagePointerEventArgs>? PointerEntered
-    {
-        add
-        {
-            PortableContext.PointerEntered += value;
-        }
-
-        remove
-        {
-            PortableContext.PointerEntered -= value;
-        }
-    }
-
-    public event EventHandler<OnePagePointerEventArgs>? PointerMoved
-    {
-        add
-        {
-            PortableContext.PointerMoved += value;
-        }
-
-        remove
-        {
-            PortableContext.PointerMoved -= value;
-        }
-    }
-
-    public event EventHandler<OnePagePointerEventArgs>? PointerExited
-    {
-        add
-        {
-            PortableContext.PointerExited += value;
-        }
-
-        remove
-        {
-            PortableContext.PointerExited -= value;
-        }
-    }
-
-    public event EventHandler<OnePagePointerEventArgs>? PointerProximityChanged
-    {
-        add
-        {
-            PortableContext.PointerProximityChanged += value;
-        }
-
-        remove
-        {
-            PortableContext.PointerProximityChanged -= value;
-        }
-    }
-
-    public event EventHandler<OnePagePanEventArgs>? PanStarted
-    {
-        add
-        {
-            PortableContext.PanStarted += value;
-        }
-
-        remove
-        {
-            PortableContext.PanStarted -= value;
-        }
-    }
-
-    public event EventHandler<OnePagePanEventArgs>? PanUpdated
-    {
-        add
-        {
-            PortableContext.PanUpdated += value;
-        }
-
-        remove
-        {
-            PortableContext.PanUpdated -= value;
-        }
-    }
-
-    public event EventHandler<OnePagePanEventArgs>? PanCompleted
-    {
-        add
-        {
-            PortableContext.PanCompleted += value;
-        }
-
-        remove
-        {
-            PortableContext.PanCompleted -= value;
-        }
-    }
-
-    public event EventHandler<OnePagePanEventArgs>? PanCanceled
-    {
-        add
-        {
-            PortableContext.PanCanceled += value;
-        }
-
-        remove
-        {
-            PortableContext.PanCanceled -= value;
-        }
-    }
-
     /// <summary>
     /// Factory getter for PCI.
     /// </summary>
@@ -191,12 +88,25 @@ public partial class OPButton
         get => _portableContext;
         private set
         {
-            if (!Equals(_portableContext, value))
+            if (ReferenceEquals(_portableContext, value))
+                return;
+
+            if (value is not IOnePagePortableContext portable)
             {
-                _portableContext = value;
-                PCI.Attach(((IOnePagePlatformContext)this).PortableContext);
-                OnPropertyChanged();
+                this.ThrowHard<InvalidCastException>($"{nameof(PortableContext)} must be IOnePagePortableContext");
+                return;
             }
+
+            if (_portableContext is not null ||
+                (portable.PlatformContext is { } platform && !ReferenceEquals(platform, this)))
+            {
+                this.ThrowPolicyException(EUDContractPolicy.ImmutableViolation);
+                return;
+            }
+
+            _portableContext = value;
+            PCI.Attach(portable);
+            OnPropertyChanged();
         }
     }
     IOnePageClickable _portableContext = null!;
@@ -244,16 +154,6 @@ public partial class OPButton
     }
     public TimeSpan LongPressDelay { get => PortableContext.LongPressDelay; set => PortableContext.LongPressDelay = value; }
     public bool WidthTracksHeight { get => PortableContext.WidthTracksHeight; set => PortableContext.WidthTracksHeight = value; }
-
-    public OnePageModifier Modifiers => PortableContext.Modifiers;
-
-    public OnePagePointerButton PointerButtons => PortableContext.PointerButtons;
-
-    public Enum Glyph 
-    { 
-        get => PortableContext.Glyph;
-        set => PortableContext.Glyph = value; 
-    }
 
     IOnePagePortableContext IOnePageMappable.PortableContext => PortableContext.PortableContext;
 

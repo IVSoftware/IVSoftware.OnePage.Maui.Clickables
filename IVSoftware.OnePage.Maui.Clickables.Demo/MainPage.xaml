@@ -30,7 +30,7 @@
 
         <clickables:OPButton
             Grid.Row="1" 
-            Glyph="{x:Static enum:IconBasics.HelpCircledAlt}"
+            OnePageId="{x:Static enum:IconBasics.HelpCircledAlt}"
             AutomationId="DragButton"
             SemanticProperties.Description="Help icon button"
             FontSize="22" 
