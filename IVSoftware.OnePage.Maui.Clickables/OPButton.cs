@@ -9,20 +9,10 @@ using Microsoft.Maui.Controls;
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
 using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Maui.Clickables;
-
-/* using IVSoftware.OnePage.Maui;
-using IVSoftware.OnePage.Maui.Mappable.Util;
-using IVSoftware.OnePage.Portable;
-using IVSoftware.Portable.Xml.Linq;
-using Microsoft.Maui.Controls;
-using System;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Xml.Linq;
-*/
 
 /// <summary>
 /// Presents a portable OnePage peer through the chosen native MAUI control.
@@ -159,6 +149,16 @@ public partial class OPButton
 
     IOnePagePlatformContext? IOnePageMappable.PlatformContext => PortableContext.PlatformContext;
 
+    void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification)
+    {
+        PropertyChanged?.Invoke(notification.Sender, notification.Args);
+    }
+
+    public Task PerformClickableEvent(object? sender, ClickableEventArgs e)
+    {
+        return PortableContext.PerformClickableEvent(sender, e);
+    }
+
     /// <summary>
     /// Enters a raw local notification through the composed PCI boundary.
     /// </summary>
@@ -168,22 +168,39 @@ public partial class OPButton
     /// <summary>
     /// Projects component-specific values in overrides, then completes PCI through base.
     /// </summary>
-    protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs e) =>
+    protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
         PCI.OnPropertyChanged(sender, e);
+        switch (e.PropertyName)
+        {
+            case nameof(OnePageId):
+                OnOnePageIdChanged(e);
+                break;
+        }
+    }
 
     /// <summary>
     /// Publishes PCI independently of the inherited native notification event.
     /// </summary>
     public new event PropertyChangedEventHandler? PropertyChanged;
 
-    void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification)
+    public static readonly BindableProperty StdIconNameProperty =
+    BindableProperty.Create(
+        nameof(OnePageId),
+        typeof(Enum),
+        typeof(OPButton),
+        default(Enum),
+        propertyChanged: OnOnePageIdChanged);
+
+    private static void OnOnePageIdChanged(BindableObject bindable, object oldValue, object newValue)
     {
-        PropertyChanged?.Invoke(notification.Sender, notification.Args);
+        (bindable as OPButton)?.OnOnePageIdChanged(new(nameof(OnePageId)));
     }
 
-    public Task PerformClickableEvent(object? sender, ClickableEventArgs e)
+    private void OnOnePageIdChanged(PropertyChangedEventArgs e)
     {
-        return PortableContext.PerformClickableEvent(sender, e);
+        FontFamily = OnePageId.ToCssFontName();
+        Text = OnePageId.ToGlyph();
     }
 }
 
