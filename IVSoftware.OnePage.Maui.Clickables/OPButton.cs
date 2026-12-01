@@ -5,11 +5,8 @@ using IVSoftware.OnePage.Portable.Policies;
 using IVSoftware.Portable;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq;
-using Microsoft.Maui.Controls;
-using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
 using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Maui.Clickables;
@@ -100,7 +97,6 @@ public partial class OPButton
         }
     }
     IOnePageClickable _portableContext = null!;
-
 
     /// <summary>
     /// Delegates identity assignment to the portable owner.
