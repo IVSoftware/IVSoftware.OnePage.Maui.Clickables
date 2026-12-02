@@ -39,6 +39,24 @@ public partial class OPButton
         ((IOnePagePlatformContext)this).PortableContext = portable;
     }
 
+    public new event EventHandler? Clicked
+    {
+        add => PortableContext.Clicked += value;
+        remove => PortableContext.Clicked -= value;
+    }
+
+    public new event EventHandler? Pressed
+    {
+        add => PortableContext.Pressed += value;
+        remove => PortableContext.Pressed -= value;
+    }
+
+    public new event EventHandler? Released
+    {
+        add => PortableContext.Released += value;
+        remove => PortableContext.Released -= value;
+    }
+
     public event EventHandler<ClickableEventArgs>? LongPressed
     {
         add
@@ -94,6 +112,7 @@ public partial class OPButton
 
             _portableContext = value;
             PCI.Attach(portable);
+            InitializeClickableInput();
             OnPropertyChanged();
         }
     }
@@ -187,6 +206,16 @@ public partial class OPButton
     void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification)
     {
         PropertyChanged?.Invoke(notification.Sender, notification.Args);
+    }
+
+    private void InitializeClickableInput()
+    {
+        base.Clicked += async (sender, e) => await PerformClickableEvent(
+            sender, new ClickableEventArgs(e, ClickableEventType.Clicked));
+        base.Pressed += async (sender, e) => await PerformClickableEvent(
+            sender, new ClickableEventArgs(e, ClickableEventType.Pressed));
+        base.Released += async (sender, e) => await PerformClickableEvent(
+            sender, new ClickableEventArgs(e, ClickableEventType.Released));
     }
 
     public Task PerformClickableEvent(object? sender, ClickableEventArgs e)
