@@ -1,6 +1,7 @@
 using IVSoftware.OnePage.Maui.Mappable.Util;
 using IVSoftware.OnePage.Portable;
 using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.PCI;
 using IVSoftware.OnePage.Portable.Policies;
 using IVSoftware.Portable;
 using IVSoftware.Portable.Common.Exceptions;
@@ -139,7 +140,43 @@ public partial class OPButton
         }
     }
     public TimeSpan LongPressDelay { get => PortableContext.LongPressDelay; set => PortableContext.LongPressDelay = value; }
-    public bool WidthTracksHeight { get => PortableContext.WidthTracksHeight; set => PortableContext.WidthTracksHeight = value; }
+
+    /// <summary>
+    /// Delegates width tracking to the portable button or the default clickable peer.
+    /// </summary>
+    public bool WidthTracksHeight
+    {
+        get => PortableContext switch
+        {
+            IOnePageButton button => button.WidthTracksHeight,
+            OPClickableImpl clickable => clickable.WidthTracksHeight,
+            _ => throw new NotSupportedException("The portable peer does not support width tracking."),
+        };
+        set
+        {
+            switch (PortableContext)
+            {
+                case IOnePageButton button:
+                    button.WidthTracksHeight = value;
+                    break;
+                case OPClickableImpl clickable:
+                    clickable.WidthTracksHeight = value;
+                    break;
+                default:
+                    throw new NotSupportedException("The portable peer does not support width tracking.");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Exposes the long-press state owned by the portable peer.
+    /// </summary>
+    public bool IsLongPress => PortableContext.IsLongPress;
+
+    /// <summary>
+    /// Exposes the authority dictionary owned by the portable peer.
+    /// </summary>
+    public PCIAuthorityDictionary PCIAuthorities => PortableContext.PCIAuthorities;
 
     IOnePagePortableContext IOnePageMappable.PortableContext => PortableContext.PortableContext;
 
