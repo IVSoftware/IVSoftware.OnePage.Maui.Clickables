@@ -39,7 +39,7 @@ public partial class OPButton
         ((IOnePagePlatformContext)this).PortableContext = portable;
     }
 
-    public event EventHandler? LongPressed
+    public event EventHandler<ClickableEventArgs>? LongPressed
     {
         add
         {
@@ -181,6 +181,8 @@ public partial class OPButton
     IOnePagePortableContext IOnePageMappable.PortableContext => PortableContext.PortableContext;
 
     IOnePagePlatformContext? IOnePageMappable.PlatformContext => PortableContext.PlatformContext;
+
+    public bool IsOnePageClickableSource { get => PortableContext.IsOnePageClickableSource; set => PortableContext.IsOnePageClickableSource = value; }
 
     void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification)
     {
