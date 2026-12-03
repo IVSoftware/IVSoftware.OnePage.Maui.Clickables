@@ -210,17 +210,17 @@ public partial class OPButton
 
     private void InitializeClickableInput()
     {
-        base.Clicked += async (sender, e) => await PerformClickableEvent(
+        base.Clicked += (sender, e) => PerformClickableEvent(
             sender, new ClickableEventArgs(e, ClickableEventType.Clicked));
-        base.Pressed += async (sender, e) => await PerformClickableEvent(
+        base.Pressed += async (sender, e) =>  PerformClickableEvent(
             sender, new ClickableEventArgs(e, ClickableEventType.Pressed));
-        base.Released += async (sender, e) => await PerformClickableEvent(
+        base.Released += async (sender, e) => PerformClickableEvent(
             sender, new ClickableEventArgs(e, ClickableEventType.Released));
     }
 
-    public Task PerformClickableEvent(object? sender, ClickableEventArgs e)
+    public void PerformClickableEvent(object? sender, ClickableEventArgs e)
     {
-        return PortableContext.PerformClickableEvent(sender, e);
+        PortableContext.PerformClickableEvent(sender, e);
     }
 
     /// <summary>
