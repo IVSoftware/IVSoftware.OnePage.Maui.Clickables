@@ -9,6 +9,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 {
     public partial class OPClickableStack : IOnePageClickableStack
     {
+
         Grid Grid
         {
             get
@@ -35,8 +36,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var auth = PortableContext.PCIAuthorities[nameof(Configure) ?? string.Empty];
             using (auth.RequestAuthority(Provenance.Platform))
             {
-                // First
-                PortableContext.Configure<T>();
+                if (auth.Authority == Provenance.Platform)
+                {
+                    PortableContext.Configure<T>();
+                }
                 ConfigurePlatform();
             }
         }
@@ -46,8 +49,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var auth = PortableContext.PCIAuthorities[nameof(Configure) ?? string.Empty];
             using (auth.RequestAuthority(Provenance.Platform))
             {
-                // First
-                PortableContext.Configure(type);
+                if (auth.Authority == Provenance.Platform)
+                {
+                    PortableContext.Configure(type);
+                }
                 ConfigurePlatform();
             }
         }
