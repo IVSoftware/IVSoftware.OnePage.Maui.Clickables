@@ -28,7 +28,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>IVSoftware.OnePage.Maui.OPButton.Demo</ApplicationTitle>
+		<ApplicationTitle>OnePage · OPButton Demo</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.ivsoftware.onepage.maui.opbutton.demo</ApplicationId>
@@ -48,15 +48,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
-
-		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
-
-		<!-- Images -->
-		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+		<!-- OnePage artwork -->
+		<MauiIcon Include="Resources\AppIcon\appicon.png" Resize="true" BaseSize="512,512" Color="#002B36" />
+		<MauiIcon Update="Resources\AppIcon\appicon.png" Color="#00000000" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' Or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+		<MauiSplashScreen Include="Resources\Images\onepage.png" Color="#002B36" BaseSize="220,220" />
+		<MauiImage Include="Resources\Images\onepage.png" Resize="true" BaseSize="220,220" />
 		
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />

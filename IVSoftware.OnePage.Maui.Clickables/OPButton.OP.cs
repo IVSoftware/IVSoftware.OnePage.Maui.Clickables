@@ -1,7 +1,8 @@
-﻿using IVSoftware.OnePage.Portable;
-using IVSoftware.OnePage.Maui;
-using IVSoftware.OnePage.Portable.Attributes;
-using IVSoftware.OnePage.Portable.PCI;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Clickables;
+using IVSoftware.OnePage.Maui.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Common.Attributes;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq;

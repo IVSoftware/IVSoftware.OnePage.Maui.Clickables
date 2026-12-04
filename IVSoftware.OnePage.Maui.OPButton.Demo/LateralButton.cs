@@ -1,6 +1,7 @@
-﻿using MauiOPButton = IVSoftware.OnePage.Maui.Clickables.OPButton;
-using IVSoftware.OnePage.Portable;
-using IVSoftware.OnePage.Portable.PCI;
+using MauiOPButton = IVSoftware.OnePage.Maui.Clickables.OPButton;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Clickables;
+using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable;
 using IVSoftware.Portable.Common.Attributes;
 using Newtonsoft.Json.Linq;

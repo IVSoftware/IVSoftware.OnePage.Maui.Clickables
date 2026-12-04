@@ -1,6 +1,8 @@
-using IVSoftware.OnePage.Portable;
-using IVSoftware.OnePage.Portable.Events;
-using IVSoftware.OnePage.Portable.PCI;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Clickables;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable;
 using System.Windows.Input;
 

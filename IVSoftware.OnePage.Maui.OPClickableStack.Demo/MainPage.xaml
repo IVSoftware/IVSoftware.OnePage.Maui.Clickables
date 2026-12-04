@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
+             x:Class="IVSoftware.OnePage.Maui.OPClickableStack.Demo.MainPage"
+             BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}">
+    <ScrollView>
+        <Grid RowDefinitions="100, *, *, *, *">
+            <Image Grid.Row="0"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Source="onepage.png"
+                   WidthRequest="64"
+                   HeightRequest="64"
+                   Aspect="AspectFit"
+                   SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
+
+            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="4">
+                <Label Text="ONEPAGE"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="14"
+                       CharacterSpacing="3"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+                <Label Text="Clickable Stack&#10;Workshop"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="28"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
+                       SemanticProperties.HeadingLevel="Level1" />
+            </VerticalStackLayout>
+
+            <Label Grid.Row="2"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   Text="OPClickableStack demo scaffold"
+                   TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
+
+            <op:OPClickableStack 
+                Grid.Row="4"
+                VerticalOptions="End"
+                HorizontalOptions="Fill" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
              xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.OPButton.Demo"
              xmlns:gp="clr-namespace:IVSoftware.Portable;assembly=IVSoftware.GlyphProvider.Portable"
-             x:Class="IVSoftware.OnePage.Maui.OPButton.Demo.MainPage">
+             x:Class="IVSoftware.OnePage.Maui.OPButton.Demo.MainPage"
+             BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}">
 
     <ContentPage.BindingContext>
         <local:MainPageBindingContext/>
@@ -13,23 +15,37 @@
             RowDefinitions="100, *, *, *, *">
             <Image
                 Grid.Row="0"
+                HorizontalOptions="Center"
                 VerticalOptions="Center"
-                Source="dotnet_bot.png"
+                Source="onepage.png"
+                WidthRequest="64"
+                HeightRequest="64"
                 Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a submarine number ten" />
+                SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
 
-            <Label
-                Grid.Row="1"
-                VerticalOptions="Center"
-                Text="Button Workshop"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
+            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="4">
+                <Label
+                    Text="ONEPAGE"
+                    FontFamily="OpenSansSemibold"
+                    FontSize="14"
+                    CharacterSpacing="3"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+                <Label
+                    Text="Button Workshop"
+                    FontFamily="OpenSansSemibold"
+                    FontSize="28"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
+                    SemanticProperties.HeadingLevel="Level1" />
+            </VerticalStackLayout>
 
             <Label
                 Grid.Row="2"
                 VerticalOptions="Center"
                 HorizontalOptions="Center"
                 Text="Click or Long Press the Button"
+                TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}"
                 SemanticProperties.Description="Click or Long Press the Button" />
 
             <local:LateralButton
@@ -39,20 +55,43 @@
                 VerticalOptions="Center"
                 HorizontalOptions="Center"
                 WidthRequest="200"
+                BackgroundColor="{AppThemeBinding Light=#EDF7F5, Dark=#113A45}"
+                TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
+                BorderColor="{AppThemeBinding Light=#588E86, Dark=#5D9692}"
+                BorderWidth="1"
                 Text="Click me" 
                 SemanticProperties.Hint="Counts the number of times you click"
                 IsChecked="{Binding CounterButtonIsChecked}"
                 IsOnePageClickableSource="true"
                 Command="{Binding CounterButtonClickedCommand}"
                 LongPressedCommand="{Binding CounterButtonLongPressedCommand}"
-                CommandParameter="{Binding Source={RelativeSource Self}}"/>
+                CommandParameter="{Binding Source={RelativeSource Self}}">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal" />
+                        <VisualState Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#DCF1EC, Dark=#1B4B56}" />
+                                <Setter Property="BorderColor" Value="{AppThemeBinding Light=#378276, Dark=#79BAB3}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </local:LateralButton>
 
             <Label
                 x:Name="StatusLabel"
                 Text="{Binding Source={x:Reference CounterBtn}, Path=Status}"
                 Grid.Row="4"
                 Padding="10"
-                BackgroundColor="AliceBlue"
+                BackgroundColor="{AppThemeBinding Light=#EAF2F3, Dark=#073743}"
+                TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}"
                 HorizontalTextAlignment="Center"
                 VerticalTextAlignment="Center"
                 VerticalOptions="End"

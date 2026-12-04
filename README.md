@@ -46,3 +46,32 @@ beside this repository to resolve the source project references.
 Run the workshop on Windows:
 
     dotnet run --project IVSoftware.OnePage.Maui.OPButton.Demo -f net10.0-windows10.0.19041.0 -p:SignAssembly=false -p:GeneratePackageOnBuild=false
+
+`IVSoftware.OnePage.Maui.OPClickableStack.Demo` is a peer scaffold for the
+OPClickableStack workshop. It shares the OPButton demo's branding, platform
+bootstrap, resources, dependencies, and source-reference layout. The stack control
+and its behavior are reserved for a later increment.
+
+Run the scaffold on Windows:
+
+    dotnet run --project IVSoftware.OnePage.Maui.OPClickableStack.Demo -f net10.0-windows10.0.19041.0 -p:SignAssembly=false -p:GeneratePackageOnBuild=false -p:TreatWarningsAsErrors=false -p:WarningsAsErrors=
+
+
+## OnePage namespace policy
+
+Keep the package and CLR namespace plural: `IVSoftware.OnePage.Maui.Clickables`.
+Individual controls remain singular, such as `OPButton` and `OPClickableStack`.
+The shared foundation keeps the singular `Mappable` name. Portable peers follow
+the same package-based namespace policy.
+
+Use one XAML declaration across these libraries:
+
+```xml
+xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
+```
+
+MAUI Clickables registers its native controls and the Portable Clickables
+namespaces. MAUI Mappable registers its native and portable foundation namespaces.
+Each assembly recommends `op`; applications may choose another prefix. Portable
+libraries acquire no MAUI dependency. Keep this URI unchanged across package
+versions, including its trailing slash.

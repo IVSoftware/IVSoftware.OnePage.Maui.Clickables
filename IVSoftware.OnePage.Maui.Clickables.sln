@@ -12,6 +12,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.Map
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.OPButton.Demo", "IVSoftware.OnePage.Maui.OPButton.Demo\IVSoftware.OnePage.Maui.OPButton.Demo.csproj", "{A98061E0-2D04-A34C-DE6C-A240473C04FB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.OPClickableStack.Demo", "IVSoftware.OnePage.Maui.OPClickableStack.Demo\IVSoftware.OnePage.Maui.OPClickableStack.Demo.csproj", "{D5F2CD02-8EF9-4250-971A-F21A770E6514}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -82,6 +84,18 @@ Global
 		{A98061E0-2D04-A34C-DE6C-A240473C04FB}.Release|x64.Build.0 = Release|Any CPU
 		{A98061E0-2D04-A34C-DE6C-A240473C04FB}.Release|x86.ActiveCfg = Release|Any CPU
 		{A98061E0-2D04-A34C-DE6C-A240473C04FB}.Release|x86.Build.0 = Release|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Debug|x64.Build.0 = Debug|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Debug|x86.Build.0 = Debug|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Release|x64.ActiveCfg = Release|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Release|x64.Build.0 = Release|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Release|x86.ActiveCfg = Release|Any CPU
+		{D5F2CD02-8EF9-4250-971A-F21A770E6514}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

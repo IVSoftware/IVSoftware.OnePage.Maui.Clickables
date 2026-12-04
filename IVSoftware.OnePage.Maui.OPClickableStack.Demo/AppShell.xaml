@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="IVSoftware.OnePage.Maui.OPClickableStack.Demo.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.OPClickableStack.Demo"
+    Title="OnePage · OPClickableStack Demo"
+    Shell.BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}"
+    Shell.ForegroundColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
+    Shell.TitleColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
