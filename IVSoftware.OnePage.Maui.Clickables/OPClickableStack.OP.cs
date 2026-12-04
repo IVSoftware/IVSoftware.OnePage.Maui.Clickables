@@ -15,7 +15,6 @@ using IVSoftware.OnePage.Maui.Clickables.Enums;
 
 namespace IVSoftware.OnePage.Maui.Clickables
 {
-
     /// <summary>
     /// Presents the portable peer through the selected native control.
     /// </summary>
@@ -86,6 +85,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void InitializeComponent()
         {
+            Content = Grid;
             Configure<Blank>();
 
             // Initialize event-to-eventCommand mappings here.
@@ -133,6 +133,33 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public DualKeyLookup? DKL => PortableContext.DKL;
 
         /// <summary>
+        /// Replays pending native notifications after reciprocal peer attachment.
+        /// </summary>
+        protected virtual void OnPortableContextChanged()
+        {
+            if (_portableContext is not null)
+            {
+                if (_offlineQueue?.DequeueAllAndDispose(onDispose: () => _offlineQueue = null) is { } offlineQueue)
+                {
+                    while (offlineQueue.TryDequeue(out var e))
+                    {
+                        OnPropertyChanged(e.PropertyName);
+                    }
+                }
+            }
+        }
+
+        private PCIOfflineQueue? _offlineQueue;
+
+        private void OnPortablePropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (ReferenceEquals(sender, _portableContext))
+            {
+                OnPropertyChanged(sender, e);
+            }
+        }
+
+        /// <summary>
         /// Publishes native changes under the portable peer's shared authority.
         /// </summary>
         [Canonical("MAUI ONLY: Override the MAUI native property change stream. Request native authority")]
@@ -165,37 +192,16 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(PortableContext):
                         OnPortableContextChanged();
                         break;
+                    case nameof(Content):
+                        OnContentChanged();
+                        break;
                 }
                 base.OnPropertyChanged(e.PropertyName);
             }
         }
 
-        /// <summary>
-        /// Replays pending native notifications after reciprocal peer attachment.
-        /// </summary>
-        protected virtual void OnPortableContextChanged()
+        private void OnContentChanged()
         {
-            if (_portableContext is not null)
-            {
-                if (_offlineQueue?.DequeueAllAndDispose(onDispose: () => _offlineQueue = null) is { } offlineQueue)
-                {
-                    while (offlineQueue.TryDequeue(out var e))
-                    {
-                        OnPropertyChanged(e.PropertyName);
-                    }
-                }
-            }
-        }
-
-        private PCIOfflineQueue? _offlineQueue;
-
-        private void OnPortablePropertyChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            if (ReferenceEquals(sender, _portableContext))
-            {
-                OnPropertyChanged(sender, e);
-            }
         }
     }
-
 }
