@@ -1,270 +1,257 @@
-using IVSoftware.OnePage.Maui.Mappable.Util;
 using IVSoftware.OnePage.Portable;
 using IVSoftware.OnePage.Portable.Events;
 using IVSoftware.OnePage.Portable.PCI;
-using IVSoftware.OnePage.Portable.Policies;
 using IVSoftware.Portable;
-using IVSoftware.Portable.Common.Exceptions;
-using IVSoftware.Portable.Xml.Linq;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Xml.Linq;
+using System.Windows.Input;
 
-namespace IVSoftware.OnePage.Maui.Clickables;
-
-/// <summary>
-/// Presents a portable OnePage peer through the chosen native MAUI control.
-/// </summary>
-/// <remarks>
-/// The partial keyword allows platform-specific implementation features.
-/// </remarks>
-public partial class OPButton
-: Button
-, IOnePageClickable
-, IMauiPropertyChangedInterop
+namespace IVSoftware.OnePage.Maui.Clickables
 {
     /// <summary>
-    /// Creates the portable peer around this platform endpoint.
+    /// Presents the portable button peer through the native MAUI button.
     /// </summary>
-    public OPButton()
+    public partial class OPButton : IOnePageButton, IOnePagePlatformContext
     {
-        PortableContext = new OPClickableImpl(this);
-    }
-
-    /// <summary>
-    /// Retains the supplied portable peer without creating another owner.
-    /// </summary>
-    public OPButton(IOnePagePortableContext portable)
-    {
-        ((IOnePagePlatformContext)this).PortableContext = portable;
-    }
-
-    public new event EventHandler? Clicked
-    {
-        add => PortableContext.Clicked += value;
-        remove => PortableContext.Clicked -= value;
-    }
-
-    public new event EventHandler? Pressed
-    {
-        add => PortableContext.Pressed += value;
-        remove => PortableContext.Pressed -= value;
-    }
-
-    public new event EventHandler? Released
-    {
-        add => PortableContext.Released += value;
-        remove => PortableContext.Released -= value;
-    }
-
-    public event EventHandler<ClickableEventArgs>? LongPressed
-    {
-        add
+        public new event EventHandler? Clicked
         {
-            PortableContext.LongPressed += value;
+            add => PortableContext.Clicked += value;
+            remove => PortableContext.Clicked -= value;
         }
 
-        remove
+        public new event EventHandler? Pressed
         {
-            PortableContext.LongPressed -= value;
+            add => PortableContext.Pressed += value;
+            remove => PortableContext.Pressed -= value;
         }
-    }
 
-    /// <summary>
-    /// Factory getter for PCI.
-    /// </summary>
-    private MauiPropertyChangedInterop PCI
-    {
-        get
+        public new event EventHandler? Released
         {
-            if (_pci is null)
+            add => PortableContext.Released += value;
+            remove => PortableContext.Released -= value;
+        }
+
+        public event EventHandler<ClickableEventArgs>? LongPressed
+        {
+            add => PortableContext.LongPressed += value;
+            remove => PortableContext.LongPressed -= value;
+        }
+
+        public TimeSpan LongPressDelay { get => PortableContext.LongPressDelay; set => PortableContext.LongPressDelay = value; }
+        public bool WidthTracksHeight
+        { 
+            get => PortableContext.WidthTracksHeight;
+            set => PortableContext.WidthTracksHeight = value;
+        }
+
+        public bool IsLongPress => PortableContext.IsLongPress;
+
+        public Enum? Glyph
+        {
+            get => PortableContext.Glyph;
+            set => PortableContext.Glyph = value;
+        }
+
+        public static readonly BindableProperty GlyphProperty =
+        BindableProperty.Create(
+            nameof(Glyph),
+            typeof(Enum),
+            typeof(OPButton));
+
+        public static readonly BindableProperty IsOnePageClickableSourceProperty =
+            BindableProperty.Create(
+                nameof(IsOnePageClickableSource),
+                typeof(bool),
+                typeof(OPButton),
+                defaultValue: false,
+                propertyChanged: static (bindable, _, newValue) =>
+                {
+                    ((OPButton)bindable).IsOnePageClickableSource = (bool)newValue;
+
+                    if (Equals(bindable.GetValue(IsOnePageClickableSourceProperty), newValue))
+                    {
+                        // Expecting this relationship is invariant.
+                    }
+                    else
+                    {
+#if DEBUG
+                        throw new Exception("Expecting invariant.");
+#endif
+                    }
+                });
+        public bool IsOnePageClickableSource
+        {
+            get => PortableContext.IsOnePageClickableSource;
+            set => PortableContext.IsOnePageClickableSource = value;
+        }
+
+        public static readonly BindableProperty PressedCommandProperty =
+            BindableProperty.Create(nameof(PressedCommand), typeof(ICommand), typeof(OPButton));
+
+        public static readonly BindableProperty LongPressedCommandProperty =
+            BindableProperty.Create(nameof(LongPressedCommand), typeof(ICommand), typeof(OPButton));
+
+        public static readonly BindableProperty ReleasedCommandProperty =
+            BindableProperty.Create(nameof(ReleasedCommand), typeof(ICommand), typeof(OPButton));
+
+        /// <summary>
+        /// Handles a press using the inherited CommandParameter.
+        /// </summary>
+        public ICommand? PressedCommand
+        {
+            get => (ICommand?)GetValue(PressedCommandProperty);
+            set => SetValue(PressedCommandProperty, value);
+        }
+
+        /// <summary>
+        /// Handles a completed long press using the inherited CommandParameter.
+        /// </summary>
+        public ICommand? LongPressedCommand
+        {
+            get => (ICommand?)GetValue(LongPressedCommandProperty);
+            set => SetValue(LongPressedCommandProperty, value);
+        }
+
+        /// <summary>
+        /// Handles a release using the inherited CommandParameter.
+        /// </summary>
+        public ICommand? ReleasedCommand
+        {
+            get => (ICommand?)GetValue(ReleasedCommandProperty);
+            set => SetValue(ReleasedCommandProperty, value);
+        }
+
+        public PCIAuthorityDictionary PCIAuthorities => ((IOnePageClickable)PortableContext).PCIAuthorities;
+
+        private void InitializeComponent()
+        {
+            base.Pressed += (sender, nativeArgs) =>
             {
-                _pci = new(this, propertyName => base.OnPropertyChanged(propertyName), OnPropertyChanged);
+                var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Pressed);
+                PerformClickableEvent(sender, e);
+                if (!e.Handled)
+                {
+                    ExecutePressedCommand(sender, e);
+                }
+            };
+
+            base.Clicked += (sender, nativeArgs) =>
+            {
+                var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Clicked);
+                PerformClickableEvent(sender, e);
+                if (!e.Handled)
+                {
+                    ExecuteClickedCommand(sender, e);
+                }
+            };
+
+            base.Released += (sender, nativeArgs) =>
+            {
+                var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Released);
+                PerformClickableEvent(sender, e);
+                if (!e.Handled)
+                {
+                    ExecuteReleasedCommand(sender, e);
+                }
+            };
+
+            // The portable peer has already routed the long press.
+            this.LongPressed += (sender, e) =>
+            {
+                ExecuteLongPressedCommand(sender, e);
+            };
+        }
+
+        private void ExecutePressedCommand(object? sender, EventArgs e) => ExecuteCommand(PressedCommand);
+
+        private void ExecuteLongPressedCommand(object? sender, EventArgs e) => ExecuteCommand(LongPressedCommand);
+
+        private void ExecuteReleasedCommand(object? sender, EventArgs e) => ExecuteCommand(ReleasedCommand);
+
+        /// <summary>
+        /// Special handling for MAUI built-in bindable Command. 
+        /// </summary>
+        /// <remarks>
+        /// Ensured that walking the IOnePageClickableSink objects gives them first right of refusal on click.
+        /// </remarks>
+        private void ExecuteClickedCommand(object? sender, ClickableEventArgs e)
+        {
+            if (Command is IOPCommand command)
+            {
+                ExecuteCommand(command.WrappedCommand);
             }
-            return _pci;
         }
-    }
-    MauiPropertyChangedInterop? _pci = null;
 
-    /// <summary>
-    /// Exposes the single portable behavior and model owner.
-    /// </summary>
-    public IOnePageClickable PortableContext
-    {
-        get => _portableContext;
-        private set
+        protected virtual void OnGlyphChanged()
         {
-            if (ReferenceEquals(_portableContext, value))
-                return;
-
-            if (value is not IOnePagePortableContext portable)
-            {
-                this.ThrowHard<InvalidCastException>($"{nameof(PortableContext)} must be IOnePagePortableContext");
-                return;
-            }
-
-            if (_portableContext is not null ||
-                (portable.PlatformContext is { } platform && !ReferenceEquals(platform, this)))
-            {
-                this.ThrowPolicyException(EUDContractPolicy.ImmutableViolation);
-                return;
-            }
-
-            _portableContext = value;
-            PCI.Attach(portable);
-            InitializeClickableInput();
-            OnPropertyChanged();
+            OnWidthTracksHeight();
         }
-    }
-    IOnePageClickable _portableContext = null!;
 
-    /// <summary>
-    /// Delegates identity assignment to the portable owner.
-    /// </summary>
-    public Enum OnePageId { get => PortableContext.OnePageId; set => PortableContext.OnePageId = value; }
-
-    /// <summary>
-    /// Exposes the portable owner's canonical model node.
-    /// </summary>
-    public XElement XOP => PortableContext.XOP;
-
-    /// <summary>
-    /// Delegates model admission to the portable owner.
-    /// </summary>
-    public XElement PXOP { get => PortableContext.PXOP; set => PortableContext.PXOP = value; }
-
-    /// <summary>
-    /// Exposes the portable owner's lookup scope.
-    /// </summary>
-    public DualKeyLookup? DKL => PortableContext.DKL;
-
-    /// <summary>
-    /// Identifies this control as the platform endpoint.
-    /// </summary>
-    public IOnePageClickable PlatformContext => this;
-
-    IOnePagePortableContext IOnePagePlatformContext.PortableContext
-    {
-        get => (IOnePagePortableContext)PortableContext;
-        set
+        protected virtual void OnWidthTracksHeight()
         {
-            if(value is IOnePageClickable valid)
+            if (WidthTracksHeight)
             {
-                PortableContext = valid;
+                _normalValues ??= new NormalButtonValues(this);
+                WidthRequest = Height;
+                if (Glyph is not null)
+                {
+                    if (Glyph.ToCssFontName() is { } fontName)
+                    {
+                        FontFamily = fontName;
+                    }
+                    if (Glyph.ToGlyph() is { } glyph)
+                    {
+                        Text = glyph;
+                    }
+                }
+                Padding = new();
+                FontSize = 22;
             }
             else
             {
-                this.ThrowHard<InvalidCastException>($"{nameof(IOnePagePlatformContext.PortableContext)} must be IOnePageClickable");
+                _normalValues?.Restore(this);
+                _normalValues = null;
             }
         }
-    }
-    public TimeSpan LongPressDelay { get => PortableContext.LongPressDelay; set => PortableContext.LongPressDelay = value; }
 
-    /// <summary>
-    /// Delegates width tracking to the portable button or the default clickable peer.
-    /// </summary>
-    public bool WidthTracksHeight
-    {
-        get => PortableContext switch
+        private void ExecuteCommand(ICommand? command)
         {
-            IOnePageButton button => button.WidthTracksHeight,
-            OPClickableImpl clickable => clickable.WidthTracksHeight,
-            _ => throw new NotSupportedException("The portable peer does not support width tracking."),
-        };
-        set
-        {
-            switch (PortableContext)
+            var parameter = CommandParameter;
+            if (command?.CanExecute(parameter) == true)
             {
-                case IOnePageButton button:
-                    button.WidthTracksHeight = value;
-                    break;
-                case OPClickableImpl clickable:
-                    clickable.WidthTracksHeight = value;
-                    break;
-                default:
-                    throw new NotSupportedException("The portable peer does not support width tracking.");
+                command.Execute(parameter);
             }
         }
-    }
 
-    /// <summary>
-    /// Exposes the long-press state owned by the portable peer.
-    /// </summary>
-    public bool IsLongPress => PortableContext.IsLongPress;
-
-    /// <summary>
-    /// Exposes the authority dictionary owned by the portable peer.
-    /// </summary>
-    public PCIAuthorityDictionary PCIAuthorities => PortableContext.PCIAuthorities;
-
-    IOnePagePortableContext IOnePageMappable.PortableContext => PortableContext.PortableContext;
-
-    IOnePagePlatformContext? IOnePageMappable.PlatformContext => PortableContext.PlatformContext;
-
-    public bool IsOnePageClickableSource { get => PortableContext.IsOnePageClickableSource; set => PortableContext.IsOnePageClickableSource = value; }
-
-    void IMauiPropertyChangedInterop.PublishPropertyChanged(PropertyChangeNotification notification)
-    {
-        PropertyChanged?.Invoke(notification.Sender, notification.Args);
-    }
-
-    private void InitializeClickableInput()
-    {
-        base.Clicked += (sender, e) => PerformClickableEvent(
-            sender, new ClickableEventArgs(e, ClickableEventType.Clicked));
-        base.Pressed += async (sender, e) =>  PerformClickableEvent(
-            sender, new ClickableEventArgs(e, ClickableEventType.Pressed));
-        base.Released += async (sender, e) => PerformClickableEvent(
-            sender, new ClickableEventArgs(e, ClickableEventType.Released));
-    }
-
-    public void PerformClickableEvent(object? sender, ClickableEventArgs e)
-    {
-        PortableContext.PerformClickableEvent(sender, e);
-    }
-
-    /// <summary>
-    /// Enters a raw local notification through the composed PCI boundary.
-    /// </summary>
-    protected new virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
-        PCI.OnPropertyChanged(propertyName);
-
-    /// <summary>
-    /// Projects component-specific values in overrides, then completes PCI through base.
-    /// </summary>
-    protected virtual void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        PCI.OnPropertyChanged(sender, e);
-        switch (e.PropertyName)
+        public void PerformClickableEvent(object? sender, ClickableEventArgs e)
         {
-            case nameof(OnePageId):
-                OnOnePageIdChanged(e);
-                break;
+            ((IOnePageClickable)PortableContext).PerformClickableEvent(sender, e);
         }
-    }
 
-    /// <summary>
-    /// Publishes PCI independently of the inherited native notification event.
-    /// </summary>
-    public new event PropertyChangedEventHandler? PropertyChanged;
+        private sealed class NormalButtonValues
+        {
+            public NormalButtonValues(Button button)
+            {
+                WidthRequest = button.WidthRequest;
+                FontFamily = button.FontFamily;
+                Text = button.Text;
+                Padding = button.Padding;
+                FontSize = button.FontSize;
+            }
 
-    public static readonly BindableProperty StdIconNameProperty =
-    BindableProperty.Create(
-        nameof(OnePageId),
-        typeof(Enum),
-        typeof(OPButton),
-        default(Enum),
-        propertyChanged: OnOnePageIdChanged);
+            public double WidthRequest { get; }
+            public string? FontFamily { get; }
+            public string? Text { get; }
+            public Thickness Padding { get; }
+            public double FontSize { get; }
 
-    private static void OnOnePageIdChanged(BindableObject bindable, object oldValue, object newValue)
-    {
-        (bindable as OPButton)?.OnOnePageIdChanged(new(nameof(OnePageId)));
-    }
-
-    private void OnOnePageIdChanged(PropertyChangedEventArgs e)
-    {
-        FontFamily = OnePageId.ToCssFontName();
-        Text = OnePageId.ToGlyph();
+            public void Restore(Button button)
+            {
+                button.WidthRequest = WidthRequest;
+                button.FontFamily = FontFamily;
+                button.Text = Text;
+                button.Padding = Padding;
+                button.FontSize = FontSize;
+            }
+        }
+        private NormalButtonValues? _normalValues;
     }
 }
-

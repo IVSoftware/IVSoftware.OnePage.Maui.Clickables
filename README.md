@@ -27,7 +27,7 @@ Package ID: IVSoftware.OnePage.Maui.Clickables
 
 Version: 1.0.0-beta.0
 
-This initial beta establishes the package scaffold. Component implementations and a stable public API are pending.
+The published beta establishes the package scaffold. The current source includes the canonical MAUI `OPButton` backed by `OPButtonImpl` from Portable Clickables.
 
 Build and generate the package from a Visual Studio Developer Command Prompt:
 
@@ -37,13 +37,12 @@ The package is generated in IVSoftware.OnePage.Maui.Clickables/bin/Release/. Bui
 
 ## Demo
 
-The root solution contains the library and its sibling `IVSoftware.OnePage.Maui.Clickables.Demo` application.
-Open `IVSoftware.OnePage.Maui.Clickables.sln` in Visual Studio and select
-`IVSoftware.OnePage.Maui.Clickables.Demo` as the startup project.
+`IVSoftware.OnePage.Maui.OPButton.Demo` is the workshop for the canonical OPButton.
+Its `LateralButton` specializes the library control and uses the library's portable button peer.
 
-The demo is a branded starter shell matching the Deck demos. Component implementations
-and interactive examples are pending.
+Keep the MAUI Mappable, Portable Clickables, and Portable Mappable repositories
+beside this repository to resolve the source project references.
 
-To launch on Windows without assembly signing or NuGet package generation:
+Run the workshop on Windows:
 
-    dotnet run --project IVSoftware.OnePage.Maui.Clickables.Demo -f net10.0-windows10.0.19041.0 -p:SignAssembly=false -p:GeneratePackageOnBuild=false
+    dotnet run --project IVSoftware.OnePage.Maui.OPButton.Demo -f net10.0-windows10.0.19041.0 -p:SignAssembly=false -p:GeneratePackageOnBuild=false
