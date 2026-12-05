@@ -6,6 +6,7 @@ using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
@@ -29,13 +30,34 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                 switch (xop.ToOPID())
                                 {
                                     case OPComponents.ModalStack:
-                                        ModelStack = xop.To<IOnePageClickableStack>();
+                                        if((ModelStack = xop.To<IOnePageClickableStack>()) is not null)
+                                        {
+                                            OnConfigurationChanged(DemoStack, EventArgs.Empty);
+                                        }
+                                        else
+                                        {
+                                            Debug.Fail("Expecting not null.");
+                                        }
                                         break;
                                     case OPComponents.CommandBarStack:
-                                        CommandBarStack = xop.To<IOnePageClickableStack>();
+                                        if ((CommandBarStack = xop.To<IOnePageClickableStack>()) is not null)
+                                        {
+                                            OnConfigurationChanged(DemoStack, EventArgs.Empty);
+                                        }
+                                        else
+                                        {
+                                            Debug.Fail("Expecting not null.");
+                                        }
                                         break;
                                     case OPComponents.DemoStack:
-                                        DemoStack = xop.To<IOnePageClickableStack>();
+                                        if ((DemoStack = xop.To<IOnePageClickableStack>()) is not null)
+                                        {
+                                            OnConfigurationChanged(DemoStack, EventArgs.Empty);
+                                        }
+                                        else
+                                        {
+                                            Debug.Fail("Expecting not null.");
+                                        }
                                         DemoStack?.ConfigurationChanged += OnConfigurationChanged;
                                         break;
                                     default:
@@ -61,7 +83,15 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 
         private void OnConfigurationChanged(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            switch ((sender as IOnePageMappable)?.OnePageId)
+            {
+                case OPComponents.DemoStack:
+                    if((sender as IOnePageClickableStack)?.StackConfig is { } type)
+                    {
+                        IconManifest = $"· {string.Join("\n· ", Enum.GetNames(type))}";
+                    }
+                    break;
+            }
         }
 
         IOnePageClickableStack ModelStack { get; set; } = null!;
@@ -85,7 +115,20 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         }
         string _status = "Click a command";
 
-        public string IconManifest => "Add · Edit · Delete · More";
+        public string IconManifest
+        {
+            get => _iconManifest;
+            set
+            {
+                if (!Equals(_iconManifest, value))
+                {
+                    _iconManifest = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        string _iconManifest = string.Empty;
+
 
         int _clickCount;
 
