@@ -28,9 +28,9 @@
                        CharacterSpacing="3"
                        HorizontalTextAlignment="Center"
                        TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
-                <Label Text="Clickable Stack&#10;Workshop"
+                <Label Text="Clickable Stack Demo"
                        FontFamily="OpenSansSemibold"
-                       FontSize="22"
+                       FontSize="18"
                        HorizontalTextAlignment="Center"
                        TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
                        SemanticProperties.HeadingLevel="Level1" />

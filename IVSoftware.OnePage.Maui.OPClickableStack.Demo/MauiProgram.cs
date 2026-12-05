@@ -1,3 +1,4 @@
+using IVSoftware.Portable.Common;
 using Microsoft.Extensions.Logging;
 
 using Microsoft.Maui.LifecycleEvents;
@@ -8,6 +9,9 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
     {
         public static MauiApp CreateMauiApp()
         {
+            "ABI".ExcludeNamespaceFromCache();
+            "WinRT".ExcludeNamespaceFromCache();
+
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()

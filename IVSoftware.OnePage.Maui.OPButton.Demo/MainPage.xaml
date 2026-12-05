@@ -33,9 +33,9 @@
                     HorizontalTextAlignment="Center"
                     TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
                 <Label
-                    Text="Button Workshop"
+                    Text="Button Demo"
                     FontFamily="OpenSansSemibold"
-                    FontSize="28"
+                    FontSize="22"
                     HorizontalTextAlignment="Center"
                     TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
                     SemanticProperties.HeadingLevel="Level1" />
