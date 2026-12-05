@@ -1,3 +1,5 @@
+using IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage;
+
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
 {
     public partial class MainPage : ContentPage
@@ -5,6 +7,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         public MainPage()
         {
             InitializeComponent();
+            CommandStack.Configure<AddEditDeleteMore>();
         }
     }
 }

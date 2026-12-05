@@ -33,13 +33,12 @@
             <Label Grid.Row="2"
                    VerticalOptions="Center"
                    HorizontalOptions="Center"
-                   Text="OPClickableStack demo scaffold"
+                   Text="Add · Edit · Delete · More"
                    TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
 
-            <op:OPClickableStack 
+            <op:OPClickableStack x:Name="CommandStack" AutomationId="CommandStack" 
                 Grid.Row="4"
-                VerticalOptions="End"
-                HorizontalOptions="Fill" />
+                VerticalOptions="End" />
         </Grid>
     </ScrollView>
 </ContentPage>
