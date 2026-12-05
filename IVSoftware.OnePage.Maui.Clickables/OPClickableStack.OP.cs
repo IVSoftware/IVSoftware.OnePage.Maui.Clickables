@@ -1,8 +1,10 @@
+using IVSoftware.OnePage.Maui.Clickables.Enums;
 using IVSoftware.OnePage.Maui.Mappable;
-using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Clickables;
+using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Common.Attributes;
+using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System;
@@ -11,7 +13,6 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml.Linq;
-using IVSoftware.OnePage.Maui.Clickables.Enums;
 
 namespace IVSoftware.OnePage.Maui.Clickables
 {
@@ -202,6 +203,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void OnContentChanged()
         {
+            if(!ReferenceEquals(base.Content, _grid))
+            {
+                this.ThrowHard<InvalidOperationException>(
+                    "OPClickableStack owns its Content.");
+            }
         }
     }
 }
