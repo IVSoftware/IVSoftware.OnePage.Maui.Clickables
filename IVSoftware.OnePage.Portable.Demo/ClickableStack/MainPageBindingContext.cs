@@ -36,6 +36,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                         break;
                                     case OPComponents.DemoStack:
                                         DemoStack = xop.To<IOnePageClickableStack>();
+                                        DemoStack?.ConfigurationChanged += OnConfigurationChanged;
                                         break;
                                     default:
                                         break;
@@ -50,15 +51,22 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                 break;
                         }
                         break;
+                    case XObjectChange.Value:
+                        break;
                     default:
                         break;
                 }
             };
         }
 
-        IOnePageClickableStack ModelStack { get; set; }
-        IOnePageClickableStack CommandBarStack { get; set; }
-        IOnePageClickableStack DemoStack { get; set; }
+        private void OnConfigurationChanged(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        IOnePageClickableStack ModelStack { get; set; } = null!;
+        IOnePageClickableStack CommandBarStack { get; set; } = null!;
+        IOnePageClickableStack DemoStack { get; set; } = null!;
 
         /// <summary>
         /// Describes the last command handled by this page's sink.

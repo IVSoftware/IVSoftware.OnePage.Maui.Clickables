@@ -25,6 +25,10 @@ namespace IVSoftware.OnePage.Portable.Demo.Button
         string Text { get; set; }
         string Status { get; }
     }
+
+    /// <summary>
+    /// Owns the button workshop's state, commands, and routed clickable sink.
+    /// </summary>
     public class MainPageBindingContext
         : INotifyPropertyChanged
         , IOnePageClickableSink
@@ -37,6 +41,9 @@ namespace IVSoftware.OnePage.Portable.Demo.Button
         /// <summary>
         /// Attaches this page's button and platform services without introducing a MAUI dependency.
         /// </summary>
+        /// <remarks>
+        /// The page calls this once after XAML initialization, on the UI thread.
+        /// </remarks>
         public void InitializeComponent(
             ILateralButton counterButton,
             Func<Action<ILateralButton>, ICommand> createCommand,
@@ -59,6 +66,7 @@ namespace IVSoftware.OnePage.Portable.Demo.Button
         Func<OnePageModifier> _readModifiers = () => 0;
         Func<string, string, Task> _showAlertAsync = (_, _) => Task.CompletedTask;
         Action<string> _announce = _ => { };
+
         public ILateralButton CounterBtn
         {
             get => _counterBtn;
@@ -140,9 +148,7 @@ namespace IVSoftware.OnePage.Portable.Demo.Button
         public ICommand CounterButtonAlternateClickedCommand { get; private set; } = null!;
         private void OnCounterButtonAlternateClicked(ILateralButton context)
         {
-            bool isControl = false;
-
-            isControl = _readModifiers().HasFlag(OnePageModifier.Control);
+            bool isControl = _readModifiers().HasFlag(OnePageModifier.Control);
 
             if (isControl)
             {
