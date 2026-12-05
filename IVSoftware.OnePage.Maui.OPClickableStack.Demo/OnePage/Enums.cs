@@ -19,4 +19,24 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage
         [OnePageGlyph("onepage-icons", "ellipsis-horizontal")]
         More,
     }
+
+    enum CommandStackConfig
+    {
+        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "help-circled-alt")]
+        // [OnePageInfoText("*", "Welcome")]
+        // [OnePageHint]
+        InfoOverlay,
+
+        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "search")]
+        NavSearchBar,
+
+        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "doc")]
+        ContentDeck,
+
+        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "ellipsis-vertical")]
+        ModalStack,
+
+        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "ellipsis-horizontal")]
+        CommandBarStack,
+    }
 }

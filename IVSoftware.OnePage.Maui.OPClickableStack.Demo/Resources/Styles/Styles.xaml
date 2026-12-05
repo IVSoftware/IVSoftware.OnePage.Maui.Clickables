@@ -4,18 +4,16 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/">
 
-    <Style TargetType="op:OPButton" ApplyToDerivedTypes="True">
-        <Setter Property="BackgroundColor" Value="Transparent" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
-        <Setter Property="FontSize" Value="22" />
-        <Setter Property="BorderWidth" Value="0" />
-        <Setter Property="Padding" Value="0" />
+    <!-- Clickables supplies defaults automatically. Optional app-owned replacements:
+    <Style x:Key="OPButtonStyle" TargetType="op:OPButton">
+        <Setter Property="TextColor" Value="Orange" />
     </Style>
-
     <Style TargetType="op:OPClickableStack" ApplyToDerivedTypes="True">
-        <Setter Property="HorizontalOptions" Value="Fill" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#0A000000, Dark=#0AFFFFFF}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
     </Style>
+    The implicit OPClickableStack style is the sentinel: supplying it opts out of
+    package default registration, so supply OPButtonStyle alongside it.
+    -->
 
     <Style TargetType="ActivityIndicator">
         <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />

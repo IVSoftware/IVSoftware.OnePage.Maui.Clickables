@@ -125,6 +125,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void InitializeComponent()
         {
+            ClickableStyles.EnsureDefaults();
+            SetDynamicResource(StyleProperty, ClickableStyles.ButtonStyleKey);
+
             base.Pressed += (sender, nativeArgs) =>
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Pressed);

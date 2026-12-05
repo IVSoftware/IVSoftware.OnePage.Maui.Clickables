@@ -8,7 +8,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         public MainPage()
         {
             InitializeComponent();
-            CommandStack.Configure<AddEditDeleteMore>();
+            CommandStack.Configure<CommandStackConfig>();
             Framework.Model.Add(CommandStack.XOP);
         }
     }

@@ -86,6 +86,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void InitializeComponent()
         {
+            ClickableStyles.EnsureDefaults();
+
             ControlTemplate = new ControlTemplate(() => Grid);
             Configure(PortableContext.StackConfig ?? typeof(Blank));
 

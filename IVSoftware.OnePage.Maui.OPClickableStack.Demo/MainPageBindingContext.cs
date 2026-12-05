@@ -45,18 +45,87 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
             if (e.Visited.Add(this))
             {
                 DescendantClickableEvent?.Invoke(this, e);
-                if (!e.Handled && e.EventType == ClickableEventType.Clicked &&
-                    sender is IOnePageButton { IsLongPress: false } button &&
-                    button.OnePageId is AddEditDeleteMore command)
+                if (sender is IOnePageMappable opm)
                 {
-                    Status = $"{command} clicked ({++_clickCount})";
-                    e.Handled = true;
+#if DEBUG
+                    var model = Framework.Model.ToString();
+#endif                    
+                    if (!e.Handled)
+                    {
+                        switch (e.EventType)
+                        {
+                            case ClickableEventType.Pressed:
+                                if(!Equals(_prevCick, opm.OnePageId))
+                                {
+                                    _prevCick = opm.OnePageId;
+                                    _clickCount = 0;
+                                }
+                                Status = $"{opm.OnePageId}: {e.EventType}";
+                                switch (opm.OnePageId)
+                                {
+                                    case CommandStackConfig.InfoOverlay:
+                                        e.Handled = OnInfoOverlayPressed(sender, e);
+                                        break;
+                                    case CommandStackConfig.NavSearchBar:
+                                        e.Handled = OnNavSearchBarPressed(sender, e);
+                                        break;
+                                    case CommandStackConfig.ContentDeck:
+                                        e.Handled = OnContentDeckPressed(sender, e);
+                                        break;
+                                    case CommandStackConfig.ModalStack:
+                                        e.Handled = OnModalStackPressed(sender, e);
+                                        break;
+                                    case CommandStackConfig.CommandBarStack:
+                                        e.Handled = OnCommandBarStackPressed(sender, e);
+                                        break;
+                                    default:
+                                        break;
+                                }
+                                break;
+                            case ClickableEventType.Clicked:
+                                break;
+                            case ClickableEventType.LongPressed:
+                                Status = $"{opm.OnePageId}: {e.EventType}";
+                                break;
+                            case ClickableEventType.Released:
+                                Status = $"{opm.OnePageId}: {e.EventType}: {++_clickCount}";
+                                break;
+                            default:
+                                break;
+                        }
+                    }
                 }
             }
             else
             {
                 this.ThrowHard<InvalidOperationException>("CRITICAL FAULT: Unexpected Reentry");
             }
+        }
+        Enum? _prevCick;
+
+        private bool OnInfoOverlayPressed(object sender, ClickableEventArgs e)
+        {
+            return true;
+        }
+
+        private bool OnNavSearchBarPressed(object sender, ClickableEventArgs e)
+        {
+            return true;
+        }
+
+        private bool OnContentDeckPressed(object sender, ClickableEventArgs e)
+        {
+            return true;
+        }
+
+        private bool OnModalStackPressed(object sender, ClickableEventArgs e)
+        {
+            return true;
+        }
+
+        private bool OnCommandBarStackPressed(object sender, ClickableEventArgs e)
+        {
+            return true;
         }
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>

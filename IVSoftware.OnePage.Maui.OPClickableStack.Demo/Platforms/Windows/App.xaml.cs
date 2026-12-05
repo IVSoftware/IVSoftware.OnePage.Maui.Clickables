@@ -23,6 +23,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo.WinUI
         /// </summary>
         internal static void InitializeWindowPlacement(Microsoft.UI.Xaml.Window window)
         {
+            QueueInitialActivationRefresh(window);
             window.Activate();
 
             IntPtr hWnd = WinRT.Interop.WindowNative.GetWindowHandle(window);
@@ -46,6 +47,84 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo.WinUI
                 workArea.X + (workArea.Width - appWindow.Size.Width) / 2,
                 workArea.Y + (workArea.Height - appWindow.Size.Height) / 2));
             appWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "appicon.ico"));
+        }
+
+        /// <summary>
+        /// Refreshes loaded Windows content once after its first settled activation.
+        /// </summary>
+        private static void QueueInitialActivationRefresh(Microsoft.UI.Xaml.Window window)
+        {
+            var isActive = false;
+            var refreshQueued = false;
+            FrameworkElement? pendingContent = null;
+            window.Activated += OnActivated;
+            window.Closed += OnClosed;
+
+            void OnActivated(object sender, WindowActivatedEventArgs args)
+            {
+                isActive = args.WindowActivationState != WindowActivationState.Deactivated;
+                if (isActive)
+                {
+                    QueueRefresh();
+                }
+            }
+
+            void QueueRefresh()
+            {
+                if (!refreshQueued)
+                {
+                    refreshQueued = window.DispatcherQueue.TryEnqueue(
+                        Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, Refresh);
+                }
+            }
+
+            void Refresh()
+            {
+                refreshQueued = false;
+                if (!isActive || window.Content is not FrameworkElement content)
+                {
+                    return;
+                }
+
+                if (!content.IsLoaded)
+                {
+                    if (pendingContent is null)
+                    {
+                        pendingContent = content;
+                        content.Loaded += OnContentLoaded;
+                    }
+                    return;
+                }
+
+                Detach();
+                content.InvalidateArrange();
+                content.UpdateLayout();
+            }
+
+            void OnContentLoaded(object sender, RoutedEventArgs args)
+            {
+                if (isActive)
+                {
+                    QueueRefresh();
+                }
+            }
+
+            void OnClosed(object sender, WindowEventArgs args)
+            {
+                isActive = false;
+                Detach();
+            }
+
+            void Detach()
+            {
+                window.Activated -= OnActivated;
+                window.Closed -= OnClosed;
+                if (pendingContent is not null)
+                {
+                    pendingContent.Loaded -= OnContentLoaded;
+                    pendingContent = null;
+                }
+            }
         }
 
         private const int USER_DEFAULT_SCREEN_DPI = 96;

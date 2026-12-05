@@ -57,6 +57,35 @@ Run the scaffold on Windows:
     dotnet run --project IVSoftware.OnePage.Maui.OPClickableStack.Demo -f net10.0-windows10.0.19041.0 -p:SignAssembly=false -p:GeneratePackageOnBuild=false -p:TreatWarningsAsErrors=false -p:WarningsAsErrors=
 
 
+## Clickable styles
+
+The MAUI library carries `ClickableStyles`: a named `OPButtonStyle` targeting
+`OPButton`, and an implicit `OPClickableStack` style applying to derived stacks.
+Both adapt to the app's light/dark theme without requiring app color resources.
+The stack demo uses these package defaults directly.
+
+The first clickable installs the dictionary into the current application's
+merged resources unless an implicit `OPClickableStack` style already exists.
+That type is the sentinel for app-owned styling. Apps may optionally provide:
+
+```xml
+<Style x:Key="OPButtonStyle" TargetType="op:OPButton">
+    <Setter Property="TextColor" Value="Orange" />
+</Style>
+<Style TargetType="op:OPClickableStack" ApplyToDerivedTypes="True">
+    <Setter Property="BackgroundColor" Value="Transparent" />
+</Style>
+```
+
+Supply these app resources before constructing clickables. Supplying the stack
+sentinel opts out of the whole default dictionary, so include `OPButtonStyle`
+alongside it. A named app `OPButtonStyle` supplied on its own is also preserved.
+Buttons resolve `OPButtonStyle` dynamically; an explicit per-button `Style`
+remains available through normal MAUI property precedence. App resources can
+also merge `<op:ClickableStyles />` explicitly when needed before any control
+is created. The package does not change stack composition, metrics, glyphs,
+commands, or portable ownership.
+
 ## OnePage namespace policy
 
 Keep the package and CLR namespace plural: `IVSoftware.OnePage.Maui.Clickables`.

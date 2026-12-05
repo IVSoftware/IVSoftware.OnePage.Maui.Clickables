@@ -10,7 +10,7 @@
         <local:MainPageBindingContext />
     </ContentPage.BindingContext>
     <ScrollView>
-        <Grid RowDefinitions="100, *, *, *, *">
+        <Grid RowDefinitions="100, *, *, *, *, *, *">
             <Image Grid.Row="0"
                    HorizontalOptions="Center"
                    VerticalOptions="Center"
@@ -48,8 +48,10 @@
                    VerticalOptions="Center"
                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
 
-            <op:OPClickableStack x:Name="CommandStack" AutomationId="CommandStack" 
-                Grid.Row="4"
+            <op:OPClickableStack 
+                x:Name="CommandStack"
+                AutomationId="CommandStack" 
+                Grid.Row="6"
                 VerticalOptions="End" />
         </Grid>
     </ScrollView>
