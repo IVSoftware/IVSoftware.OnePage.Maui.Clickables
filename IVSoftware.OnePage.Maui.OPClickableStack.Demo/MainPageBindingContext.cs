@@ -35,6 +35,9 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
             }
         }
         string _status = "Click a command";
+
+        public string IconManifest => "Add · Edit · Delete · More";
+
         int _clickCount;
 
         /// <summary>
@@ -63,19 +66,19 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                                 Status = $"{opm.OnePageId}: {e.EventType}";
                                 switch (opm.OnePageId)
                                 {
-                                    case CommandStackConfig.InfoOverlay:
+                                    case DemoStackConfig.InfoOverlay:
                                         e.Handled = OnInfoOverlayPressed(sender, e);
                                         break;
-                                    case CommandStackConfig.NavSearchBar:
+                                    case DemoStackConfig.NavSearchBar:
                                         e.Handled = OnNavSearchBarPressed(sender, e);
                                         break;
-                                    case CommandStackConfig.ContentDeck:
+                                    case DemoStackConfig.ContentDeck:
                                         e.Handled = OnContentDeckPressed(sender, e);
                                         break;
-                                    case CommandStackConfig.ModalStack:
+                                    case DemoStackConfig.ModalStack:
                                         e.Handled = OnModalStackPressed(sender, e);
                                         break;
-                                    case CommandStackConfig.CommandBarStack:
+                                    case DemoStackConfig.CommandBarStack:
                                         e.Handled = OnCommandBarStackPressed(sender, e);
                                         break;
                                     default:

@@ -196,12 +196,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
                         OnPortableContextChanged();
                         break;
                     case nameof(RowHeight):
-                        ConfigurePlatform();
+                        ConfigurePlatform(auth);
                         break;
                 }
                 base.OnPropertyChanged(e.PropertyName);
             }
         }
-
     }
 }

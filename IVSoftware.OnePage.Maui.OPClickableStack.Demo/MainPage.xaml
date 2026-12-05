@@ -15,21 +15,21 @@
                    HorizontalOptions="Center"
                    VerticalOptions="Center"
                    Source="onepage.png"
-                   WidthRequest="64"
-                   HeightRequest="64"
+                   WidthRequest="48"
+                   HeightRequest="48"
                    Aspect="AspectFit"
                    SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
 
             <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="4">
                 <Label Text="ONEPAGE"
                        FontFamily="OpenSansSemibold"
-                       FontSize="14"
+                       FontSize="12"
                        CharacterSpacing="3"
                        HorizontalTextAlignment="Center"
                        TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
                 <Label Text="Clickable Stack&#10;Workshop"
                        FontFamily="OpenSansSemibold"
-                       FontSize="28"
+                       FontSize="22"
                        HorizontalTextAlignment="Center"
                        TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
                        SemanticProperties.HeadingLevel="Level1" />
@@ -38,7 +38,7 @@
             <Label Grid.Row="2"
                    VerticalOptions="Center"
                    HorizontalOptions="Center"
-                   Text="Add · Edit · Delete · More"
+                   Text="{Binding IconManifest}"
                    TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
 
             <Label Grid.Row="3"
@@ -48,9 +48,25 @@
                    VerticalOptions="Center"
                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
 
-            <op:OPClickableStack 
+            <op:OPClickableStack
+                x:Name="ModalStack"
+                AutomationId="ModalStack"
+                ButtonHeight="44"
+                Grid.Row="6"
+                VerticalOptions="End" />
+
+            <op:OPClickableStack
                 x:Name="CommandStack"
-                AutomationId="CommandStack" 
+                AutomationId="CommandStack"
+                ButtonHeight="44"
+                Grid.Row="6"
+                VerticalOptions="End" />
+
+            <op:OPClickableStack
+                x:Name="DemoStack"
+                StackConfig="{x:Type op:DemoStackConfig}"
+                AutomationId="DemoStack"
+                ButtonHeight="44"
                 Grid.Row="6"
                 VerticalOptions="End" />
         </Grid>

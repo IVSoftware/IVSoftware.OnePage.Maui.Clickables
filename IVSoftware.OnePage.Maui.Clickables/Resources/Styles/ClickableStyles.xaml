@@ -11,6 +11,13 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!-- Stack layout also applies to retained plain Button peers. -->
+    <Style Class="OPClickableStackButton" TargetType="Button" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
     <Style TargetType="local:OPClickableStack" ApplyToDerivedTypes="True">
         <Setter Property="HorizontalOptions" Value="Fill" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#0A000000, Dark=#0AFFFFFF}" />

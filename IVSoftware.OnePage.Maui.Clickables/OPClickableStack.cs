@@ -7,6 +7,7 @@ using IVSoftware.OnePage.Portable.Mappable.PCI;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using IVSoftware.Portable.Disposable;
 
 namespace IVSoftware.OnePage.Maui.Clickables
 {
@@ -31,13 +32,47 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
-        public Type? StackConfig => ((IOnePageClickableStack)PortableContext).StackConfig;
+
+        public static readonly BindableProperty StackConfigProperty =
+            BindableProperty.Create(
+                nameof(StackConfig),
+                typeof(Type),
+                typeof(OPClickableStack),
+                propertyChanged: (bindable, oldValue, newValue) =>
+                {
+                    if (newValue is Type type && type.IsEnum)
+                    {
+                        ((OPClickableStack)bindable).Configure(type);
+                    }
+                });
+
+        /// <summary>
+        /// Configures the portable stack from an enum type supplied by XAML or code.
+        /// </summary>
+        public Type? StackConfig
+        {
+            get => PortableContext.StackConfig;
+            internal set => SetValue(StackConfigProperty, value);
+        }
 
         Grid? _grid = null;
 
+        public event EventHandler ConfigurationChanged
+        {
+            add
+            {
+                ((IOnePageConfigurable)PortableContext).ConfigurationChanged += value;
+            }
+
+            remove
+            {
+                ((IOnePageConfigurable)PortableContext).ConfigurationChanged -= value;
+            }
+        }
+
         public void Configure<T>() where T : struct, Enum => Configure(typeof(T));
 
-        public void Configure(Type? type)
+        public void Configure(Type type)
         {
             var auth = PortableContext.PCIAuthorities[nameof(Configure)];
             using (auth.RequestAuthority(Provenance.Platform))
@@ -46,11 +81,17 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 {
                     PortableContext.Configure(type);
                 }
-                ConfigurePlatform();
+                ConfigurePlatform(auth);
+                if (auth.Authority == Provenance.Platform &&
+                    auth.TryGetValue("inpc", out var callback) &&
+                    callback is Action onConfigurationChanged)
+                {
+                    onConfigurationChanged();
+                }
             }
         }
 
-        private void ConfigurePlatform()
+        private void ConfigurePlatform(AuthorityEpochProvider<Provenance> auth)
         {
             Grid.Children.Clear();
             Grid.RowDefinitions.Clear();
@@ -73,9 +114,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     button.MinimumWidthRequest = PortableContext.ButtonMinimumHeight;
                     button.MinimumHeightRequest = PortableContext.ButtonMinimumHeight;
                     button.Margin = ButtonMargin;
-                    button.Padding = new Thickness();
-                    button.HorizontalOptions = LayoutOptions.Center;
-                    button.VerticalOptions = LayoutOptions.Center;
+                    if (button.StyleClass is null)
+                    {
+                        button.StyleClass = new List<string> { "OPClickableStackButton" };
+                    }
+                    else if (!button.StyleClass.Contains("OPClickableStackButton"))
+                    {
+                        button.StyleClass.Add("OPClickableStackButton");
+                    }
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
                     var assembly = peer.OnePageId.GetType().Assembly;
@@ -98,6 +144,13 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
             HeightRequest = PortableContext.StackHeight;
             IsVisible = PortableContext.RowCount > 0;
+            if (auth.Authority is Provenance.Platform)
+            {
+                if (auth.TryGetValue(nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), out var inpc))
+                {
+                    (inpc as Action)?.Invoke();
+                }
+            }
         }
     }
 }
