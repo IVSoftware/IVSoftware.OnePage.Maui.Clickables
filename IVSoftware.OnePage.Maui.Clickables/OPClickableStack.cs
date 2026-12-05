@@ -21,7 +21,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                         VerticalOptions = LayoutOptions.Fill,
                         HorizontalOptions = LayoutOptions.Fill,
                     };
-                    Content = _grid;
                 }
                 return _grid;
             }

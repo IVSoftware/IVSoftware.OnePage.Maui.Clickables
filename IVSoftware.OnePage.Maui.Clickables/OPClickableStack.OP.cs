@@ -19,7 +19,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
     /// <summary>
     /// Presents the portable peer through the selected native control.
     /// </summary>
-    partial class OPClickableStack : ContentView, IOnePagePlatformContext
+    partial class OPClickableStack : TemplatedView, IOnePagePlatformContext
     {
         /// <summary>
         /// Creates the portable peer around this platform endpoint.
@@ -86,7 +86,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void InitializeComponent()
         {
-            Content = Grid;
+            ControlTemplate = new ControlTemplate(() => Grid);
             Configure<Blank>();
 
             // Initialize event-to-eventCommand mappings here.
@@ -193,21 +193,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(PortableContext):
                         OnPortableContextChanged();
                         break;
-                    case nameof(Content):
-                        OnContentChanged();
-                        break;
                 }
                 base.OnPropertyChanged(e.PropertyName);
             }
         }
 
-        private void OnContentChanged()
-        {
-            if(!ReferenceEquals(base.Content, _grid))
-            {
-                this.ThrowHard<InvalidOperationException>(
-                    "OPClickableStack owns its Content.");
-            }
-        }
     }
 }
