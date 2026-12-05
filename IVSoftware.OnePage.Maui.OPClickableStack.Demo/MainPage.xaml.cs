@@ -1,4 +1,5 @@
 using IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage;
+using IVSoftware.OnePage.Portable.Mappable;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
 {
@@ -8,6 +9,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         {
             InitializeComponent();
             CommandStack.Configure<AddEditDeleteMore>();
+            Framework.Model.Add(CommandStack.XOP);
         }
     }
 }
