@@ -3,13 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
              xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.OPButton.Demo"
-             xmlns:bc="clr-namespace:IVSoftware.OnePage.Portable.Demo.BindingContext;assembly=IVSoftware.OnePage.Portable.Demo"
+             xmlns:bc="clr-namespace:IVSoftware.OnePage.Portable.Demo.Button;assembly=IVSoftware.OnePage.Portable.Demo"
              xmlns:gp="clr-namespace:IVSoftware.Portable;assembly=IVSoftware.GlyphProvider.Portable"
              x:Class="IVSoftware.OnePage.Maui.OPButton.Demo.MainPage"
              BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}">
 
     <ContentPage.BindingContext>
-        <local:MainPageBindingContext/>
+        <bc:MainPageBindingContext/>
     </ContentPage.BindingContext>
     <ScrollView>
         <Grid

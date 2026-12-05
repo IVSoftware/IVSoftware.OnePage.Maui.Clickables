@@ -29,10 +29,13 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                 switch (xop.ToOPID())
                                 {
                                     case OPComponents.ModalStack:
+                                        ModelStack = xop.To<IOnePageClickableStack>();
                                         break;
                                     case OPComponents.CommandBarStack:
+                                        CommandBarStack = xop.To<IOnePageClickableStack>();
                                         break;
                                     case OPComponents.DemoStack:
+                                        DemoStack = xop.To<IOnePageClickableStack>();
                                         break;
                                     default:
                                         break;
