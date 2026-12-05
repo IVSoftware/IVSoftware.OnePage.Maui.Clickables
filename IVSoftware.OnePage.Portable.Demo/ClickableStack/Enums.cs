@@ -1,4 +1,4 @@
-﻿using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,36 +14,36 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 
     public enum AddEditDeleteMore
     {
-        [OnePageGlyph("onepage-icons", "add")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Add))]
         Add,
 
-        [OnePageGlyph("onepage-icons", "edit")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Edit))]
         Edit,
 
-        [OnePageGlyph("onepage-icons", "delete")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Delete))]
         Delete,
 
-        [OnePageGlyph("onepage-icons", "ellipsis-horizontal")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.EllipsisHorizontal))]
         More,
     }
 
     public enum DemoStackConfig
     {
-        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "help-circled-alt")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.HelpCircledAlt))]
         // [OnePageInfoText("*", "Welcome")]
         // [OnePageHint]
         InfoOverlay,
 
-        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "search")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Search))]
         NavSearchBar,
 
-        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "doc")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Doc))]
         ContentDeck,
 
-        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "ellipsis-horizontal")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.EllipsisHorizontal))]
         CommandBarStack,
 
-        [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "ellipsis-vertical")]
+        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.EllipsisVertical))]
         ModalStack,
     }
 }

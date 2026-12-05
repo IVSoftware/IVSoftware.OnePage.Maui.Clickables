@@ -1,5 +1,7 @@
 using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.Portable;
+using System.Diagnostics;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
 {
@@ -11,7 +13,33 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
             Framework.Model.Add(ModalStack.XOP);
             Framework.Model.Add(CommandStack.XOP);
             Framework.Model.Add(DemoStack.XOP);
+            _ = InitAsync();
         }
+
+        private async Task InitAsync()
+        {
+            await GlyphProvider.BoostCache();
+#if DEBUG
+            // Generate one enum definition per config.json discovered in the assembly.
+            // Many apps have more than one font kit, and multiple bundles will produce multiple enums.
+            string[] prototypes = await GlyphProvider.CreateEnumPrototypes();
+
+            Debug.Assert(
+                prototypes.Any(),
+                "You should also see prototypes for any additional config.json files " +
+                "that you've marked as Embedded Resource. (Note: in WPF, this must be " +
+                "EmbeddedResource - not Resource - for discovery to work.)"
+            );
+
+            var enumsGen =
+                string.Join(
+                    $"{Environment.NewLine}{Environment.NewLine}",
+                    prototypes);
+
+            { } // < Set a debug break HERE to copy the `enumsGen` from text visualizer to your code.
+#endif
+        }
+
         new MainPageBindingContext BindingContext => (MainPageBindingContext)base.BindingContext;
     }
 }

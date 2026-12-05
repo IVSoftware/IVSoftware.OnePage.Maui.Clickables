@@ -185,6 +185,18 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
+        /// <summary>
+        /// Re-evaluates compact presentation when the platform font services become available.
+        /// </summary>
+        protected override void OnHandlerChanged()
+        {
+            base.OnHandlerChanged();
+            if (_portableContext?.WidthTracksHeight == true)
+            {
+                OnWidthTracksHeight();
+            }
+        }
+
         protected virtual void OnGlyphChanged()
         {
             OnWidthTracksHeight();
@@ -196,16 +208,22 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 _normalValues ??= new NormalButtonValues(this);
                 WidthRequest = Height;
-                if (Glyph is not null)
+                var fontName = Glyph?.ToCssFontName();
+                var fontRegistrar = Handler?.MauiContext?.Services.GetService(typeof(IFontRegistrar)) as IFontRegistrar;
+                var glyph = Glyph?.ToGlyph();
+                if (!string.IsNullOrEmpty(glyph) &&
+                    !string.IsNullOrEmpty(fontName) &&
+                    !string.IsNullOrEmpty(fontRegistrar?.GetFont(fontName)))
                 {
-                    if (Glyph.ToCssFontName() is { } fontName)
-                    {
-                        FontFamily = fontName;
-                    }
-                    if (Glyph.ToGlyph() is { } glyph)
-                    {
-                        Text = glyph;
-                    }
+                    FontFamily = fontName;
+                    Text = glyph;
+                }
+                else
+                {
+                    // Render the identity initial with the saved text font, never the icon font.
+                    FontFamily = _normalValues.FontFamily;
+                    var identity = OnePageId?.ToString();
+                    Text = string.IsNullOrEmpty(identity) ? string.Empty : identity.Substring(0, 1).ToUpper();
                 }
                 Padding = new();
                 FontSize = 22;
