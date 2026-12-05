@@ -1,4 +1,4 @@
-using IVSoftware.OnePage.Maui.Clickables.Enums;
+using IVSoftware.OnePage.Portable.Clickables.Enums;
 using IVSoftware.OnePage.Maui.Mappable;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable;
@@ -87,7 +87,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         private void InitializeComponent()
         {
             ControlTemplate = new ControlTemplate(() => Grid);
-            Configure<Blank>();
+            Configure(PortableContext.StackConfig ?? typeof(Blank));
 
             // Initialize event-to-eventCommand mappings here.
         }
@@ -192,6 +192,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 {
                     case nameof(PortableContext):
                         OnPortableContextChanged();
+                        break;
+                    case nameof(RowHeight):
+                        ConfigurePlatform();
                         break;
                 }
                 base.OnPropertyChanged(e.PropertyName);

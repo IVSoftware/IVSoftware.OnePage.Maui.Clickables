@@ -5,4 +5,4 @@ using XmlnsPrefixAttribute = Microsoft.Maui.Controls.XmlnsPrefixAttribute;
 [assembly: XmlnsPrefix("http://schemas.ivsoftware.com/2026/onepage/maui/", "op")]
 [assembly: XmlnsDefinition("http://schemas.ivsoftware.com/2026/onepage/maui/", "IVSoftware.OnePage.Portable.Clickables", AssemblyName = "IVSoftware.OnePage.Portable.Clickables")]
 [assembly: XmlnsDefinition("http://schemas.ivsoftware.com/2026/onepage/maui/", "IVSoftware.OnePage.Portable.Clickables.Events", AssemblyName = "IVSoftware.OnePage.Portable.Clickables")]
-[assembly: XmlnsDefinition("http://schemas.ivsoftware.com/2026/onepage/maui/", "IVSoftware.OnePage.Maui.Clickables.Enums")]
+[assembly: XmlnsDefinition("http://schemas.ivsoftware.com/2026/onepage/maui/", "IVSoftware.OnePage.Portable.Clickables.Enums", AssemblyName = "IVSoftware.OnePage.Portable.Clickables")]
