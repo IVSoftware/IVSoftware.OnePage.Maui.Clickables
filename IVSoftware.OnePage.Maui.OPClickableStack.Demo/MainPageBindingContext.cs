@@ -3,9 +3,11 @@ using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Common.Exceptions;
+using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
 {
@@ -17,7 +19,44 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         public MainPageBindingContext()
         {
             Framework.Model.SetBoundAttributeValue(this, "app");
+            Framework.Model.Changed += (sender, e) =>
+            {
+                switch (e.ObjectChange)
+                {
+                    case XObjectChange.Add:
+                        switch (sender)
+                        {
+                            case XElement xop:
+                                switch (xop.ToOPID())
+                                {
+                                    case OPComponents.ModalStack:
+                                        break;
+                                    case OPComponents.CommandBarStack:
+                                        break;
+                                    case OPComponents.DemoStack:
+                                        break;
+                                    default:
+                                        break;
+                                }
+                                break;
+                            case XBoundAttribute xba:
+                                switch (xba.Parent?.ToOPID())
+                                {
+                                    default:
+                                        break;
+                                }
+                                break;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            };
         }
+
+        IOnePageClickableStack ModelStack { get; set; }
+        IOnePageClickableStack CommandBarStack { get; set; }
+        IOnePageClickableStack DemoStack { get; set; }
 
         /// <summary>
         /// Describes the last command handled by this page's sink.
@@ -133,6 +172,10 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+        internal void InitializeComponent(params IOnePagePortableContext[] impls)
+        {
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
         public event EventHandler<ClickableEventArgs>? DescendantClickableEvent;

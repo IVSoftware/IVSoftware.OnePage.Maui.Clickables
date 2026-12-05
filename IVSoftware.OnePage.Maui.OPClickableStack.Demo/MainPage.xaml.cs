@@ -7,7 +7,10 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         public MainPage()
         {
             InitializeComponent();
+            Framework.Model.Add(ModalStack.XOP);
             Framework.Model.Add(CommandStack.XOP);
+            Framework.Model.Add(DemoStack.XOP);
         }
+        new MainPageBindingContext MainPageBindingContext => (MainPageBindingContext)base.BindingContext;
     }
 }

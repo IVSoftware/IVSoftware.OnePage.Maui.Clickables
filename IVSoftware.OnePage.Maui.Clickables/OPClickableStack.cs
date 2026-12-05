@@ -83,7 +83,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 }
                 ConfigurePlatform(auth);
                 if (auth.Authority == Provenance.Platform &&
-                    auth.TryGetValue("inpc", out var callback) &&
+                    auth.TryGetValue(nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), out var callback) &&
                     callback is Action onConfigurationChanged)
                 {
                     onConfigurationChanged();

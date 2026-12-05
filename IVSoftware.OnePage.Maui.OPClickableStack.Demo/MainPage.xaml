@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
              xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.OPClickableStack.Demo"
+             xmlns:enum="clr-namespace:IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage"
+             xmlns:bc="clr-namespace:IVSoftware.OnePage.Portable.Demo.BindingContext;assembly=IVSoftware.OnePage.Portable.Demo"
              x:DataType="local:MainPageBindingContext"
              x:Class="IVSoftware.OnePage.Maui.OPClickableStack.Demo.MainPage"
              BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}">
@@ -50,6 +52,7 @@
 
             <op:OPClickableStack
                 x:Name="ModalStack"
+                OnePageId="{Static enum:OPComponents.ModalStack}"
                 AutomationId="ModalStack"
                 ButtonHeight="44"
                 Grid.Row="6"
@@ -57,6 +60,7 @@
 
             <op:OPClickableStack
                 x:Name="CommandStack"
+                OnePageId="{Static enum:OPComponents.CommandBarStack}"
                 AutomationId="CommandStack"
                 ButtonHeight="44"
                 Grid.Row="6"
@@ -64,6 +68,7 @@
 
             <op:OPClickableStack
                 x:Name="DemoStack"
+                OnePageId="{Static enum:OPComponents.DemoStack}"
                 StackConfig="{x:Type op:DemoStackConfig}"
                 AutomationId="DemoStack"
                 ButtonHeight="44"

@@ -5,6 +5,13 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage
 {
+    enum OPComponents
+    {
+        ModalStack,
+        CommandBarStack,
+        DemoStack,
+    }
+
     enum AddEditDeleteMore
     {
         [OnePageGlyph("onepage-icons", "add")]
