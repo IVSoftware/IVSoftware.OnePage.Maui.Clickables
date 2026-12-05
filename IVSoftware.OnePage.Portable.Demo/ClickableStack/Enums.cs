@@ -1,18 +1,18 @@
-﻿using System;
-using IVSoftware.OnePage.Portable.Mappable.Attributes;
+﻿using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage
+namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 {
-    enum OPComponents
+    public enum OPComponents
     {
         ModalStack,
         CommandBarStack,
         DemoStack,
     }
 
-    enum AddEditDeleteMore
+    public enum AddEditDeleteMore
     {
         [OnePageGlyph("onepage-icons", "add")]
         Add,
@@ -27,7 +27,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage
         More,
     }
 
-    enum DemoStackConfig
+    public enum DemoStackConfig
     {
         [OnePageGlyph(FontFamily = "onepage-icons", GlyphName = "help-circled-alt")]
         // [OnePageInfoText("*", "Welcome")]

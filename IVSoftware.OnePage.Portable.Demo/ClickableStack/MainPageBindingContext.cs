@@ -1,15 +1,14 @@
-using IVSoftware.OnePage.Maui.OPClickableStack.Demo.OnePage;
-using IVSoftware.OnePage.Portable.Clickables;
+﻿using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
-
-namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
+namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 {
     /// <summary>
     /// Receives command clicks through the application's XML ancestry and publishes demo feedback.
@@ -97,7 +96,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                         switch (e.EventType)
                         {
                             case ClickableEventType.Pressed:
-                                if(!Equals(_prevCick, opm.OnePageId))
+                                if (!Equals(_prevCick, opm.OnePageId))
                                 {
                                     _prevCick = opm.OnePageId;
                                     _clickCount = 0;

@@ -68,15 +68,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Remove="Resources\Fonts\icon-basics\config.json" />
 	  <None Remove="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
-	  <None Remove="Resources\Fonts\onepage-icons\config.json" />
 	  <None Remove="Resources\Fonts\onepage-icons\font\onepage-icons.ttf" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <EmbeddedResource Include="Resources\Fonts\icon-basics\config.json" />
-	  <EmbeddedResource Include="Resources\Fonts\onepage-icons\config.json" />
 	</ItemGroup>
 
 	<ItemGroup>

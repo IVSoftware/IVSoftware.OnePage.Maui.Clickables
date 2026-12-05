@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.OnePage.Portable.Mappable;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
@@ -11,6 +12,6 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
             Framework.Model.Add(CommandStack.XOP);
             Framework.Model.Add(DemoStack.XOP);
         }
-        new MainPageBindingContext MainPageBindingContext => (MainPageBindingContext)base.BindingContext;
+        new MainPageBindingContext BindingContext => (MainPageBindingContext)base.BindingContext;
     }
 }
