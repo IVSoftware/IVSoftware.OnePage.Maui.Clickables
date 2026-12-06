@@ -174,36 +174,36 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         }
         Enum? _prevCick;
 
-        private bool OnInfoOverlayPressed(object sender, ClickableEventArgs e)
+        private bool OnInfoOverlayPressed(object sender, ItemClickedCommandContext context)
         {
             return false;
         }
 
-        private bool OnNavSearchBarPressed(object sender, ClickableEventArgs e)
+        private bool OnNavSearchBarPressed(object sender, ItemClickedCommandContext context)
         {
             return false;
         }
 
-        private bool OnContentDeckPressed(object sender, ClickableEventArgs e)
+        private bool OnContentDeckPressed(object sender, ItemClickedCommandContext context)
         {
             return false;
         }
 
-        private bool OnModalStackPressed(object sender, ClickableEventArgs e)
+        private bool OnModalStackPressed(object sender, ItemClickedCommandContext context)
         {
             return false;
         }
 
-        private bool OnCommandBarStackPressed(object sender, ClickableEventArgs e)
+        private bool OnCommandBarStackPressed(object sender, ItemClickedCommandContext context)
         {
-            //if (!Equals(_prevCick, opm.OnePageId))
-            //{
-            //    _prevCick = opm.OnePageId;
-            //    _clickCount = 0;
-            //}
-            //Status = $"{opm.OnePageId}: {e.EventType}";
+            if (!Equals(_prevCick, DemoStackConfig.CommandBarStack))
+            {
+                _prevCick = context.Item.OnePageId;
+                _clickCount = 0;
+            }
+            Status = $"{DemoStackConfig.CommandBarStack}: {ClickableEventType.Pressed}";
             CommandBarStack.Configure<AddEditDeleteMore>();
-            return false;
+            return true;
         }
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
@@ -212,7 +212,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         /// <summary>
         /// Receives a platform-created command while keeping the demo model portable.
         /// </summary>
-        public void InitializeComponent(Func<Action<ClickableCommandContext>, ICommand> createCommand)
+        public void InitializeComponent(Func<Action<ItemClickedCommandContext>, ICommand> createCommand)
         {
             DemoStackItemClickedCommand = createCommand(OnDemoStackItemClicked);
             OnPropertyChanged(nameof(DemoStackItemClickedCommand));
@@ -227,30 +227,28 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         /// </remarks>
         public ICommand DemoStackItemClickedCommand { get; private set; } = null!;
 
-        private void OnDemoStackItemClicked(ClickableCommandContext context)
+        private void OnDemoStackItemClicked(ItemClickedCommandContext context)
         {
-            var e = context.EventArgs;
             if (
-                !e.Handled 
-                && e.EventType == ClickableEventType.Pressed 
-                && context.Sender is IOnePageMappable opm)
+                !context.Handled 
+                && context.EventArgs.EventType == ClickableEventType.Pressed )
             {
-                switch (opm.OnePageId)
+                switch (context.Item.OnePageId)
                 {
                     case DemoStackConfig.InfoOverlay:
-                        e.Handled = OnInfoOverlayPressed(opm, e);
+                        context.Handled = OnInfoOverlayPressed(context.Item, context);
                         break;
                     case DemoStackConfig.NavSearchBar:
-                        e.Handled = OnNavSearchBarPressed(opm, e);
+                        context.Handled = OnNavSearchBarPressed(context.Item, context);
                         break;
                     case DemoStackConfig.ContentDeck:
-                        e.Handled = OnContentDeckPressed(opm, e);
+                        context.Handled = OnContentDeckPressed(context.Item, context);
                         break;
                     case DemoStackConfig.ModalStack:
-                        e.Handled = OnModalStackPressed(opm, e);
+                        context.Handled = OnModalStackPressed(context.Item, context);
                         break;
                     case DemoStackConfig.CommandBarStack:
-                        e.Handled = OnCommandBarStackPressed(opm, e);
+                        context.Handled = OnCommandBarStackPressed(context.Item, context);
                         break;
                     default:
                         break;

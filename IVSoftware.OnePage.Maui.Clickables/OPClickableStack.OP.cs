@@ -89,6 +89,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             ClickableStyles.EnsureDefaults();
 
             ControlTemplate = new ControlTemplate(() => Grid);
+            IsVisible = PortableContext.RowCount > 0;
             Loaded += OnViewportLoaded;
             Unloaded += OnViewportUnloaded;
         }
