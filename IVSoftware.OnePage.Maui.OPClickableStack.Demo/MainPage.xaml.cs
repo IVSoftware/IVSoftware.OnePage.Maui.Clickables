@@ -14,6 +14,12 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
             Framework.Model.Add(CommandStack.XOP);
             Framework.Model.Add(DemoStack.XOP);
             _ = InitAsync();
+#if DEBUG
+            if (Environment.GetEnvironmentVariable("ONEPAGE_VERIFY_FONT_REPORT") is { Length: > 0 } reportPath)
+            {
+                Loaded += (_, _) => VerifyFontFamily(reportPath);
+            }
+#endif
         }
 
         private async Task InitAsync()

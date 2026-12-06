@@ -124,20 +124,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     }
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
-                    var assembly = peer.OnePageId.GetType().Assembly;
-                    var glyph = peer.OnePageId.GetType().GetField(peer.OnePageId.ToString())
-                        ?.GetCustomAttribute<OnePageGlyphAttribute>();
                     button.Text = peer.OnePageId.ToString();
-                    if (glyph is not null)
+                    if (button is OPButton opButton)
                     {
-                        // Use HW's family/name declaration with the maintained font index.
-                        _ = GlyphProvider.AppDomainAssemblyCache;
-                        var provider = GlyphProvider.Providers[$"{assembly.GetName().Name}.{glyph.FontFamily}"];
-                        if (provider is not null)
-                        {
-                            button.FontFamily = glyph.FontFamily;
-                            button.Text = provider[assembly, glyph.GlyphName];
-                        }
+                        opButton.ApplyGlyph();
                     }
                     Grid.Add(button, column, 0);
                 }

@@ -12,38 +12,39 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         DemoStack,
     }
 
+    [OnePageFontFamily(typeof(StdOnePageIcons))]
     public enum AddEditDeleteMore
     {
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Add))]
+        [OnePageGlyph(nameof(StdOnePageIcons.Add))]
         Add,
 
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Edit))]
+        [OnePageGlyph(nameof(StdOnePageIcons.Edit))]
         Edit,
 
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Delete))]
+        [OnePageGlyph(nameof(StdOnePageIcons.Delete))]
         Delete,
 
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.EllipsisHorizontal))]
+        [OnePageGlyph(nameof(StdOnePageIcons.EllipsisHorizontal))]
         More,
     }
 
     public enum DemoStackConfig
     {
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.HelpCircledAlt))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.HelpCircledAlt)]
         // [OnePageInfoText("*", "Welcome")]
         // [OnePageHint]
         InfoOverlay,
 
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Search))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Search)]
         NavSearchBar,
 
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.Doc))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Doc)]
         ContentDeck,
 
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.EllipsisHorizontal))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.EllipsisHorizontal)]
         CommandBarStack,
 
-        [OnePageGlyph(typeof(StdOnePageIcons), nameof(StdOnePageIcons.EllipsisVertical))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.EllipsisVertical)]
         ModalStack,
     }
 }
