@@ -191,8 +191,29 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 
         private bool OnModalStackPressed(object sender, ItemClickedCommandContext context)
         {
-            return false;
+            if (!Equals(_prevCick, DemoStackConfig.ModalStack))
+            {
+                _prevCick = context.Item.OnePageId;
+                _clickCount = 0;
+            }
+            Status = $"{DemoStackConfig.ModalStack}: {ClickableEventType.Pressed}";
+            ModalStackPreset = ModalStackPreset.NextMember();
+            return true;
         }
+        ModalStackDesignTimeStyle ModalStackPreset
+        {
+            get => _modalStackPreset;
+            set
+            {
+                if (!Equals(_modalStackPreset, value))
+                {
+                    _modalStackPreset = value;
+                    ModelStack.Configure(ModalStackPreset);
+                    OnPropertyChanged();
+                }
+            }
+        }
+        ModalStackDesignTimeStyle _modalStackPreset = ModalStackDesignTimeStyle.Hidden;
 
         private bool OnCommandBarStackPressed(object sender, ItemClickedCommandContext context)
         {
@@ -202,11 +223,24 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                 _clickCount = 0;
             }
             Status = $"{DemoStackConfig.CommandBarStack}: {ClickableEventType.Pressed}";
-            _commandBarPreset = _commandBarPreset.NextMember();
-            CommandBarStack.Configure(_commandBarPreset);
+            CommandBarStackPreset = CommandBarStackPreset.NextMember();
             return true;
         }
-        CommandBarStackDesignTimeStyle _commandBarPreset = CommandBarStackDesignTimeStyle.Hidden;
+        CommandBarStackDesignTimeStyle CommandBarStackPreset
+        {
+            get => _commandBarStackPreset;
+            set
+            {
+                if (!Equals(_commandBarStackPreset, value))
+                {
+                    _commandBarStackPreset = value;
+                    CommandBarStack.Configure(CommandBarStackPreset);
+                    OnPropertyChanged();
+                }
+            }
+        }
+        CommandBarStackDesignTimeStyle _commandBarStackPreset = default;
+
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
