@@ -1,0 +1,64 @@
+{
+  "machine": "ASTRALIS",
+  "verifiedUtc": "2026-12-06T00:24:04.3713455+00:00",
+  "declaredType": "IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons",
+  "providerKey": "IVSoftware.OnePage.Portable.Demo.onepage-icons",
+  "passed": true,
+  "results": [
+    {
+      "identity": "InfoOverlay",
+      "expectedIcon": "HelpCircledAlt",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE80E",
+      "expectedGlyph": "\uE80E",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "NavSearchBar",
+      "expectedIcon": "Search",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE807",
+      "expectedGlyph": "\uE807",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "ContentDeck",
+      "expectedIcon": "Doc",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE810",
+      "expectedGlyph": "\uE810",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "CommandBarStack",
+      "expectedIcon": "EllipsisHorizontal",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE803",
+      "expectedGlyph": "\uE803",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "ModalStack",
+      "expectedIcon": "EllipsisVertical",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE804",
+      "expectedGlyph": "\uE804",
+      "attached": true,
+      "passed": true
+    }
+  ]
+}

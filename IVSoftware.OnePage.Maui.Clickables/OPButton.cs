@@ -1,4 +1,6 @@
 using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using System.Reflection;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Clickables.Events;
@@ -185,6 +187,18 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
+        /// <summary>
+        /// Re-evaluates compact presentation when the platform font services become available.
+        /// </summary>
+        protected override void OnHandlerChanged()
+        {
+            base.OnHandlerChanged();
+            if (_portableContext is not null)
+            {
+                OnWidthTracksHeight();
+            }
+        }
+
         protected virtual void OnGlyphChanged()
         {
             OnWidthTracksHeight();
@@ -196,16 +210,20 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 _normalValues ??= new NormalButtonValues(this);
                 WidthRequest = Height;
-                if (Glyph is not null)
+                var fontRegistrar = Handler?.MauiContext?.Services.GetService(typeof(IFontRegistrar)) as IFontRegistrar;
+                if (TryResolveGlyph(out var fontName, out var glyph) &&
+                    !string.IsNullOrEmpty(fontName) &&
+                    !string.IsNullOrEmpty(fontRegistrar?.GetFont(fontName)))
                 {
-                    if (Glyph.ToCssFontName() is { } fontName)
-                    {
-                        FontFamily = fontName;
-                    }
-                    if (Glyph.ToGlyph() is { } glyph)
-                    {
-                        Text = glyph;
-                    }
+                    FontFamily = fontName;
+                    Text = glyph;
+                }
+                else
+                {
+                    // Render the identity initial with the saved text font, never the icon font.
+                    FontFamily = _normalValues.FontFamily;
+                    var identity = OnePageId?.ToString();
+                    Text = string.IsNullOrEmpty(identity) ? string.Empty : identity.Substring(0, 1).ToUpper();
                 }
                 Padding = new();
                 FontSize = 22;
@@ -215,6 +233,48 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 _normalValues?.Restore(this);
                 _normalValues = null;
             }
+        }
+
+        /// <summary>
+        /// Applies this button's declared glyph without changing its layout.
+        /// </summary>
+        internal void ApplyGlyph()
+        {
+            if (TryResolveGlyph(out var fontName, out var glyph))
+            {
+                FontFamily = fontName;
+                Text = glyph;
+            }
+        }
+
+        /// <summary>
+        /// Resolves explicit glyphs or the OPID's member and enum font declarations.
+        /// </summary>
+        private bool TryResolveGlyph(out string? fontName, out string? glyph)
+        {
+            fontName = null;
+            glyph = null;
+            if (Glyph is { } explicitGlyph)
+            {
+                fontName = explicitGlyph.ToCssFontName();
+                glyph = explicitGlyph.ToGlyph();
+            }
+            else if (OnePageId is { } identity)
+            {
+                var type = identity.GetType();
+                var declaration = type.GetField(identity.ToString())
+                    ?.GetCustomAttribute<OnePageGlyphAttribute>();
+                if (declaration is not null)
+                {
+                    fontName = declaration.DeclaredFontFamily
+                        ?? type.GetCustomAttribute<OnePageFontFamilyAttribute>()?.FontFamily
+                        ?? declaration.FontFamily;
+                    _ = GlyphProvider.AppDomainAssemblyCache;
+                    var provider = GlyphProvider.Providers[$"{type.Assembly.GetName().Name}.{fontName}"];
+                    glyph = provider?[type.Assembly, declaration.GlyphName];
+                }
+            }
+            return !string.IsNullOrEmpty(fontName) && !string.IsNullOrEmpty(glyph);
         }
 
         private void ExecuteCommand(ICommand? command)

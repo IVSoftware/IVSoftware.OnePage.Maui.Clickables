@@ -165,6 +165,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(Height) when _portableContext?.WidthTracksHeight == true:
                         WidthRequest = Height;
                         break;
+                    case nameof(OnePageId):
                     case nameof(WidthTracksHeight):
                         OnWidthTracksHeight();
                         break;

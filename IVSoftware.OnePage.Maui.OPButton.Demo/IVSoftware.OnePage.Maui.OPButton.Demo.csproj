@@ -68,15 +68,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Remove="Resources\Fonts\icon-basics\config.json" />
 	  <None Remove="Resources\Fonts\icon-basics\font\icon-basics.ttf" />
-	  <None Remove="Resources\Fonts\onepage-icons\config.json" />
 	  <None Remove="Resources\Fonts\onepage-icons\font\onepage-icons.ttf" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <EmbeddedResource Include="Resources\Fonts\icon-basics\config.json" />
-	  <EmbeddedResource Include="Resources\Fonts\onepage-icons\config.json" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -99,6 +92,7 @@
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Clickables\IVSoftware.OnePage.Portable.Clickables\IVSoftware.OnePage.Portable.Clickables.csproj" />
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+	  <ProjectReference Include="..\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo.csproj" />
 	</ItemGroup>
 
 </Project>

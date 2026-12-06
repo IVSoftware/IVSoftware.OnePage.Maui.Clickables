@@ -3,11 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
              xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.OPClickableStack.Demo"
-             x:DataType="local:MainPageBindingContext"
+             xmlns:bc="clr-namespace:IVSoftware.OnePage.Portable.Demo.ClickableStack;assembly=IVSoftware.OnePage.Portable.Demo"
+             x:DataType="bc:MainPageBindingContext"
              x:Class="IVSoftware.OnePage.Maui.OPClickableStack.Demo.MainPage"
              BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}">
     <ContentPage.BindingContext>
-        <local:MainPageBindingContext />
+        <bc:MainPageBindingContext />
     </ContentPage.BindingContext>
     <ScrollView>
         <Grid RowDefinitions="100, *, *, *, *, *, *">
@@ -15,21 +16,21 @@
                    HorizontalOptions="Center"
                    VerticalOptions="Center"
                    Source="onepage.png"
-                   WidthRequest="64"
-                   HeightRequest="64"
+                   WidthRequest="48"
+                   HeightRequest="48"
                    Aspect="AspectFit"
                    SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
 
             <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="4">
                 <Label Text="ONEPAGE"
                        FontFamily="OpenSansSemibold"
-                       FontSize="14"
+                       FontSize="12"
                        CharacterSpacing="3"
                        HorizontalTextAlignment="Center"
                        TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
-                <Label Text="Clickable Stack&#10;Workshop"
+                <Label Text="Clickable Stack Demo"
                        FontFamily="OpenSansSemibold"
-                       FontSize="28"
+                       FontSize="18"
                        HorizontalTextAlignment="Center"
                        TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
                        SemanticProperties.HeadingLevel="Level1" />
@@ -38,7 +39,7 @@
             <Label Grid.Row="2"
                    VerticalOptions="Center"
                    HorizontalOptions="Center"
-                   Text="Add · Edit · Delete · More"
+                   Text="{Binding IconManifest}"
                    TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
 
             <Label Grid.Row="3"
@@ -48,9 +49,28 @@
                    VerticalOptions="Center"
                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
 
-            <op:OPClickableStack 
+            <op:OPClickableStack
+                x:Name="ModalStack"
+                OnePageId="{Static bc:OPComponents.ModalStack}"
+                AutomationId="ModalStack"
+                ButtonHeight="44"
+                Grid.Row="6"
+                VerticalOptions="End" />
+
+            <op:OPClickableStack
                 x:Name="CommandStack"
-                AutomationId="CommandStack" 
+                OnePageId="{Static bc:OPComponents.CommandBarStack}"
+                AutomationId="CommandStack"
+                ButtonHeight="44"
+                Grid.Row="6"
+                VerticalOptions="End" />
+
+            <op:OPClickableStack
+                x:Name="DemoStack"
+                OnePageId="{Static bc:OPComponents.DemoStack}"
+                StackConfig="{x:Type bc:DemoStackConfig}"
+                AutomationId="DemoStack"
+                ButtonHeight="44"
                 Grid.Row="6"
                 VerticalOptions="End" />
         </Grid>

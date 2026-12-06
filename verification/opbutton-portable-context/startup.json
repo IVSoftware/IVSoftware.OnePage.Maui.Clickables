@@ -1,0 +1,12 @@
+{
+  "machine": "ASTRALIS",
+  "launchUtc": "2026-12-06T00:19:37.3178052Z",
+  "verifiedUtc": "2026-12-06T00:19:42.2860112Z",
+  "executable": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Clickables\\IVSoftware.OnePage.Maui.OPButton.Demo\\bin\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\IVSoftware.OnePage.Maui.OPButton.Demo.exe",
+  "processId": 40396,
+  "title": "OnePage · OPButton Demo",
+  "responding": true,
+  "rtsAttempt": 1,
+  "deployment": "Unnecessary: successfully built local Windows Debug output launched directly.",
+  "screenshot": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Clickables\\verification\\opbutton-portable-context\\startup.png"
+}

@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Demo.Button;
 using MauiOPButton = IVSoftware.OnePage.Maui.Clickables.OPButton;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Clickables;
@@ -13,15 +14,6 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Maui.OPButton.Demo
 {
-    public interface ILateralButton : IOnePageButton
-    {
-        bool? IsChecked { get; set; }
-
-        string Text { get; set; }
-
-        string Status { get; }
-    }
-
     class LateralButton
         : MauiOPButton
         , ILateralButton
