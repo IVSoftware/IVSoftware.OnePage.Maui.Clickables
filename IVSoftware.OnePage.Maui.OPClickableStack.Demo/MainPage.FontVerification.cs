@@ -12,7 +12,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
     public partial class MainPage
     {
         /// <summary>
-        /// Records opt-in evidence from attached demo buttons and conflicting font declarations.
+        /// Records opt-in evidence for generic declarations and their attached button projections.
         /// </summary>
         private void VerifyFontFamily(string reportPath)
         {
@@ -25,9 +25,6 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                 StdOnePageIcons.EllipsisVertical,
             };
             var config = typeof(DemoStackConfig);
-            var enumFamilyAbsent = !config.IsDefined(typeof(OnePageFontFamilyAttribute), false);
-            var declaredType = config.GetField(nameof(DemoStackConfig.InfoOverlay))!
-                .GetCustomAttribute<OnePageGlyphAttribute>()!.GetType().GetGenericArguments().Single();
             var family = typeof(StdOnePageIcons).ToCssFontName();
             var providerKey = $"{config.Assembly.GetName().Name}.{family}";
             var provider = GlyphProvider.Providers[providerKey];
@@ -49,7 +46,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                     expectedGlyph,
                     attached = button.Handler is not null,
                     passed = declaration?.GetType() == typeof(OnePageGlyphAttribute<StdOnePageIcons>)
-                        && declaredType == typeof(StdOnePageIcons)
+                        && declaration.FontFamily == family
                         && family == "onepage-icons"
                         && provider?.Key == providerKey
                         && button.FontFamily == family
@@ -58,33 +55,40 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                         && !string.IsNullOrEmpty(registrar?.GetFont(button.FontFamily)),
                 };
             }).ToArray();
-            var precedence = new[]
+            var declarations = new[]
             {
-                (Name: "MemberFontPrecedenceVerification", ExpectedFamily: "onepage-icons", ExpectedGlyph: StdOnePageIcons.Search.ToGlyph()),
-                (Name: "EnumFontFallbackVerification", ExpectedFamily: "icon-basics", ExpectedGlyph: GlyphProvider.IconBasics.Search.ToGlyph()),
+                (Type: typeof(AddEditDeleteMore), Icons: new Enum[] { StdOnePageIcons.Add, StdOnePageIcons.Edit, StdOnePageIcons.Delete, StdOnePageIcons.EllipsisHorizontal }),
+                (Type: typeof(GenericGlyphVerification), Icons: new Enum[] { StdOnePageIcons.Search, GlyphProvider.IconBasics.Search }),
             }.SelectMany(test =>
             {
-                var type = config.Assembly.GetType($"{config.Namespace}.{test.Name}", throwOnError: true)!;
                 var stack = new IVSoftware.OnePage.Maui.Clickables.OPClickableStack();
-                stack.Configure(type);
-                return stack.PortableContext.Buttons.Select(peer =>
+                stack.Configure(test.Type);
+                return stack.PortableContext.Buttons.Select((peer, index) =>
                 {
                     var identity = peer.OnePageId;
+                    var declaration = test.Type.GetField(identity.ToString())
+                        ?.GetCustomAttribute<OnePageGlyphAttribute>();
+                    var icon = test.Icons[index];
+                    var expectedFamily = icon.ToCssFontName();
+                    var expectedGlyph = icon.ToGlyph();
+                    var expectedAttributeType = typeof(OnePageGlyphAttribute<>).MakeGenericType(icon.GetType());
                     var button = (OPButton)peer.PlatformContext!;
                     var handler = button.ToHandler(DemoStack.Handler!.MauiContext!);
                     try
                     {
                         return new
                         {
-                            scenario = $"{test.Name}.{identity}",
-                            enumFamily = type.GetCustomAttribute<OnePageFontFamilyAttribute>()!.FontFamily,
-                            expectedFamily = test.ExpectedFamily,
+                            scenario = $"{test.Type.Name}.{identity}",
+                            attributeType = declaration?.GetType().ToString(),
+                            expectedFamily,
                             actualFamily = button.FontFamily,
-                            expectedGlyph = test.ExpectedGlyph,
+                            expectedGlyph,
                             actualGlyph = button.Text,
                             attached = button.Handler is not null,
-                            passed = button.Handler is not null
-                                && button.FontFamily == test.ExpectedFamily && button.Text == test.ExpectedGlyph,
+                            passed = declaration?.GetType() == expectedAttributeType
+                                && declaration.FontFamily == expectedFamily
+                                && button.Handler is not null
+                                && button.FontFamily == expectedFamily && button.Text == expectedGlyph,
                         };
                     }
                     finally
@@ -97,14 +101,12 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
             {
                 machine = Environment.MachineName,
                 verifiedUtc = DateTimeOffset.UtcNow,
-                declaredType = declaredType.FullName,
-                enumFamilyAbsent,
                 providerKey = provider?.Key,
-                passed = enumFamilyAbsent && results.Length == expected.Length
-                    && results.All(result => result.passed)
-                    && precedence.Length == 5 && precedence.All(result => result.passed),
+                passed = typeof(OnePageGlyphAttribute).IsAbstract
+                    && results.Length == expected.Length && results.All(result => result.passed)
+                    && declarations.Length == 6 && declarations.All(result => result.passed),
                 results,
-                precedence,
+                declarations,
             };
             File.WriteAllText(reportPath, JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
         }

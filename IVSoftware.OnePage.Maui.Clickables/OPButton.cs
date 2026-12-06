@@ -248,7 +248,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         /// <summary>
-        /// Resolves explicit glyphs or the OPID's member and enum font declarations.
+        /// Resolves explicit glyphs or the OPID's generic member glyph declaration.
         /// </summary>
         private bool TryResolveGlyph(out string? fontName, out string? glyph)
         {
@@ -266,9 +266,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     ?.GetCustomAttribute<OnePageGlyphAttribute>();
                 if (declaration is not null)
                 {
-                    fontName = declaration.DeclaredFontFamily
-                        ?? type.GetCustomAttribute<OnePageFontFamilyAttribute>()?.FontFamily
-                        ?? declaration.FontFamily;
+                    fontName = declaration.FontFamily;
                     _ = GlyphProvider.AppDomainAssemblyCache;
                     var provider = GlyphProvider.Providers[$"{type.Assembly.GetName().Name}.{fontName}"];
                     glyph = provider?[type.Assembly, declaration.GlyphName];

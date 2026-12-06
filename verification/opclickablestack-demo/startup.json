@@ -1,12 +1,12 @@
 {
   "machine": "ASTRALIS",
-  "launchUtc": "2026-12-06T00:30:42.8785177Z",
-  "verifiedUtc": "2026-12-06T00:30:45.9226062Z",
+  "launchUtc": "2026-12-06T00:41:50.6832337Z",
+  "verifiedUtc": "2026-12-06T00:42:05.8219244Z",
   "executable": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Clickables\\IVSoftware.OnePage.Maui.OPClickableStack.Demo\\bin\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\IVSoftware.OnePage.Maui.OPClickableStack.Demo.exe",
-  "processId": 30968,
+  "processId": 40576,
   "title": "OnePage · OPClickableStack Demo",
   "responding": true,
-  "rtsAttempt": 4,
+  "rtsAttempt": 1,
   "deployment": "Unnecessary: successfully built local Windows Debug output launched directly.",
   "screenshot": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Clickables\\verification\\opclickablestack-demo\\startup.png"
 }

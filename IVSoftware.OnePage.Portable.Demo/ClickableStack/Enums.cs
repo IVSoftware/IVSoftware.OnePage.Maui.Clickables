@@ -12,19 +12,18 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         DemoStack,
     }
 
-    [OnePageFontFamily(typeof(StdOnePageIcons))]
     public enum AddEditDeleteMore
     {
-        [OnePageGlyph(nameof(StdOnePageIcons.Add))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Add)]
         Add,
 
-        [OnePageGlyph(nameof(StdOnePageIcons.Edit))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Edit)]
         Edit,
 
-        [OnePageGlyph(nameof(StdOnePageIcons.Delete))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Delete)]
         Delete,
 
-        [OnePageGlyph(nameof(StdOnePageIcons.EllipsisHorizontal))]
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.EllipsisHorizontal)]
         More,
     }
 
