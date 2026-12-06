@@ -86,16 +86,59 @@ also merge `<op:ClickableStyles />` explicitly when needed before any control
 is created. The package does not change stack composition, metrics, glyphs,
 commands, or portable ownership.
 
+## Item command binding
+
+`OPClickableStack.ItemClickedCommand` is a nullable bindable `ICommand`, defaulting
+to null. It replaces the former stack `Command` property. Bind it to the ordinary
+application BindingContext:
+
+```xml
+<op:OPClickableStack
+    StackConfig="{x:Type bc:DemoStackConfig}"
+    AutoRowHeight="0.07"
+    ItemClickedCommand="{Binding ItemClickedCommand}" />
+```
+
+Each `DescendantClickableEvent` creates one portable `ClickableCommandContext`.
+Its `Sender` is the event's originating sender, and `EventArgs` is the original
+`ClickableEventArgs` instance. The control passes that same context to
+`CanExecute` and, when allowed, `Execute`.
+
+All descendant event types are forwarded, including Pressed, Clicked,
+LongPressed and Released. The command chooses which to handle; the control
+does not automatically set Handled. Changes to `context.EventArgs.Handled`
+or `Result` affect the ongoing dispatch. Setting Handled (or supplying a Result)
+short-circuits the walk before it reaches ancestor sinks. Leaving the event
+unhandled lets it continue through the existing XML ancestry.
+
+`OPClickableStack` and its portable peer remain sink implementers. The demo's
+`MainPageBindingContext` also retains its top-level XML sink role: its bound
+command gets first refusal on DemoStack events, handles Clicked, and leaves
+other events to the existing top-level sink.
+The native OPButton's inherited Command remains unchanged.
+
 ## Automatic row height
 
+`AutoRowHeight` means **the height of each row when visible, regardless of the
+number of rows**. Each visible row receives the same requested height; increasing
+the number of rows increases the total stack height rather than dividing a fixed
+height between rows. The current stack reserves zero or one horizontal row.
+
+There is no direct native XAML equivalent for this per-row contract.
+`HeightRequest` applies to the entire control. `AutoRowHeight` is a custom
+OnePage bindable property and can itself be configured in XAML.
+
 `OPClickableStack.AutoRowHeight` is a nullable viewport fraction. Its default,
-`null`, leaves `ButtonHeight` styling in control. Set `AutoRowHeight="0.07"` to
+`null`, leaves native height styling and measurement in control. Set `AutoRowHeight="0.07"` to
 request seven percent of the owning page's allocated content height, clamped to
 48–72 DIPs for the complete row including vertical spacing. Buttons remain square.
 
-Auto sizing computes a separate effective button height; it does not overwrite
-`ButtonHeight`, its style, or its binding. Returning to `null` therefore uses the
-current baseline, including changes made while auto sizing was enabled.
+`AutoRowHeight` is the sole stack-specific height setting. The old `ButtonHeight`
+property has been retired. Read-only row and button dimensions are calculated
+only while a viewport override can be applied; otherwise they are null.
+Returning to `null` releases the generated height requests so current native
+styles resume sizing. Package styles supply 44-DIP square buttons and a 48-DIP
+minimum row, including a reserved Blank row.
 
 The platform follows the nearest ContentPage's root content surface on load,
 reparenting and resize. A root ScrollView contributes its viewport height, never

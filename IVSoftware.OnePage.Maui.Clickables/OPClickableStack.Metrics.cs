@@ -4,19 +4,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
 {
     public partial class OPClickableStack
     {
-        public static readonly BindableProperty ButtonHeightProperty = BindableProperty.Create(
-            nameof(ButtonHeight), typeof(double), typeof(OPClickableStack), 50d,
-            defaultBindingMode: BindingMode.TwoWay);
-
-        /// <summary>
-        /// Forwards the button-height metric to its portable owner.
-        /// </summary>
-        public double ButtonHeight
-        {
-            get => PortableContext.ButtonHeight;
-            set => PortableContext.ButtonHeight = value;
-        }
-
         public static readonly BindableProperty ButtonMarginProperty = BindableProperty.Create(
             nameof(ButtonMargin), typeof(Thickness), typeof(OPClickableStack), new Thickness(2),
             defaultBindingMode: BindingMode.TwoWay);
@@ -44,9 +31,31 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         /// <summary>
-        /// Exposes the portable owner's computed command-row height.
+        /// Exposes one visible row's computed height independently of row count; null delegates to styling.
         /// </summary>
-        public double RowHeight => PortableContext.RowHeight;
+        public double? RowHeight => PortableContext.RowHeight;
+
+        private readonly HashSet<Button> _autoSizedButtons = new();
+        private bool _hasRowHeightRequest;
+
+        /// <summary>
+        /// Releases viewport requests from inactive buttons or when automatic sizing is off.
+        /// </summary>
+        private void ReleaseAutoButtonSizing()
+        {
+            var activeButtons = PortableContext.EffectiveButtonHeight.HasValue
+                ? PortableContext.Buttons.Select(peer => peer.PlatformContext).OfType<Button>().ToArray()
+                : Array.Empty<Button>();
+            foreach (var button in _autoSizedButtons.ToArray())
+            {
+                if (!activeButtons.Contains(button))
+                {
+                    button.ClearValue(WidthRequestProperty);
+                    button.ClearValue(HeightRequestProperty);
+                    _autoSizedButtons.Remove(button);
+                }
+            }
+        }
 
         private static Thickness ToThickness(EdgeSpacing spacing) =>
             new(spacing.Left, spacing.Top, spacing.Right, spacing.Bottom);

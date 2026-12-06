@@ -63,8 +63,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 !double.IsNaN(fraction) && !double.IsInfinity(fraction) && fraction > 0);
 
         /// <summary>
-        /// Requests a viewport fraction, or restores current styled sizing when null.
+        /// Overrides each visible row's height with a viewport fraction; null restores native styling.
         /// </summary>
+        /// <remarks>
+        /// The height of each row when visible, regardless of the number of rows.
+        /// This custom bindable property has no direct native XAML height counterpart;
+        /// HeightRequest sizes the entire control. Use 0.07 for seven percent of the
+        /// viewport, clamped to 48–72 DIPs per complete row including spacing.
+        /// </remarks>
         public double? AutoRowHeight
         {
             get => PortableContext.AutoRowHeight;
@@ -122,6 +128,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void ConfigurePlatform(AuthorityEpochProvider<Provenance> auth)
         {
+            ReleaseAutoButtonSizing();
             Grid.Children.Clear();
             Grid.RowDefinitions.Clear();
             Grid.ColumnDefinitions.Clear();
@@ -138,10 +145,12 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 {
                     var peer = buttons[column];
                     var button = peer.PlatformContext as Button ?? new OPButton(peer);
-                    button.WidthRequest = PortableContext.EffectiveButtonHeight;
-                    button.HeightRequest = PortableContext.EffectiveButtonHeight;
-                    button.MinimumWidthRequest = PortableContext.ButtonMinimumHeight;
-                    button.MinimumHeightRequest = PortableContext.ButtonMinimumHeight;
+                    if (PortableContext.EffectiveButtonHeight is double height)
+                    {
+                        button.WidthRequest = height;
+                        button.HeightRequest = height;
+                        _autoSizedButtons.Add(button);
+                    }
                     button.Margin = ButtonMargin;
                     if (button.StyleClass is null)
                     {
@@ -161,7 +170,16 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     Grid.Add(button, column, 0);
                 }
             }
-            HeightRequest = PortableContext.StackHeight;
+            if (PortableContext.StackHeight is double stackHeight)
+            {
+                HeightRequest = stackHeight;
+                _hasRowHeightRequest = true;
+            }
+            else if (_hasRowHeightRequest)
+            {
+                ClearValue(HeightRequestProperty);
+                _hasRowHeightRequest = false;
+            }
             IsVisible = PortableContext.RowCount > 0;
             if (auth.Authority is Provenance.Platform)
             {

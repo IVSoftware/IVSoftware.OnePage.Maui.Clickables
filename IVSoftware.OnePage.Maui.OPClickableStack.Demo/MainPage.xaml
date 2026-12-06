@@ -58,7 +58,6 @@
                 x:Name="ModalStack"
                 OnePageId="{Static bc:OPComponents.ModalStack}"
                 AutomationId="ModalStack"
-                ButtonHeight="44"
                 VerticalOptions="End" />
 
             <!-- Off: retains the declared/styled button height plus existing spacing. -->
@@ -68,7 +67,6 @@
                 OnePageId="{Static bc:OPComponents.CommandBarStack}"
                 AutomationId="CommandStack"
                 AutoRowHeight="{x:Null}"
-                ButtonHeight="44"
                 VerticalOptions="End" />
 
             <!-- On: seven percent of the page content viewport, clamped to a 48–72 DIP row. -->
@@ -79,9 +77,8 @@
                 StackConfig="{x:Type bc:DemoStackConfig}"
                 AutomationId="DemoStack"
                 AutoRowHeight="0.07"
-                ButtonHeight="44"
                 VerticalOptions="End"
-                />
+                ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
         </Grid>
     </ScrollView>
 </ContentPage>

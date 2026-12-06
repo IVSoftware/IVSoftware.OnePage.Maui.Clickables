@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable;
@@ -10,6 +11,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         public MainPage()
         {
             InitializeComponent();
+            BindingContext.InitializeComponent(handler => new Command<ClickableCommandContext>(handler));
             Framework.Model.Add(ModalStack.XOP);
             Framework.Model.Add(CommandStack.XOP);
             Framework.Model.Add(DemoStack.XOP);

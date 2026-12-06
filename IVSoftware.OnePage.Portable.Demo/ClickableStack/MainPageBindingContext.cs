@@ -4,15 +4,18 @@ using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using SQLite;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Windows.Input;
 using System.Xml.Linq;
 namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 {
     /// <summary>
-    /// Receives command clicks through the application's XML ancestry and publishes demo feedback.
+        /// Handles command input and remains the top-level XML sink for unhandled events.
     /// </summary>
     public class MainPageBindingContext : INotifyPropertyChanged, IOnePageClickableSink
     {
@@ -145,26 +148,6 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                     _clickCount = 0;
                                 }
                                 Status = $"{opm.OnePageId}: {e.EventType}";
-                                switch (opm.OnePageId)
-                                {
-                                    case DemoStackConfig.InfoOverlay:
-                                        e.Handled = OnInfoOverlayPressed(sender, e);
-                                        break;
-                                    case DemoStackConfig.NavSearchBar:
-                                        e.Handled = OnNavSearchBarPressed(sender, e);
-                                        break;
-                                    case DemoStackConfig.ContentDeck:
-                                        e.Handled = OnContentDeckPressed(sender, e);
-                                        break;
-                                    case DemoStackConfig.ModalStack:
-                                        e.Handled = OnModalStackPressed(sender, e);
-                                        break;
-                                    case DemoStackConfig.CommandBarStack:
-                                        e.Handled = OnCommandBarStackPressed(sender, e);
-                                        break;
-                                    default:
-                                        break;
-                                }
                                 break;
                             case ClickableEventType.Clicked:
                                 break;
@@ -193,35 +176,80 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 
         private bool OnInfoOverlayPressed(object sender, ClickableEventArgs e)
         {
-            return true;
+            return false;
         }
 
         private bool OnNavSearchBarPressed(object sender, ClickableEventArgs e)
         {
-            return true;
+            return false;
         }
 
         private bool OnContentDeckPressed(object sender, ClickableEventArgs e)
         {
-            return true;
+            return false;
         }
 
         private bool OnModalStackPressed(object sender, ClickableEventArgs e)
         {
-            return true;
+            return false;
         }
 
         private bool OnCommandBarStackPressed(object sender, ClickableEventArgs e)
         {
             CommandBarStack.Configure<AddEditDeleteMore>();
-            return true;
+            return false;
         }
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
-        internal void InitializeComponent(params IOnePagePortableContext[] impls)
+        /// <summary>
+        /// Receives a platform-created command while keeping the demo model portable.
+        /// </summary>
+        public void InitializeComponent(Func<Action<ClickableCommandContext>, ICommand> createCommand)
         {
+            DemoStackItemClickedCommand = createCommand(OnDemoStackItemClicked);
+            OnPropertyChanged(nameof(DemoStackItemClickedCommand));
+        }
+
+        /// <summary>
+        /// Gives DemoStack's command first refusal before events reach this model's XML sink.
+        /// </summary>
+        /// <remarks>
+        /// Handled clicks stop at the stack. Other events continue to SinkClickableEvent
+        /// through the existing XML ancestry with the same event arguments.
+        /// </remarks>
+        public ICommand DemoStackItemClickedCommand { get; private set; } = null!;
+
+        private void OnDemoStackItemClicked(ClickableCommandContext context)
+        {
+            var e = context.EventArgs;
+            if (
+                !e.Handled 
+                && e.EventType == ClickableEventType.Pressed 
+                && context.Sender is IOnePageMappable opm)
+            {
+                switch (opm.OnePageId)
+                {
+                    case DemoStackConfig.InfoOverlay:
+                        e.Handled = OnInfoOverlayPressed(opm, e);
+                        break;
+                    case DemoStackConfig.NavSearchBar:
+                        e.Handled = OnNavSearchBarPressed(opm, e);
+                        break;
+                    case DemoStackConfig.ContentDeck:
+                        e.Handled = OnContentDeckPressed(opm, e);
+                        break;
+                    case DemoStackConfig.ModalStack:
+                        e.Handled = OnModalStackPressed(opm, e);
+                        break;
+                    case DemoStackConfig.CommandBarStack:
+                        e.Handled = OnCommandBarStackPressed(opm, e);
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
