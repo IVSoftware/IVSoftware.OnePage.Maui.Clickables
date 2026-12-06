@@ -1,5 +1,6 @@
 #if DEBUG
 using IVSoftware.OnePage.Maui.Clickables;
+using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using IVSoftware.Portable;
@@ -25,8 +26,9 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                 StdOnePageIcons.EllipsisVertical,
             };
             var config = typeof(DemoStackConfig);
-            var family = typeof(StdOnePageIcons).ToCssFontName();
-            var providerKey = $"{config.Assembly.GetName().Name}.{family}";
+            var glyphType = typeof(StdOnePageIcons);
+            var family = glyphType.ToCssFontName();
+            var providerKey = $"{glyphType.Assembly.GetName().Name}.{family}";
             var provider = GlyphProvider.Providers[providerKey];
             var results = DemoStack.PortableContext.Buttons.Select((peer, index) =>
             {
@@ -46,6 +48,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                     expectedGlyph,
                     attached = button.Handler is not null,
                     passed = declaration?.GetType() == typeof(OnePageGlyphAttribute<StdOnePageIcons>)
+                        && declaration.GlyphType == glyphType
                         && declaration.FontFamily == family
                         && family == "onepage-icons"
                         && provider?.Key == providerKey
@@ -86,6 +89,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                             actualGlyph = button.Text,
                             attached = button.Handler is not null,
                             passed = declaration?.GetType() == expectedAttributeType
+                                && declaration.GlyphType == icon.GetType()
                                 && declaration.FontFamily == expectedFamily
                                 && button.Handler is not null
                                 && button.FontFamily == expectedFamily && button.Text == expectedGlyph,

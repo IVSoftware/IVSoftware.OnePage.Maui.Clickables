@@ -12,73 +12,69 @@
     <ContentPage.BindingContext>
         <bc:MainPageBindingContext />
     </ContentPage.BindingContext>
-    <ScrollView ios:ScrollView.ShouldDelayContentTouches="False">
-        <Grid
-            RowDefinitions="100, *, *, *, *, Auto, Auto, Auto"
-            RowSpacing="2">
-            <Image Grid.Row="0"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center"
-                   Source="onepage.png"
-                   WidthRequest="48"
-                   HeightRequest="48"
-                   Aspect="AspectFit"
-                   SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
+    <Grid
+        RowDefinitions="2*, *, *, *, *, Auto, Auto, Auto"
+        RowSpacing="2">
+        <Image Grid.Row="0"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill"
+                Source="onepage.png"
+                Aspect="AspectFit"
+                SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
 
-            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="4">
-                <Label Text="ONEPAGE"
-                       FontFamily="OpenSansSemibold"
-                       FontSize="12"
-                       CharacterSpacing="3"
-                       HorizontalTextAlignment="Center"
-                       TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
-                <Label Text="Clickable Stack Demo"
-                       FontFamily="OpenSansSemibold"
-                       FontSize="18"
-                       HorizontalTextAlignment="Center"
-                       TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
-                       SemanticProperties.HeadingLevel="Level1" />
-            </VerticalStackLayout>
+        <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="4">
+            <Label Text="ONEPAGE"
+                    FontFamily="OpenSansSemibold"
+                    FontSize="12"
+                    CharacterSpacing="3"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+            <Label Text="Clickable Stack Demo"
+                    FontFamily="OpenSansSemibold"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
+                    SemanticProperties.HeadingLevel="Level1" />
+        </VerticalStackLayout>
 
-            <Label Grid.Row="2"
-                   VerticalOptions="Center"
-                   HorizontalOptions="Center"
-                   Text="{Binding IconManifest}"
-                   TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
+        <Label Grid.Row="2"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Text="{Binding IconManifest}"
+                TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
 
-            <Label Grid.Row="3"
-                   AutomationId="ClickResponse"
-                   Text="{Binding Status}"
-                   HorizontalTextAlignment="Center"
-                   VerticalOptions="Center"
-                   TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+        <Label Grid.Row="3"
+                AutomationId="ClickResponse"
+                Text="{Binding Status}"
+                HorizontalTextAlignment="Center"
+                VerticalOptions="Center"
+                TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
 
-            <op:OPClickableStack
-                Grid.Row="4"
-                x:Name="ModalStack"
-                OnePageId="{Static bc:OPComponents.ModalStack}"
-                AutomationId="ModalStack"
-                VerticalOptions="End" />
+        <op:OPClickableStack
+            Grid.Row="4"
+            x:Name="ModalStack"
+            OnePageId="{Static bc:OPComponents.ModalStack}"
+            AutomationId="ModalStack"
+            VerticalOptions="End" />
 
-            <!-- Off: retains the declared/styled button height plus existing spacing. -->
-            <op:OPClickableStack
-                Grid.Row="5"
-                x:Name="CommandStack"
-                OnePageId="{Static bc:OPComponents.CommandBarStack}"
-                AutomationId="CommandStack"
-                AutoRowHeight="{x:Null}"
-                VerticalOptions="End" />
+        <!-- Off: retains the declared/styled button height plus existing spacing. -->
+        <op:OPClickableStack
+            Grid.Row="5"
+            x:Name="CommandStack"
+            OnePageId="{Static bc:OPComponents.CommandBarStack}"
+            AutomationId="CommandStack"
+            AutoRowHeight="{x:Null}"
+            VerticalOptions="End" />
 
-            <!-- On: seven percent of the page content viewport, clamped to a 48–72 DIP row. -->
-            <op:OPClickableStack
-                Grid.Row="6"
-                x:Name="DemoStack"
-                OnePageId="{Static bc:OPComponents.DemoStack}"
-                StackConfig="{x:Type bc:DemoStackConfig}"
-                AutomationId="DemoStack"
-                AutoRowHeight="0.07"
-                VerticalOptions="End"
-                ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
-        </Grid>
-    </ScrollView>
+        <!-- On: seven percent of the page content viewport, clamped to a 48–72 DIP row. -->
+        <op:OPClickableStack
+            Grid.Row="6"
+            x:Name="DemoStack"
+            OnePageId="{Static bc:OPComponents.DemoStack}"
+            StackConfig="{x:Type bc:DemoStackConfig}"
+            AutomationId="DemoStack"
+            AutoRowHeight="0.07"
+            VerticalOptions="End"
+            ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
+    </Grid>
 </ContentPage>

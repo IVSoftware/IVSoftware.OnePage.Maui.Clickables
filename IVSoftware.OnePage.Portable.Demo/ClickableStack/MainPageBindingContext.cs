@@ -1,4 +1,4 @@
-﻿using IVSoftware.OnePage.Portable.Clickables;
+using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Common.Exceptions;
@@ -202,9 +202,11 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                 _clickCount = 0;
             }
             Status = $"{DemoStackConfig.CommandBarStack}: {ClickableEventType.Pressed}";
-            CommandBarStack.Configure<AddEditDeleteMore>();
+            _commandBarPreset = _commandBarPreset.NextMember();
+            CommandBarStack.Configure(_commandBarPreset);
             return true;
         }
+        CommandBarStackDesignTimeStyle _commandBarPreset = CommandBarStackDesignTimeStyle.Hidden;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

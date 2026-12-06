@@ -267,9 +267,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 if (declaration is not null)
                 {
                     fontName = declaration.FontFamily;
+                    var glyphType = declaration.GlyphType;
                     _ = GlyphProvider.AppDomainAssemblyCache;
-                    var provider = GlyphProvider.Providers[$"{type.Assembly.GetName().Name}.{fontName}"];
-                    glyph = provider?[type.Assembly, declaration.GlyphName];
+                    var provider = GlyphProvider.Providers[$"{glyphType.Assembly.GetName().Name}.{fontName}"];
+                    glyph = provider?[glyphType.Assembly, declaration.GlyphName];
                 }
             }
             return !string.IsNullOrEmpty(fontName) && !string.IsNullOrEmpty(glyph);

@@ -194,5 +194,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
         {
             ((IOnePageClickableSink)PortableContext).SinkClickableEvent(sender, e);
         }
+
+        public void Configure(Enum preset)
+        {
+            ((IOnePageConfigurable)PortableContext).Configure(preset);
+        }
     }
 }

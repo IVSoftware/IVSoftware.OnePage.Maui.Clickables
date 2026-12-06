@@ -12,21 +12,6 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         DemoStack,
     }
 
-    public enum AddEditDeleteMore
-    {
-        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Add)]
-        Add,
-
-        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Edit)]
-        Edit,
-
-        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Delete)]
-        Delete,
-
-        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.EllipsisHorizontal)]
-        More,
-    }
-
     public enum DemoStackConfig
     {
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.HelpCircledAlt)]
