@@ -196,6 +196,12 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 
         private bool OnCommandBarStackPressed(object sender, ClickableEventArgs e)
         {
+            //if (!Equals(_prevCick, opm.OnePageId))
+            //{
+            //    _prevCick = opm.OnePageId;
+            //    _clickCount = 0;
+            //}
+            //Status = $"{opm.OnePageId}: {e.EventType}";
             CommandBarStack.Configure<AddEditDeleteMore>();
             return false;
         }
