@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
              xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
              xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.OPClickableStack.Demo"
              xmlns:bc="clr-namespace:IVSoftware.OnePage.Portable.Demo.ClickableStack;assembly=IVSoftware.OnePage.Portable.Demo"
@@ -10,7 +11,7 @@
     <ContentPage.BindingContext>
         <bc:MainPageBindingContext />
     </ContentPage.BindingContext>
-    <ScrollView>
+    <ScrollView ios:ScrollView.ShouldDelayContentTouches="False">
         <Grid
             RowDefinitions="100, *, *, *, *, Auto, Auto, Auto"
             RowSpacing="2">

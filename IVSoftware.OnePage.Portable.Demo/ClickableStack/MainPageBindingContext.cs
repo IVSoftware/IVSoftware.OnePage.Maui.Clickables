@@ -141,10 +141,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
             {
                 DescendantClickableEvent?.Invoke(this, e);
                 if (sender is IOnePageMappable opm)
-                {
-#if DEBUG
-                    var model = Framework.Model.ToString();
-#endif                    
+                {  
                     if (!e.Handled)
                     {
                         switch (e.EventType)
@@ -189,6 +186,10 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                 break;
                         }
                     }
+#if DEBUG
+                    var model = Framework.Model.ToString();
+                    { }
+#endif                  
                 }
             }
             else
