@@ -32,7 +32,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                     case OPComponents.ModalStack:
                                         if((ModelStack = xop.To<IOnePageClickableStack>()) is not null)
                                         {
-                                            OnConfigurationChanged(DemoStack, EventArgs.Empty);
+                                            OnDemoStackConfigurationChanged(DemoStack, EventArgs.Empty);
                                         }
                                         else
                                         {
@@ -40,11 +40,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                         }
                                         break;
                                     case OPComponents.CommandBarStack:
-                                        if ((CommandBarStack = xop.To<IOnePageClickableStack>()) is not null)
-                                        {
-                                            OnConfigurationChanged(DemoStack, EventArgs.Empty);
-                                        }
-                                        else
+                                        if ((CommandBarStack = xop.To<IOnePageClickableStack>()) is null)
                                         {
                                             Debug.Fail("Expecting not null.");
                                         }
@@ -52,13 +48,14 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                                     case OPComponents.DemoStack:
                                         if ((DemoStack = xop.To<IOnePageClickableStack>()) is not null)
                                         {
-                                            OnConfigurationChanged(DemoStack, EventArgs.Empty);
+                                            DemoStack.ConfigurationChanged -= OnDemoStackConfigurationChanged;
+                                            OnDemoStackConfigurationChanged(this, EventArgs.Empty);
+                                            DemoStack.ConfigurationChanged += OnDemoStackConfigurationChanged;
                                         }
                                         else
                                         {
                                             Debug.Fail("Expecting not null.");
                                         }
-                                        DemoStack?.ConfigurationChanged += OnConfigurationChanged;
                                         break;
                                     default:
                                         break;
@@ -81,16 +78,11 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
             };
         }
 
-        private void OnConfigurationChanged(object sender, EventArgs e)
+        private void OnDemoStackConfigurationChanged(object sender, EventArgs e)
         {
-            switch ((sender as IOnePageMappable)?.OnePageId)
+            if ((sender as IOnePageClickableStack)?.StackConfig is { } type)
             {
-                case OPComponents.DemoStack:
-                    if((sender as IOnePageClickableStack)?.StackConfig is { } type)
-                    {
-                        IconManifest = $"· {string.Join("\n· ", Enum.GetNames(type))}";
-                    }
-                    break;
+                IconManifest = $"· {string.Join("\n· ", Enum.GetNames(type))}";
             }
         }
 

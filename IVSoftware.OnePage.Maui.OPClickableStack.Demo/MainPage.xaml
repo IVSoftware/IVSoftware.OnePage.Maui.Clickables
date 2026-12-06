@@ -7,6 +7,7 @@
              xmlns:bc="clr-namespace:IVSoftware.OnePage.Portable.Demo.ClickableStack;assembly=IVSoftware.OnePage.Portable.Demo"
              x:DataType="bc:MainPageBindingContext"
              x:Class="IVSoftware.OnePage.Maui.OPClickableStack.Demo.MainPage"
+             SafeAreaEdges="Container"
              BackgroundColor="{AppThemeBinding Light=#F5F8F8, Dark=#002B36}">
     <ContentPage.BindingContext>
         <bc:MainPageBindingContext />
@@ -60,22 +61,27 @@
                 ButtonHeight="44"
                 VerticalOptions="End" />
 
+            <!-- Off: retains the declared/styled button height plus existing spacing. -->
             <op:OPClickableStack
                 Grid.Row="5"
                 x:Name="CommandStack"
                 OnePageId="{Static bc:OPComponents.CommandBarStack}"
                 AutomationId="CommandStack"
+                AutoRowHeight="{x:Null}"
                 ButtonHeight="44"
                 VerticalOptions="End" />
 
+            <!-- On: seven percent of the page content viewport, clamped to a 48–72 DIP row. -->
             <op:OPClickableStack
                 Grid.Row="6"
                 x:Name="DemoStack"
                 OnePageId="{Static bc:OPComponents.DemoStack}"
                 StackConfig="{x:Type bc:DemoStackConfig}"
                 AutomationId="DemoStack"
+                AutoRowHeight="0.07"
                 ButtonHeight="44"
-                VerticalOptions="End" />
+                VerticalOptions="End"
+                />
         </Grid>
     </ScrollView>
 </ContentPage>

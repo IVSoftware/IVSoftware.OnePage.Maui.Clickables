@@ -49,8 +49,8 @@ Run the workshop on Windows:
 
 `IVSoftware.OnePage.Maui.OPClickableStack.Demo` is a peer scaffold for the
 OPClickableStack workshop. It shares the OPButton demo's branding, platform
-bootstrap, resources, dependencies, and source-reference layout. The stack control
-and its behavior are reserved for a later increment.
+bootstrap, resources, dependencies, and source-reference layout. Its CommandStack
+keeps automatic row sizing off; DemoStack requests seven percent of the viewport.
 
 Run the scaffold on Windows:
 
@@ -85,6 +85,28 @@ remains available through normal MAUI property precedence. App resources can
 also merge `<op:ClickableStyles />` explicitly when needed before any control
 is created. The package does not change stack composition, metrics, glyphs,
 commands, or portable ownership.
+
+## Automatic row height
+
+`OPClickableStack.AutoRowHeight` is a nullable viewport fraction. Its default,
+`null`, leaves `ButtonHeight` styling in control. Set `AutoRowHeight="0.07"` to
+request seven percent of the owning page's allocated content height, clamped to
+48–72 DIPs for the complete row including vertical spacing. Buttons remain square.
+
+Auto sizing computes a separate effective button height; it does not overwrite
+`ButtonHeight`, its style, or its binding. Returning to `null` therefore uses the
+current baseline, including changes made while auto sizing was enabled.
+
+The platform follows the nearest ContentPage's root content surface on load,
+reparenting and resize. A root ScrollView contributes its viewport height, never
+its scrollable content height or this stack's own height. The host owns safe-area
+layout; the demo uses `SafeAreaEdges="Container"`. Auto sizing waits for a valid
+positive viewport measurement. Without a separate ContentPage content viewport
+(including a stack used directly as the page content), it retains styled sizing.
+Empty stacks still collapse and Blank still reserves one row.
+
+This increment stopped at source review (FAF); build and runtime rendering,
+including Android rotation and iOS safe-area behavior, remain unverified.
 
 ## OnePage namespace policy
 

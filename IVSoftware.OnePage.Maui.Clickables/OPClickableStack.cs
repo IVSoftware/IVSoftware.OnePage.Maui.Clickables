@@ -8,12 +8,12 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using IVSoftware.Portable.Disposable;
+using IVSoftware.OnePage.Portable.Clickables.Events;
 
 namespace IVSoftware.OnePage.Maui.Clickables
 {
     public partial class OPClickableStack : IOnePageClickableStack
     {
-
         Grid Grid
         {
             get
@@ -55,6 +55,22 @@ namespace IVSoftware.OnePage.Maui.Clickables
             internal set => SetValue(StackConfigProperty, value);
         }
 
+
+        public static readonly BindableProperty AutoRowHeightProperty = BindableProperty.Create(
+            nameof(AutoRowHeight), typeof(double?), typeof(OPClickableStack), default(double?),
+            defaultBindingMode: BindingMode.TwoWay,
+            validateValue: (_, value) => value is null || value is double fraction &&
+                !double.IsNaN(fraction) && !double.IsInfinity(fraction) && fraction > 0);
+
+        /// <summary>
+        /// Requests a viewport fraction, or restores current styled sizing when null.
+        /// </summary>
+        public double? AutoRowHeight
+        {
+            get => PortableContext.AutoRowHeight;
+            set => PortableContext.AutoRowHeight = value;
+        }
+
         Grid? _grid = null;
 
         public event EventHandler ConfigurationChanged
@@ -67,6 +83,19 @@ namespace IVSoftware.OnePage.Maui.Clickables
             remove
             {
                 ((IOnePageConfigurable)PortableContext).ConfigurationChanged -= value;
+            }
+        }
+
+        public event EventHandler<ClickableEventArgs>? DescendantClickableEvent
+        {
+            add
+            {
+                ((IOnePageClickableSink)PortableContext).DescendantClickableEvent += value;
+            }
+
+            remove
+            {
+                ((IOnePageClickableSink)PortableContext).DescendantClickableEvent -= value;
             }
         }
 
@@ -109,8 +138,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 {
                     var peer = buttons[column];
                     var button = peer.PlatformContext as Button ?? new OPButton(peer);
-                    button.WidthRequest = ButtonHeight;
-                    button.HeightRequest = ButtonHeight;
+                    button.WidthRequest = PortableContext.EffectiveButtonHeight;
+                    button.HeightRequest = PortableContext.EffectiveButtonHeight;
                     button.MinimumWidthRequest = PortableContext.ButtonMinimumHeight;
                     button.MinimumHeightRequest = PortableContext.ButtonMinimumHeight;
                     button.Margin = ButtonMargin;
@@ -141,6 +170,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     (inpc as Action)?.Invoke();
                 }
             }
+        }
+
+        public void SinkClickableEvent(object sender, ClickableEventArgs e)
+        {
+            ((IOnePageClickableSink)PortableContext).SinkClickableEvent(sender, e);
         }
     }
 }

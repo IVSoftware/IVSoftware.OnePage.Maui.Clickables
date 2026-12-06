@@ -89,6 +89,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
             ClickableStyles.EnsureDefaults();
 
             ControlTemplate = new ControlTemplate(() => Grid);
+            DescendantClickableEvent += OnDescendantClickableEvent;
+            Loaded += OnViewportLoaded;
+            Unloaded += OnViewportUnloaded;
         }
 
         public new void SetValue(BindableProperty property, object? value)
