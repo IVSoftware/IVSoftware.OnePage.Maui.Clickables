@@ -1,9 +1,9 @@
 {
   "machine": "ASTRALIS",
-  "launchUtc": "2026-12-06T18:37:00.5832628Z",
-  "verifiedUtc": "2026-12-06T18:37:04.7232448Z",
+  "launchUtc": "2026-12-06T18:53:47.4692556Z",
+  "verifiedUtc": "2026-12-06T18:53:50.8469242Z",
   "executable": "D:\\Codex\\IVSoftware\\OnePage (Prisma)\\IVSoftware.OnePage.Maui.Clickables\\IVSoftware.OnePage.Maui.OPClickableStack.Demo\\bin\\Debug\\net10.0-windows10.0.19041.0\\win-x64\\IVSoftware.OnePage.Maui.OPClickableStack.Demo.exe",
-  "processId": 36544,
+  "processId": 44432,
   "title": "OnePage · OPClickableStack Demo",
   "responding": true,
   "rtsAttempt": 1,

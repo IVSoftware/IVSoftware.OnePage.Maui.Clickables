@@ -17,8 +17,8 @@
     <Color x:Key="OPVerticalButtonBorderDark">#4A777E</Color>
     <Color x:Key="OPVerticalButtonTextLight">#173F49</Color>
     <Color x:Key="OPVerticalButtonTextDark">#E5F3F3</Color>
-    <Color x:Key="OPVerticalLinkTextLight">#0066CC</Color>
-    <Color x:Key="OPVerticalLinkTextDark">#70B7FF</Color>
+    <Color x:Key="OPVerticalLinkTextLight">#12343D</Color>
+    <Color x:Key="OPVerticalLinkTextDark">#9AB6BF</Color>
     <x:Double x:Key="OPVerticalButtonBorderWidth">1</x:Double>
     <x:Double x:Key="OPVerticalButtonMinimumWidth">120</x:Double>
 
@@ -28,7 +28,7 @@
     <Style x:Key="OPButtonStyle" TargetType="local:OPButton"
            BaseResourceKey="OPStackHoverStyle">
         <Setter Property="BackgroundColor" Value="Transparent" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#12343D, Dark=#9AB6BF}" />
         <Setter Property="FontSize" Value="22" />
         <Setter Property="BorderWidth" Value="0" />
         <Setter Property="Padding" Value="0" />

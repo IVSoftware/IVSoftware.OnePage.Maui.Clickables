@@ -34,6 +34,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             ButtonHandler.Mapper.AppendToMapping(WindowsHoverMapping, ApplyWindowsHover);
             ButtonHandler.Mapper.AppendToMapping(nameof(IView.Background), ApplyWindowsHover);
             ButtonHandler.Mapper.AppendToMapping(nameof(ITextStyle.TextColor), ApplyWindowsHover);
+            ButtonHandler.Mapper.AppendToMapping(nameof(IView.IsEnabled), ApplyWindowsHover);
             ButtonHandler.Mapper.AppendToMapping(nameof(OPButton.WidthTracksHeight), ApplyWindowsHover);
         }
 
@@ -58,9 +59,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var isCompact = button is OPButton { WidthTracksHeight: true };
             var enabled = isCompact || (bool)button.GetValue(WindowsHoverEnabledProperty);
             var foregroundOnly = isCompact || (bool)button.GetValue(WindowsLinkFeedbackProperty);
+            var hoverColor = native.ActualTheme == Microsoft.UI.Xaml.ElementTheme.Dark
+                ? Windows.UI.Color.FromArgb(0xFF, 0x71, 0xF4, 0xFF)
+                : Windows.UI.Color.FromArgb(0xFF, 0x00, 0x81, 0x8F);
             if (WindowsHoverResources.TryGetValue(native, out var previous) &&
-                (!enabled || previous.ForegroundOnly != foregroundOnly))
+                (!enabled || previous.ForegroundOnly != foregroundOnly ||
+                 (foregroundOnly && !previous.Foreground.Color.Equals(hoverColor))))
             {
+                previous.Detach(native);
                 native.Resources.MergedDictionaries.Remove(previous.Resources);
                 WindowsHoverResources.Remove(native);
                 // Restore MAUI's current values when a retained button changes presentation.
@@ -72,7 +78,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 return;
             }
 
-            var feedback = WindowsHoverResources.GetValue(native, _ => new WindowsFeedback(foregroundOnly));
+            var feedback = WindowsHoverResources.GetValue(native, _ => new WindowsFeedback(native, foregroundOnly, hoverColor));
             var changed = false;
             // Enumerate local entries; ContainsKey also resolves merged/theme resources.
             foreach (var entry in native.Resources.ToArray())
@@ -88,17 +94,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 native.Resources.MergedDictionaries.Add(feedback.Resources);
                 changed = true;
             }
-            if (foregroundOnly)
-            {
-                var color = native.ActualTheme == Microsoft.UI.Xaml.ElementTheme.Dark
-                    ? Windows.UI.Color.FromArgb(0xFF, 0xA8, 0xD4, 0xFF)
-                    : Windows.UI.Color.FromArgb(0xFF, 0x00, 0x4C, 0x99);
-                if (!feedback.Foreground.Color.Equals(color))
-                {
-                    feedback.Foreground.Color = color;
-                    changed = true;
-                }
-            }
+            feedback.RefreshForeground(native);
             if (!changed)
             {
                 return;
@@ -117,9 +113,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
         /// </summary>
         private sealed class WindowsFeedback
         {
-            internal WindowsFeedback(bool foregroundOnly)
+            internal WindowsFeedback(NativeButton native, bool foregroundOnly, Windows.UI.Color hoverColor)
             {
                 ForegroundOnly = foregroundOnly;
+                // Initialize before publishing the brush to WinUI's resource consumers.
+                Foreground = new NativeBrush(hoverColor);
                 // Populate a fresh dictionary through its indexer: Add rejects resolved theme keys.
                 if (foregroundOnly)
                 {
@@ -132,6 +130,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     }
                     Resources[Keys[4]] = Foreground;
                     Resources[Keys[5]] = Foreground;
+                    native.PointerEntered += OnPointerEntered;
+                    native.PointerExited += OnPointerExited;
                 }
                 else
                 {
@@ -143,8 +143,61 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
             internal bool ForegroundOnly { get; }
             internal NativeResources Resources { get; } = new();
-            internal NativeBrush Foreground { get; } = new();
+            internal NativeBrush Foreground { get; }
             internal object[] Keys { get; }
+
+            private bool _pointerOver;
+            private Microsoft.UI.Xaml.Media.Brush? _normalForeground;
+
+            /// <summary>
+            /// Colors MAUI's native content without feeding pointer state back into managed styling.
+            /// </summary>
+            internal void RefreshForeground(NativeButton native)
+            {
+                if (!ForegroundOnly)
+                {
+                    return;
+                }
+                if (_pointerOver && native.IsEnabled)
+                {
+                    if (!ReferenceEquals(native.Foreground, Foreground))
+                    {
+                        _normalForeground = native.Foreground;
+                        native.Foreground = Foreground;
+                    }
+                }
+                else if (ReferenceEquals(native.Foreground, Foreground))
+                {
+                    if (_normalForeground is { } normal)
+                    {
+                        native.Foreground = normal;
+                    }
+                    else
+                    {
+                        native.ClearValue(Microsoft.UI.Xaml.Controls.Control.ForegroundProperty);
+                    }
+                }
+            }
+
+            internal void Detach(NativeButton native)
+            {
+                native.PointerEntered -= OnPointerEntered;
+                native.PointerExited -= OnPointerExited;
+                _pointerOver = false;
+                RefreshForeground(native);
+            }
+
+            private void OnPointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+            {
+                _pointerOver = true;
+                RefreshForeground((NativeButton)sender);
+            }
+
+            private void OnPointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+            {
+                _pointerOver = false;
+                RefreshForeground((NativeButton)sender);
+            }
         }
     }
 }
