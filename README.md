@@ -88,24 +88,31 @@ commands, or portable ownership.
 
 ## Item command binding
 
-`OPClickableStack.ItemClickedCommand` is a nullable bindable `ICommand`, defaulting
-to null. It replaces the former stack `Command` property. Bind it to the ordinary
+`IOnePageClickableStack.ItemClickedCommand` is a nullable portable `ICommand`,
+defaulting to null. `OPClickableStackImpl` stores and executes it. The MAUI
+`OPClickableStack.ItemClickedCommand` exposes a two-way bindable wrapper through
+the existing PCI stream. The portable peer remains the source of the command;
+MAUI adds no execution handler.
+It replaces the former stack `Command` property. Bind it to the ordinary
 application BindingContext:
 
 ```xml
 <op:OPClickableStack
     StackConfig="{x:Type bc:DemoStackConfig}"
     AutoRowHeight="0.07"
-    ItemClickedCommand="{Binding ItemClickedCommand}" />
+    ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
 ```
 
-Each `DescendantClickableEvent` creates one portable `ClickableCommandContext`.
-Its `Sender` is the event's originating sender, and `EventArgs` is the original
-`ClickableEventArgs` instance. The control passes that same context to
-`CanExecute` and, when allowed, `Execute`.
+The portable implementation subscribes once to its own
+`DescendantClickableEvent` during construction. Each event creates one
+`ClickableCommandContext`: `Sender` is the event's originating sender, and
+`EventArgs` is the original `ClickableEventArgs` instance. The portable owner
+passes that same context to `CanExecute` and, when allowed, `Execute`.
+WinForms and other portable consumers can assign an existing `ICommand`
+through the interface and use the same execution path.
 
 All descendant event types are forwarded, including Pressed, Clicked,
-LongPressed and Released. The command chooses which to handle; the control
+LongPressed and Released. The command chooses which to handle; the stack
 does not automatically set Handled. Changes to `context.EventArgs.Handled`
 or `Result` affect the ongoing dispatch. Setting Handled (or supplying a Result)
 short-circuits the walk before it reaches ancestor sinks. Leaving the event
@@ -113,8 +120,9 @@ unhandled lets it continue through the existing XML ancestry.
 
 `OPClickableStack` and its portable peer remain sink implementers. The demo's
 `MainPageBindingContext` also retains its top-level XML sink role: its bound
-command gets first refusal on DemoStack events, handles Clicked, and leaves
-other events to the existing top-level sink.
+`DemoStackItemClickedCommand` gets first refusal on DemoStack events, handles
+the configured Pressed actions, and leaves unhandled input to the existing
+top-level sink.
 The native OPButton's inherited Command remains unchanged.
 
 ## Automatic row height

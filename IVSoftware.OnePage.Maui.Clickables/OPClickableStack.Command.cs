@@ -1,5 +1,3 @@
-using IVSoftware.OnePage.Portable.Clickables;
-using IVSoftware.OnePage.Portable.Clickables.Events;
 using System.Windows.Input;
 
 namespace IVSoftware.OnePage.Maui.Clickables
@@ -10,31 +8,20 @@ namespace IVSoftware.OnePage.Maui.Clickables
             BindableProperty.Create(
                 nameof(ItemClickedCommand),
                 typeof(ICommand),
-                typeof(OPClickableStack));
+                typeof(OPClickableStack),
+                defaultBindingMode: BindingMode.TwoWay);
 
         /// <summary>
-        /// Handles descendant clickable events using their portable command context.
+        /// Exposes the portable stack's item command through MAUI binding and PCI.
         /// </summary>
         /// <remarks>
-        /// Each event supplies one ClickableCommandContext to both CanExecute and Execute.
-        /// All event types are forwarded; the command chooses which to handle and can
-        /// update the original EventArgs.Handled or EventArgs.Result during dispatch.
-        /// Handled input stops at this stack; unhandled input continues to ancestor sinks.
+        /// The portable peer retains the command and owns its execution. This wrapper
+        /// participates in the existing PCI stream without adding a native event handler.
         /// </remarks>
         public ICommand? ItemClickedCommand
         {
-            get => (ICommand?)GetValue(ItemClickedCommandProperty);
-            set => SetValue(ItemClickedCommandProperty, value);
-        }
-
-        private void OnDescendantClickableEvent(object? sender, ClickableEventArgs e)
-        {
-            var command = ItemClickedCommand;
-            var context = new ClickableCommandContext(sender, e);
-            if (command?.CanExecute(context) == true)
-            {
-                command.Execute(context);
-            }
+            get => PortableContext.ItemClickedCommand;
+            set => PortableContext.ItemClickedCommand = value;
         }
     }
 }

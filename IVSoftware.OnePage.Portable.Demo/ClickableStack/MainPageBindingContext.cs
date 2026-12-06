@@ -216,7 +216,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
         /// Gives DemoStack's command first refusal before events reach this model's XML sink.
         /// </summary>
         /// <remarks>
-        /// Handled clicks stop at the stack. Other events continue to SinkClickableEvent
+        /// Handled presses stop at the stack. Other events continue to SinkClickableEvent
         /// through the existing XML ancestry with the same event arguments.
         /// </remarks>
         public ICommand DemoStackItemClickedCommand { get; private set; } = null!;
