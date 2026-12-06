@@ -234,8 +234,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 }
                 if (isVertical)
                 {
-                    TopRule.SetValue(Microsoft.Maui.Controls.Grid.ColumnSpanProperty, columnCount);
-                    Grid.Add(TopRule, 0, 0);
+                    Grid.AddWithSpan(TopRule, row: 0, column: 0, rowSpan: 1, columnSpan: columnCount);
                 }
             }
             if (PortableContext.StackHeight is double stackHeight)
