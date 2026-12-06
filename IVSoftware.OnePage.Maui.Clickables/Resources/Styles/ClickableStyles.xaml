@@ -22,7 +22,11 @@
     <x:Double x:Key="OPVerticalButtonBorderWidth">1</x:Double>
     <x:Double x:Key="OPVerticalButtonMinimumWidth">120</x:Double>
 
-    <Style x:Key="OPButtonStyle" TargetType="local:OPButton">
+    <!-- Windows supplies pointer feedback through this shared appearance-only base. -->
+    <Style x:Key="OPStackHoverStyle" TargetType="Button" />
+
+    <Style x:Key="OPButtonStyle" TargetType="local:OPButton"
+           BaseResourceKey="OPStackHoverStyle">
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
         <Setter Property="FontSize" Value="22" />
@@ -31,7 +35,8 @@
     </Style>
 
     <!-- Stack layout also applies to retained plain Button peers. -->
-    <Style Class="OPClickableStackButton" TargetType="Button" ApplyToDerivedTypes="True">
+    <Style Class="OPClickableStackButton" TargetType="Button" ApplyToDerivedTypes="True"
+           BaseResourceKey="OPStackHoverStyle">
         <Setter Property="HeightRequest" Value="44" />
         <Setter Property="WidthRequest" Value="44" />
         <Setter Property="MinimumHeightRequest" Value="25" />
@@ -42,7 +47,8 @@
     </Style>
 
     <!-- Both appearances retain Button input, minimum target size and ordinary text fonts. -->
-    <Style x:Key="OPVerticalTextButtonStyle" TargetType="Button">
+    <Style x:Key="OPVerticalTextButtonStyle" TargetType="Button"
+           BaseResourceKey="OPStackHoverStyle">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="MinimumHeightRequest" Value="44" />
         <Setter Property="MinimumWidthRequest" Value="{DynamicResource OPVerticalButtonMinimumWidth}" />
@@ -77,6 +83,8 @@
            BaseResourceKey="OPVerticalButtonStyle" />
     <Style Class="OPVerticalStackButton" TargetType="Button" ApplyToDerivedTypes="True"
            BaseResourceKey="OPVerticalStackItemStyle" />
+    <Style Class="OPVerticalStackLink" TargetType="Button" ApplyToDerivedTypes="True"
+           BaseResourceKey="OPVerticalLinkStyle" />
 
     <!-- The rule stays at the top edge, independently of the content inset. -->
     <Style Class="OPClickableStackTopRule" TargetType="BoxView">

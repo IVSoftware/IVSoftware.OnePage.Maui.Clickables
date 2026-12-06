@@ -10,6 +10,37 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public ClickableStyles()
         {
             InitializeComponent();
+#if WINDOWS
+            // Keep pointer feedback in styles; mobile retains its existing visual states.
+            ((Style)this["OPStackHoverStyle"]).Setters.Add(new Setter
+            {
+                Property = VisualStateManager.VisualStateGroupsProperty,
+                Value = new VisualStateGroupList
+                {
+                    new VisualStateGroup
+                    {
+                        Name = "CommonStates",
+                        States =
+                        {
+                            new VisualState { Name = "Normal" },
+                            new VisualState { Name = "Disabled" },
+                            new VisualState
+                            {
+                                Name = "PointerOver",
+                                Setters =
+                                {
+                                    new Setter
+                                    {
+                                        Property = VisualElement.BackgroundColorProperty,
+                                        Value = Color.FromArgb("#3370B7FF"),
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            });
+#endif
         }
 
         /// <summary>

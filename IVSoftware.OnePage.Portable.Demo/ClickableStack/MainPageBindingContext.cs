@@ -223,6 +223,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
                 _clickCount = 0;
             }
             Status = $"{DemoStackConfig.CommandBarStack}: {ClickableEventType.Pressed}";
+            
             CommandBarStackPreset = CommandBarStackPreset.NextMember();
             return true;
         }

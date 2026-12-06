@@ -99,6 +99,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             VerticalOptions = LayoutOptions.Start,
             StyleClass = new List<string> { "OPClickableStackTopRule" },
         };
+
         private BoxView? _topRule;
 
         public event EventHandler ConfigurationChanged
@@ -157,6 +158,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
             Grid.Padding = ContainerPadding;
             var rowCount = PortableContext.RowCount;
             var isVertical = Orientation == ClickableStackOrientation.Vertical;
+            var isLink = PortableContext.StackConfig?.GetCustomAttribute<OnePageButtonStyleAttribute>()
+                ?.Style == OnePageButtonStyle.Link;
             var topPadding = isVertical && rowCount > 0 ? VerticalTopPadding : 0;
             var contentRowOffset = topPadding > 0 ? 1 : 0;
             if (rowCount > 0)
@@ -209,14 +212,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     if (isVertical)
                     {
                         styleClasses.Remove("OPClickableStackButton");
-                        if (!styleClasses.Contains("OPVerticalStackButton"))
-                        {
-                            styleClasses.Add("OPVerticalStackButton");
-                        }
+                        styleClasses.Remove("OPVerticalStackButton");
+                        styleClasses.Remove("OPVerticalStackLink");
+                        styleClasses.Add(isLink ? "OPVerticalStackLink" : "OPVerticalStackButton");
                     }
                     else
                     {
                         styleClasses.Remove("OPVerticalStackButton");
+                        styleClasses.Remove("OPVerticalStackLink");
                         if (!styleClasses.Contains("OPClickableStackButton"))
                         {
                             styleClasses.Add("OPClickableStackButton");
