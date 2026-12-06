@@ -195,6 +195,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(PortableContext):
                         OnPortableContextChanged();
                         break;
+                    case nameof(Orientation):
                     case nameof(RowHeight):
                         ConfigurePlatform(auth);
                         break;

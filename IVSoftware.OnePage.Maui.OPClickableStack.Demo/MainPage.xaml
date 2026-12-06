@@ -13,7 +13,7 @@
         <bc:MainPageBindingContext />
     </ContentPage.BindingContext>
     <Grid
-        RowDefinitions="2*, *, *, *, *, Auto, Auto, Auto"
+        RowDefinitions="2*, *, *, *, Auto, Auto, Auto, Auto"
         RowSpacing="2">
         <Image Grid.Row="0"
                 HorizontalOptions="Fill"
@@ -54,7 +54,9 @@
             Grid.Row="4"
             x:Name="ModalStack"
             OnePageId="{Static bc:OPComponents.ModalStack}"
+            Orientation="{Static op:ClickableStackOrientation.Vertical}"
             AutomationId="ModalStack"
+            AutoRowHeight="0.07"
             VerticalOptions="End" />
 
         <!-- Off: retains the declared/styled button height plus existing spacing. -->
@@ -73,7 +75,7 @@
             OnePageId="{Static bc:OPComponents.DemoStack}"
             StackConfig="{x:Type bc:DemoStackConfig}"
             AutomationId="DemoStack"
-            AutoRowHeight="0.07"
+            AutoRowHeight="0.06"
             VerticalOptions="End"
             ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
     </Grid>

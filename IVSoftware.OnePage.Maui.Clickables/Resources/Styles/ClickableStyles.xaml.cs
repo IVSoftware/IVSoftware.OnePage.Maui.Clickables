@@ -24,10 +24,13 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
 
             var defaults = new ClickableStyles();
-            // A named app button style can be supplied independently of the sentinel.
-            if (resources.TryGetValue(ButtonStyleKey, out _))
+            // Keep app overrides, including keys supplied by earlier merged dictionaries.
+            foreach (var key in defaults.Keys.ToArray())
             {
-                defaults.Remove(ButtonStyleKey);
+                if (resources.TryGetValue(key, out _))
+                {
+                    defaults.Remove(key);
+                }
             }
             resources.MergedDictionaries.Add(defaults);
         }

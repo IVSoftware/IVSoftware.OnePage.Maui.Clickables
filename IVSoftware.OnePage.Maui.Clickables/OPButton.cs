@@ -236,16 +236,53 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         /// <summary>
-        /// Applies this button's declared glyph without changing its layout.
+        /// Selects declared glyphs or normal text styling for this retained stack button.
         /// </summary>
-        internal void ApplyGlyph()
+        /// <remarks>
+        /// Vertical stacks release the default glyph style and generated icon font so
+        /// the app's normal Button style can apply. Explicit per-button styles remain.
+        /// The stack supplies the full text before calling this method.
+        /// </remarks>
+        internal void ApplyGlyph(bool useGlyph = true)
         {
+            if (!useGlyph)
+            {
+                if (Style is null ||
+                    (Application.Current?.Resources is { } resources &&
+                     resources.TryGetValue(ClickableStyles.ButtonStyleKey, out var defaultStyle) &&
+                     ReferenceEquals(Style, defaultStyle)))
+                {
+                    // A manual null releases the dynamic glyph style as well as its current value.
+                    // ClearValue alone leaves the DynamicResource-priority style in place.
+                    Style = null;
+                    _usesNormalStackStyle = true;
+                }
+                if (_hasStackGlyphFont)
+                {
+                    ClearValue(FontFamilyProperty);
+                    _hasStackGlyphFont = false;
+                }
+                return;
+            }
+
+            if (_usesNormalStackStyle)
+            {
+                if (Style is null)
+                {
+                    ClearValue(StyleProperty);
+                    SetDynamicResource(StyleProperty, ClickableStyles.ButtonStyleKey);
+                }
+                _usesNormalStackStyle = false;
+            }
             if (TryResolveGlyph(out var fontName, out var glyph))
             {
                 FontFamily = fontName;
                 Text = glyph;
+                _hasStackGlyphFont = true;
             }
         }
+        private bool _usesNormalStackStyle;
+        private bool _hasStackGlyphFont;
 
         /// <summary>
         /// Resolves explicit glyphs or the OPID's generic member glyph declaration.

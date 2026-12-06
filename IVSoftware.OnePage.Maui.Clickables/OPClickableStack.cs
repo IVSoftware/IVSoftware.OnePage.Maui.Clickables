@@ -56,6 +56,15 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
 
+        public static readonly BindableProperty OrientationProperty =
+        BindableProperty.Create(
+            nameof(Orientation),
+            typeof(ClickableStackOrientation),
+            typeof(OPClickableStack),
+            defaultValue: ClickableStackOrientation.Horizontal,
+            defaultBindingMode: BindingMode.TwoWay);
+
+
         public static readonly BindableProperty AutoRowHeightProperty = BindableProperty.Create(
             nameof(AutoRowHeight), typeof(double?), typeof(OPClickableStack), default(double?),
             defaultBindingMode: BindingMode.TwoWay,
@@ -76,8 +85,21 @@ namespace IVSoftware.OnePage.Maui.Clickables
             get => PortableContext.AutoRowHeight;
             set => PortableContext.AutoRowHeight = value;
         }
+        public ClickableStackOrientation Orientation { get => ((IOnePageClickableStack)PortableContext).Orientation; set => ((IOnePageClickableStack)PortableContext).Orientation = value; }
 
         Grid? _grid = null;
+
+        /// <summary>
+        /// Retains the decorative top rule without contributing another clickable row.
+        /// </summary>
+        private BoxView TopRule => _topRule ??= new BoxView
+        {
+            InputTransparent = true,
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Start,
+            StyleClass = new List<string> { "OPClickableStackTopRule" },
+        };
+        private BoxView? _topRule;
 
         public event EventHandler ConfigurationChanged
         {
@@ -133,46 +155,92 @@ namespace IVSoftware.OnePage.Maui.Clickables
             Grid.RowDefinitions.Clear();
             Grid.ColumnDefinitions.Clear();
             Grid.Padding = ContainerPadding;
-            if (PortableContext.RowCount > 0)
+            var rowCount = PortableContext.RowCount;
+            var isVertical = Orientation == ClickableStackOrientation.Vertical;
+            var topPadding = isVertical && rowCount > 0 ? VerticalTopPadding : 0;
+            var contentRowOffset = topPadding > 0 ? 1 : 0;
+            if (rowCount > 0)
             {
-                Grid.RowDefinitions.Add(new RowDefinition(GridLength.Star));
                 var buttons = PortableContext.Buttons;
-                for (var column = 0; column < Math.Max(1, buttons.Count); column++)
+                if (contentRowOffset > 0)
                 {
-                    Grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+                    Grid.RowDefinitions.Add(new RowDefinition(new GridLength(topPadding)));
                 }
-                for (var column = 0; column < buttons.Count; column++)
+                // Styled buttons size their rows in either orientation unless auto sizing owns the height.
+                var rowHeight = GridLength.Auto;
+                if (RowHeight.HasValue)
                 {
-                    var peer = buttons[column];
+                    rowHeight = GridLength.Star;
+                }
+                else if (buttons.Count == 0)
+                {
+                    // Blank rows have no button to measure; retain their styled reservation.
+                    rowHeight = isVertical
+                        ? new GridLength(Math.Max(0, MinimumHeightRequest))
+                        : GridLength.Star;
+                }
+                for (var row = 0; row < rowCount; row++)
+                {
+                    Grid.RowDefinitions.Add(new RowDefinition(rowHeight));
+                }
+                // One content-sized button column with flexible gutters; the rule spans the surface.
+                var columnCount = isVertical ? 3 : Math.Max(1, buttons.Count);
+                for (var column = 0; column < columnCount; column++)
+                {
+                    var columnWidth = isVertical && column == 1 ? GridLength.Auto : GridLength.Star;
+                    Grid.ColumnDefinitions.Add(new ColumnDefinition(columnWidth));
+                }
+                for (var index = 0; index < buttons.Count; index++)
+                {
+                    var peer = buttons[index];
                     var button = peer.PlatformContext as Button ?? new OPButton(peer);
                     if (PortableContext.EffectiveButtonHeight is double height)
                     {
-                        button.WidthRequest = height;
+                        if (!isVertical)
+                        {
+                            button.WidthRequest = height;
+                            _autoSizedButtonWidths.Add(button);
+                        }
                         button.HeightRequest = height;
                         _autoSizedButtons.Add(button);
                     }
                     button.Margin = ButtonMargin;
-                    if (button.StyleClass is null)
+                    var styleClasses = button.StyleClass?.ToList() ?? new List<string>();
+                    if (isVertical)
                     {
-                        button.StyleClass = new List<string> { "OPClickableStackButton" };
+                        styleClasses.Remove("OPClickableStackButton");
+                        if (!styleClasses.Contains("OPVerticalStackButton"))
+                        {
+                            styleClasses.Add("OPVerticalStackButton");
+                        }
                     }
-                    else if (!button.StyleClass.Contains("OPClickableStackButton"))
+                    else
                     {
-                        button.StyleClass.Add("OPClickableStackButton");
+                        styleClasses.Remove("OPVerticalStackButton");
+                        if (!styleClasses.Contains("OPClickableStackButton"))
+                        {
+                            styleClasses.Add("OPClickableStackButton");
+                        }
                     }
+                    button.StyleClass = styleClasses;
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
                     button.Text = peer.OnePageId.ToString();
                     if (button is OPButton opButton)
                     {
-                        opButton.ApplyGlyph();
+                        opButton.ApplyGlyph(useGlyph: !isVertical);
                     }
-                    Grid.Add(button, column, 0);
+                    Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
+                }
+                if (isVertical)
+                {
+                    TopRule.SetValue(Microsoft.Maui.Controls.Grid.ColumnSpanProperty, columnCount);
+                    Grid.Add(TopRule, 0, 0);
                 }
             }
             if (PortableContext.StackHeight is double stackHeight)
             {
-                HeightRequest = stackHeight;
+                HeightRequest = stackHeight + topPadding;
                 _hasRowHeightRequest = true;
             }
             else if (_hasRowHeightRequest)
