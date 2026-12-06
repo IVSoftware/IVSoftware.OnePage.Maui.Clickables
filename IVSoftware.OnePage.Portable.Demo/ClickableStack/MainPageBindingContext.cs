@@ -220,6 +220,7 @@ namespace IVSoftware.OnePage.Portable.Demo.ClickableStack
 
         private bool OnCommandBarStackPressed(object sender, ClickableEventArgs e)
         {
+            CommandBarStack.Configure<AddEditDeleteMore>();
             return true;
         }
 

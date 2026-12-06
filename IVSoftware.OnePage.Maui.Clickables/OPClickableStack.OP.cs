@@ -89,9 +89,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
             ClickableStyles.EnsureDefaults();
 
             ControlTemplate = new ControlTemplate(() => Grid);
-            Configure(PortableContext.StackConfig ?? typeof(Blank));
-
-            // Initialize event-to-eventCommand mappings here.
         }
 
         public new void SetValue(BindableProperty property, object? value)

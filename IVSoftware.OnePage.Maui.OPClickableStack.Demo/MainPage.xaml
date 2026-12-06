@@ -11,7 +11,9 @@
         <bc:MainPageBindingContext />
     </ContentPage.BindingContext>
     <ScrollView>
-        <Grid RowDefinitions="100, *, *, *, *, *, *">
+        <Grid
+            RowDefinitions="100, *, *, *, *, Auto, Auto, Auto"
+            RowSpacing="2">
             <Image Grid.Row="0"
                    HorizontalOptions="Center"
                    VerticalOptions="Center"
@@ -50,28 +52,28 @@
                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
 
             <op:OPClickableStack
+                Grid.Row="4"
                 x:Name="ModalStack"
                 OnePageId="{Static bc:OPComponents.ModalStack}"
                 AutomationId="ModalStack"
                 ButtonHeight="44"
-                Grid.Row="6"
                 VerticalOptions="End" />
 
             <op:OPClickableStack
+                Grid.Row="5"
                 x:Name="CommandStack"
                 OnePageId="{Static bc:OPComponents.CommandBarStack}"
                 AutomationId="CommandStack"
                 ButtonHeight="44"
-                Grid.Row="6"
                 VerticalOptions="End" />
 
             <op:OPClickableStack
+                Grid.Row="6"
                 x:Name="DemoStack"
                 OnePageId="{Static bc:OPComponents.DemoStack}"
                 StackConfig="{x:Type bc:DemoStackConfig}"
                 AutomationId="DemoStack"
                 ButtonHeight="44"
-                Grid.Row="6"
                 VerticalOptions="End" />
         </Grid>
     </ScrollView>
