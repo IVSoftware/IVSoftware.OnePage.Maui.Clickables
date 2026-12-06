@@ -38,7 +38,6 @@
     <Style Class="OPClickableStackButton" TargetType="Button" ApplyToDerivedTypes="True"
            BaseResourceKey="OPStackHoverStyle">
         <Setter Property="HeightRequest" Value="44" />
-        <Setter Property="WidthRequest" Value="44" />
         <Setter Property="MinimumHeightRequest" Value="25" />
         <Setter Property="MinimumWidthRequest" Value="25" />
         <Setter Property="Padding" Value="0" />

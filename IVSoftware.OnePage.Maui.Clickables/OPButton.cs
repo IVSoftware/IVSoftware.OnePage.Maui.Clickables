@@ -226,7 +226,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     Text = string.IsNullOrEmpty(identity) ? string.Empty : identity.Substring(0, 1).ToUpper();
                 }
                 Padding = new();
-                FontSize = 22;
             }
             else
             {
@@ -236,16 +235,16 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         /// <summary>
-        /// Selects declared glyphs or normal text styling for this retained stack button.
+        /// Applies the stack appearance selected by WidthTracksHeight.
         /// </summary>
         /// <remarks>
         /// Vertical stacks release the default glyph style and generated icon font so
         /// the app's normal Button style can apply. Explicit per-button styles remain.
         /// The stack supplies the full text before calling this method.
         /// </remarks>
-        internal void ApplyGlyph(bool useGlyph = true)
+        internal void ApplyStackPresentation()
         {
-            if (!useGlyph)
+            if (!WidthTracksHeight)
             {
                 if (Style is null ||
                     (Application.Current?.Resources is { } resources &&
@@ -274,6 +273,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 }
                 _usesNormalStackStyle = false;
             }
+            OnWidthTracksHeight();
             if (TryResolveGlyph(out var fontName, out var glyph))
             {
                 FontFamily = fontName;

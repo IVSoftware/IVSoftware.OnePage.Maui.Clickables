@@ -199,7 +199,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     var button = peer.PlatformContext as Button ?? new OPButton(peer);
                     if (PortableContext.EffectiveButtonHeight is double height)
                     {
-                        if (!isVertical)
+                        if (!isVertical && button is not OPButton)
                         {
                             button.WidthRequest = height;
                             _autoSizedButtonWidths.Add(button);
@@ -231,7 +231,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     button.Text = peer.OnePageId.ToString();
                     if (button is OPButton opButton)
                     {
-                        opButton.ApplyGlyph(useGlyph: !isVertical);
+                        opButton.ApplyStackPresentation();
                     }
                     Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
                 }
