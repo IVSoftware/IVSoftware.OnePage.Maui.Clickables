@@ -130,6 +130,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public DualKeyLookup? DKL => PortableContext.DKL;
 
         /// <summary>
+        /// Exposes the component contract selected by the portable peer.
+        /// </summary>
+        public Type? DerivedOnePageInterface => PortableContext.DerivedOnePageInterface;
+
+        /// <summary>
         /// Publishes native changes under the portable peer's shared authority.
         /// </summary>
         [Canonical("MAUI ONLY: Override the MAUI native property change stream. Request native authority")]

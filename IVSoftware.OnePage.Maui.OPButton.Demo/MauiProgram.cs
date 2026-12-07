@@ -9,12 +9,10 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
     {
         public static MauiApp CreateMauiApp()
         {
-            "ABI".ExcludeNamespaceFromCache();
-            "WinRT".ExcludeNamespaceFromCache();
-
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseOnePage()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

@@ -39,7 +39,7 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
             }
         }
 
-        public new ILateralButton? PlatformContext
+        private new ILateralButton? PlatformContext
         {
             get => (ILateralButton?)base.PlatformContext;
         }

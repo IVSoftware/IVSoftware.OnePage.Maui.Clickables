@@ -136,6 +136,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public DualKeyLookup? DKL => PortableContext.DKL;
 
         /// <summary>
+        /// Exposes the component contract selected by the portable peer.
+        /// </summary>
+        public Type? DerivedOnePageInterface => PortableContext.DerivedOnePageInterface;
+
+        /// <summary>
         /// Replays pending native notifications after reciprocal peer attachment.
         /// </summary>
         protected virtual void OnPortableContextChanged()

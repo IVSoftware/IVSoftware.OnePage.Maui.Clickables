@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using IVSoftware.Portable;
@@ -102,7 +103,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private BoxView? _topRule;
 
-        public event EventHandler ConfigurationChanged
+        public event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged
         {
             add
             {
