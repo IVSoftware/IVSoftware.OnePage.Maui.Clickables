@@ -80,7 +80,7 @@
             ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
 
 
-        <Label 
+        <op:OPStatusBar
             Grid.Row="7"
             AutomationId="ConfigResponse"
             HeightRequest="40"

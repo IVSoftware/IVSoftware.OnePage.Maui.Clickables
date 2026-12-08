@@ -1,0 +1,30 @@
+{
+  "Date": "2026-12-08",
+  "Machine": "ASTRALIS",
+  "Scope": "Register MAUI Views in shared op XAML namespace, expose OPStatusBar, and update clickable-stack demo",
+  "Build": {
+    "Target": "net10.0-android",
+    "Configuration": "Debug",
+    "Attempt": 1,
+    "Succeeded": true,
+    "Errors": 0,
+    "Warnings": 3,
+    "PublicStatusBarMetadataVerified": true,
+    "SharedXmlNamespaceMetadataVerified": true,
+    "ResourceIdsChecked": 3001,
+    "ResourceMismatches": 0,
+    "ApkSha256": "BE7731C8F42BE8A1F8B1556B3DEE1D85B1DDE8A90D9ECAC97EAF725FAED8DB7C"
+  },
+  "RTS": {
+    "TargetSerial": "R38MA0BKBEJ",
+    "Attempt": 1,
+    "DeploymentSucceeded": true,
+    "AppDataPreserved": true,
+    "ObservedPid": 30602,
+    "StartupVerified": false,
+    "StartupWindowSeconds": 180,
+    "Detail": "Foreground/readiness remained unverified at the original deadline. App was not restarted."
+  },
+  "IOS": "Shared namespace and access-modifier changes introduce no Android-specific source behavior; iOS build and runtime not verified.",
+  "GitStateChanged": false
+}
