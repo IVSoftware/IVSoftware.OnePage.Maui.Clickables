@@ -296,9 +296,19 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void OnPortablePropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (ReferenceEquals(sender, _portableContext))
+            if (ReferenceEquals(sender, PortableContext))
             {
                 OnPropertyChanged(sender, e);
+
+                // S P E C I A L    C A S E S
+                // Bound control properties where the
+                // binding was created by BCL not by  us.
+                switch (e.PropertyName)
+                {                    
+                    case nameof(IsVisible):
+                        SetValue(IsVisibleProperty, PortableContext.IsVisible);
+                        break;
+                }
             }
         }
     }
