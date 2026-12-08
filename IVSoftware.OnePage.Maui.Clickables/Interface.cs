@@ -10,7 +10,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 {
     public interface IOnePageButtonTEA : IOnePageTypeExchangeAbstraction
     {
-        [OnePageTypeExchangeAbstraction(hasNativeBinding: true, nameof(IOnePageButton.IsVisible))]
+        [OnePageTypeExchangeAbstraction<IOnePageButton>(nameof(IOnePageButton.IsVisible), hasNativeBinding: true)]
         bool IsVisible { get; set; }
     }
 }
