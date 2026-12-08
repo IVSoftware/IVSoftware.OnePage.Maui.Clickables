@@ -203,6 +203,67 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private PCIOfflineQueue? _offlineQueue;
 
+        #region P L A T F O R M    C O M P O N E N T    V I A B I L I T Y
+        /// <summary>
+        /// Announces each initialized native component to the attached portable peer and other listeners.
+        /// </summary>
+        public event EventHandler? PlatformComponentCreated;
+
+        /// <summary>
+        /// Publishes native availability when a handler supplies its platform component.
+        /// </summary>
+        protected override void OnHandlerChanged()
+        {
+            base.OnHandlerChanged();
+            if (_portableContext is not null)
+            {
+                OnWidthTracksHeight();
+            }
+            NotifyPlatformComponentCreated();
+        }
+
+        /// <summary>
+        /// Completes native setup before notifying lifecycle observers.
+        /// </summary>
+        protected virtual void OnPlatformComponentCreated(EventArgs e)
+        {
+#if WINDOWS
+            if (Handler?.PlatformView is Microsoft.UI.Xaml.Controls.Button nativeButton)
+            {
+                if (IsFocused)
+                {
+                    Unfocus();
+                }
+                nativeButton.IsTabStop = false;
+                nativeButton.AllowFocusOnInteraction = false;
+            }
+#endif
+
+            PlatformComponentCreated?.Invoke(this, e);
+        }
+
+        private void NotifyPlatformComponentCreated()
+        {
+            if (Handler?.PlatformView is { } platformComponent)
+            {
+                if (_isPlatformComponentInitialized &&
+                    !ReferenceEquals(_createdPlatformComponent, platformComponent))
+                {
+                    _createdPlatformComponent = platformComponent;
+                    OnPlatformComponentCreated(EventArgs.Empty);
+                }
+            }
+            else
+            {
+                // A retained peer can acquire another native lifetime after disconnection.
+                _createdPlatformComponent = null;
+            }
+        }
+
+        private bool _isPlatformComponentInitialized;
+        private object? _createdPlatformComponent;
+        #endregion P L A T F O R M    C O M P O N E N T    V I A B I L I T Y
+
         protected virtual void OnCommandChanged()
         {
             if (Command is { } command && command is not IOPCommand)

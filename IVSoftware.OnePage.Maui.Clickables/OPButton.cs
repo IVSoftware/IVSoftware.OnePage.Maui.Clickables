@@ -133,7 +133,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             base.Pressed += (sender, nativeArgs) =>
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Pressed);
-                PerformClickableEvent(sender, e);
+                PerformClickableEvent(this, e);
                 if (!e.Handled)
                 {
                     ExecutePressedCommand(sender, e);
@@ -143,7 +143,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             base.Clicked += (sender, nativeArgs) =>
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Clicked);
-                PerformClickableEvent(sender, e);
+                PerformClickableEvent(this, e);
                 if (!e.Handled)
                 {
                     ExecuteClickedCommand(sender, e);
@@ -153,7 +153,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             base.Released += (sender, nativeArgs) =>
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Released);
-                PerformClickableEvent(sender, e);
+                PerformClickableEvent(this, e);
                 if (!e.Handled)
                 {
                     ExecuteReleasedCommand(sender, e);
@@ -163,7 +163,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             // The portable peer has already routed the long press.
             this.LongPressed += (sender, e) =>
             {
-                ExecuteLongPressedCommand(sender, e);
+                ExecuteLongPressedCommand(this, e);
             };
         }
 
@@ -310,7 +310,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
-        public void PerformClickableEvent(object? sender, ClickableEventArgs e)
+        public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
             ((IOnePageClickable)PortableContext).PerformClickableEvent(sender, e);
         }

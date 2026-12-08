@@ -45,7 +45,7 @@
 
         <Label Grid.Row="3"
                 AutomationId="ClickResponse"
-                Text="{Binding Status}"
+                Text="{Binding StatusLabel}"
                 HorizontalTextAlignment="Center"
                 VerticalOptions="Center"
                 TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
@@ -78,5 +78,15 @@
             AutoRowHeight="0.06"
             VerticalOptions="End"
             ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
+
+
+        <Label 
+            Grid.Row="7"
+            AutomationId="ConfigResponse"
+            HeightRequest="40"
+            Text="{Binding StatusBar}"
+            HorizontalTextAlignment="Center"
+            VerticalTextAlignment="Center"            
+            TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
     </Grid>
 </ContentPage>
