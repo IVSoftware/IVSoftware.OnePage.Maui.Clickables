@@ -79,7 +79,6 @@
             VerticalOptions="End"
             ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
 
-
         <op:OPStatusBar
             Grid.Row="7"
             AutomationId="ConfigResponse"            
