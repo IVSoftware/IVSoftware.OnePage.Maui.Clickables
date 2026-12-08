@@ -61,7 +61,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 portable.PropertyChanged += OnPortablePropertyChanged;
                 portable.PlatformContext = this;
                 InitializeComponent();
+                _isPlatformComponentInitialized = true;
                 OnPropertyChanged();
+                NotifyPlatformComponentCreated();
             }
         }
         private OPClickableStackImpl? _portableContext;

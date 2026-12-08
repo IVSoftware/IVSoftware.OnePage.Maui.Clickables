@@ -187,18 +187,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
-        /// <summary>
-        /// Re-evaluates compact presentation when the platform font services become available.
-        /// </summary>
-        protected override void OnHandlerChanged()
-        {
-            base.OnHandlerChanged();
-            if (_portableContext is not null)
-            {
-                OnWidthTracksHeight();
-            }
-        }
-
         protected virtual void OnGlyphChanged()
         {
             OnWidthTracksHeight();

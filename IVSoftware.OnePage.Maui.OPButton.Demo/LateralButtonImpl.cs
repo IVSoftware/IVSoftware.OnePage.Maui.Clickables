@@ -30,10 +30,7 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
         public LateralButtonImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
-            if (
-                this.GetDerivedIMappable()
-                is { IsInterface: true } type
-                && type == typeof(ILateralButton))
+            if (DerivedOnePageInterface == typeof(ILateralButton))
             {
                 XOP.SetBoundAttributeValue(this, "oplb");
             }

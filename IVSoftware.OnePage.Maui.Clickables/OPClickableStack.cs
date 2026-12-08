@@ -261,7 +261,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
-        public void SinkClickableEvent(object sender, ClickableEventArgs e)
+        public void SinkClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
             ((IOnePageClickableSink)PortableContext).SinkClickableEvent(sender, e);
         }
