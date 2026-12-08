@@ -19,7 +19,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
     /// <summary>
     /// Presents the portable peer through the selected native control.
     /// </summary>
-    partial class OPClickableStack : TemplatedView, IOnePagePlatformContext
+    partial class OPClickableStack 
+        : TemplatedView
+        , IOnePagePlatformContext
     {
         /// <summary>
         /// Creates the portable peer around this platform endpoint.

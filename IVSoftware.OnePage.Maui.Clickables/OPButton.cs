@@ -13,7 +13,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
     /// <summary>
     /// Presents the portable button peer through the native MAUI button.
     /// </summary>
-    public partial class OPButton : IOnePageButton, IOnePagePlatformContext
+    public partial class OPButton 
+        : IOnePageButton
+        , IOnePageButtonTEA
     {
         public new event EventHandler? Clicked
         {
