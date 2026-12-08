@@ -306,7 +306,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     fontName = declaration.FontFamily;
                     var glyphType = declaration.GlyphType;
                     _ = GlyphProvider.AppDomainAssemblyCache;
-                    var provider = GlyphProvider.Providers[$"{glyphType.Assembly.GetName().Name}.{fontName}"];
+                    var provider = GlyphProvider.Providers[glyphType];
                     glyph = provider?[glyphType.Assembly, declaration.GlyphName];
                 }
             }
