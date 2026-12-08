@@ -17,7 +17,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
     /// <summary>
     /// Presents the portable peer through the selected native control.
     /// </summary>
-    [Agent(AgentGuidance.ExplicitApproval)]
+    [Agent(AgentGuidance.ExplicitlyNotApproved)]
     public partial class OPButton : Button, IOnePagePlatformContext
     {
         /// <summary>
