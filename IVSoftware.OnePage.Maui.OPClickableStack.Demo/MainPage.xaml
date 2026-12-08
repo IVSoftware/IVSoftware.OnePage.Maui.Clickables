@@ -45,7 +45,7 @@
 
         <Label Grid.Row="3"
                 AutomationId="ClickResponse"
-                Text="{Binding StatusLabel}"
+                Text="{Binding StatusLabelText}"
                 HorizontalTextAlignment="Center"
                 VerticalOptions="Center"
                 TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
@@ -82,11 +82,8 @@
 
         <op:OPStatusBar
             Grid.Row="7"
-            AutomationId="ConfigResponse"
-            HeightRequest="40"
-            Text="{Binding StatusBar}"
-            HorizontalTextAlignment="Center"
-            VerticalTextAlignment="Center"            
-            TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+            AutomationId="ConfigResponse"            
+            AutoHeight="0.07"
+            Text="{Binding StatusBarText}" />
     </Grid>
 </ContentPage>

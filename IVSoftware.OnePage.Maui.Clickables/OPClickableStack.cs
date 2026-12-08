@@ -57,15 +57,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
 
-        public static readonly BindableProperty OrientationProperty =
-        BindableProperty.Create(
-            nameof(Orientation),
-            typeof(ClickableStackOrientation),
-            typeof(OPClickableStack),
-            defaultValue: ClickableStackOrientation.Horizontal,
-            defaultBindingMode: BindingMode.TwoWay);
-
-
         public static readonly BindableProperty AutoRowHeightProperty = BindableProperty.Create(
             nameof(AutoRowHeight), typeof(double?), typeof(OPClickableStack), default(double?),
             defaultBindingMode: BindingMode.TwoWay,
@@ -86,6 +77,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
             get => PortableContext.AutoRowHeight;
             set => PortableContext.AutoRowHeight = value;
         }
+
+        public static readonly BindableProperty OrientationProperty =
+        BindableProperty.Create(
+            nameof(Orientation),
+            typeof(ClickableStackOrientation),
+            typeof(OPClickableStack),
+            defaultValue: ClickableStackOrientation.Horizontal,
+            defaultBindingMode: BindingMode.TwoWay);
         public ClickableStackOrientation Orientation { get => ((IOnePageClickableStack)PortableContext).Orientation; set => ((IOnePageClickableStack)PortableContext).Orientation = value; }
 
         Grid? _grid = null;
