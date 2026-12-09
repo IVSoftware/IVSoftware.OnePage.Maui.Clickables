@@ -229,10 +229,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
                     button.Text = peer.OnePageId.ToString();
-                    if (button is OPButton opButton)
-                    {
-                        opButton.ApplyStackPresentation();
-                    }
                     Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
                 }
                 if (isVertical)

@@ -202,10 +202,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 WidthRequest = Height;
                 var fontRegistrar = Handler?.MauiContext?.Services.GetService(typeof(IFontRegistrar)) as IFontRegistrar;
                 if (TryResolveGlyph(out var fontName, out var glyph) &&
-                    !string.IsNullOrEmpty(fontName) &&
-                    !string.IsNullOrEmpty(fontRegistrar?.GetFont(fontName)))
+                    (fontName is null || !string.IsNullOrEmpty(fontRegistrar?.GetFont(fontName))))
                 {
-                    FontFamily = fontName;
+                    FontFamily = fontName ?? _normalValues.FontFamily;
                     Text = glyph;
                 }
                 else
@@ -225,57 +224,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         /// <summary>
-        /// Applies the stack appearance selected by WidthTracksHeight.
-        /// </summary>
-        /// <remarks>
-        /// Vertical stacks release the default glyph style and generated icon font so
-        /// the app's normal Button style can apply. Explicit per-button styles remain.
-        /// The stack supplies the full text before calling this method.
-        /// </remarks>
-        internal void ApplyStackPresentation()
-        {
-            if (!WidthTracksHeight)
-            {
-                if (Style is null ||
-                    (Application.Current?.Resources is { } resources &&
-                     resources.TryGetValue(ClickableStyles.ButtonStyleKey, out var defaultStyle) &&
-                     ReferenceEquals(Style, defaultStyle)))
-                {
-                    // A manual null releases the dynamic glyph style as well as its current value.
-                    // ClearValue alone leaves the DynamicResource-priority style in place.
-                    Style = null;
-                    _usesNormalStackStyle = true;
-                }
-                if (_hasStackGlyphFont)
-                {
-                    ClearValue(FontFamilyProperty);
-                    _hasStackGlyphFont = false;
-                }
-                return;
-            }
-
-            if (_usesNormalStackStyle)
-            {
-                if (Style is null)
-                {
-                    ClearValue(StyleProperty);
-                    SetDynamicResource(StyleProperty, ClickableStyles.ButtonStyleKey);
-                }
-                _usesNormalStackStyle = false;
-            }
-            OnWidthTracksHeight(EventArgs.Empty);
-            if (TryResolveGlyph(out var fontName, out var glyph))
-            {
-                FontFamily = fontName;
-                Text = glyph;
-                _hasStackGlyphFont = true;
-            }
-        }
-        private bool _usesNormalStackStyle;
-        private bool _hasStackGlyphFont;
-
-        /// <summary>
-        /// Resolves explicit glyphs or the OPID's generic member glyph declaration.
+        /// Resolves button symbols; a successful literal result has no icon font.
         /// </summary>
         private bool TryResolveGlyph(out string? fontName, out string? glyph)
         {
@@ -291,6 +240,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 var type = identity.GetType();
                 var declaration = type.GetField(identity.ToString())
                     ?.GetCustomAttribute<OnePageGlyphAttribute>();
+                if (declaration is OnePageGlyphAttribute<GlyphLiteral> literal)
+                {
+                    glyph = literal.Symbol.ToString();
+                    return true;
+                }
                 if (declaration is not null)
                 {
                     fontName = declaration.FontFamily;
