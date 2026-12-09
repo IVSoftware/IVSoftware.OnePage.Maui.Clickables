@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Maui.Mappable;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using System.Reflection;
@@ -215,6 +216,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     Text = string.IsNullOrEmpty(identity) ? string.Empty : identity.Substring(0, 1).ToUpper();
                 }
                 Padding = new();
+                this.TryAutoSizeFont();
             }
             else
             {
