@@ -171,27 +171,34 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 switch (e.PropertyName)
                 {
                     case nameof(PortableContext):
-                        OnPortableContextChanged();
+                        OnPortableContextChanged(EventArgs.Empty);
                         break;
                     case nameof(Height) when _portableContext?.WidthTracksHeight == true:
                         WidthRequest = Height;
                         break;
                     case nameof(OnePageId):
                     case nameof(WidthTracksHeight):
-                        OnWidthTracksHeight();
+                        OnWidthTracksHeight(EventArgs.Empty);
                         break;
                     case nameof(Glyph):
-                        OnGlyphChanged();
+                        OnGlyphChanged(EventArgs.Empty);
                         break;
                     case nameof(Command):
-                        OnCommandChanged();
+                        OnCommandChanged(EventArgs.Empty);
+                        break;
+                    case nameof(Text):
+                        OnTextChanged(EventArgs.Empty);
                         break;
                 }
                 base.OnPropertyChanged(e.PropertyName);
             }
         }
 
-        protected virtual void OnPortableContextChanged()
+        private void OnTextChanged(EventArgs e)
+        {
+        }
+
+        protected virtual void OnPortableContextChanged(EventArgs empty)
         {
             if (_portableContext is not null)
             {
@@ -221,7 +228,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             base.OnHandlerChanged();
             if (_portableContext is not null)
             {
-                OnWidthTracksHeight();
+                OnWidthTracksHeight(EventArgs.Empty);
             }
             NotifyPlatformComponentCreated();
         }
@@ -268,7 +275,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         private object? _createdPlatformComponent;
         #endregion P L A T F O R M    C O M P O N E N T    V I A B I L I T Y
 
-        protected virtual void OnCommandChanged()
+        protected virtual void OnCommandChanged(EventArgs empty)
         {
             if (Command is { } command && command is not IOPCommand)
             {

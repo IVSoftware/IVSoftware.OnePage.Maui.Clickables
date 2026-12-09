@@ -189,12 +189,12 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
-        protected virtual void OnGlyphChanged()
+        protected virtual void OnGlyphChanged(EventArgs e)
         {
-            OnWidthTracksHeight();
+            OnWidthTracksHeight(e);
         }
 
-        protected virtual void OnWidthTracksHeight()
+        protected virtual void OnWidthTracksHeight(EventArgs e)
         {
             if (WidthTracksHeight)
             {
@@ -263,7 +263,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 }
                 _usesNormalStackStyle = false;
             }
-            OnWidthTracksHeight();
+            OnWidthTracksHeight(EventArgs.Empty);
             if (TryResolveGlyph(out var fontName, out var glyph))
             {
                 FontFamily = fontName;
