@@ -215,7 +215,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     var identity = OnePageId?.ToString();
                     Text = string.IsNullOrEmpty(identity) ? string.Empty : identity.Substring(0, 1).ToUpper();
                 }
-                Padding = new();
                 this.TryAutoSizeFont();
             }
             else
