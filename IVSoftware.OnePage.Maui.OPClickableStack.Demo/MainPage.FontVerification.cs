@@ -1,8 +1,10 @@
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
 #if DEBUG
 using IVSoftware.OnePage.Maui.Clickables;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Demo.ClickableStack;
-using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.Portable;
 using Microsoft.Maui.Platform;
 using System.Reflection;

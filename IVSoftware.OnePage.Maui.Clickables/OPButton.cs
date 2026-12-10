@@ -1,10 +1,12 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Maui.Mappable;
 using IVSoftware.OnePage.Portable.Mappable;
-using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using System.Reflection;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable.Events;
-using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable;
 using System.Windows.Input;
@@ -126,7 +128,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             set => SetValue(ReleasedCommandProperty, value);
         }
 
-        public PCIAuthorityDictionary PCIAuthorities => ((IOnePageClickable)PortableContext).PCIAuthorities;
+        public IOnePagePCIAuthorityDictionary PCIAuthorities => ((IOnePageClickable)PortableContext).PCIAuthorities;
 
         private void InitializeComponent()
         {

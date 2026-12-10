@@ -2,7 +2,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                     xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.Clickables"
-                    xmlns:portable="clr-namespace:IVSoftware.OnePage.Portable.Clickables;assembly=IVSoftware.OnePage.Portable.Clickables"
+                    xmlns:portable="clr-namespace:IVSoftware.OnePage.Portable.Interface.Clickables;assembly=IVSoftware.OnePage.Portable.Interface"
                     x:Class="IVSoftware.OnePage.Maui.Clickables.ClickableStyles">
     <!-- Override these keys in app, page or stack resources without replacing controls. -->
     <Color x:Key="OPHorizontalStackBackgroundLight">#D4E5E1</Color>

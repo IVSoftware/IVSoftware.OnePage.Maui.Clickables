@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Views;
 
 [assembly: DoNotParallelize]

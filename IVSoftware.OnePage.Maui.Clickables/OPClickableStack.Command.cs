@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using System.Windows.Input;
 
 namespace IVSoftware.OnePage.Maui.Clickables

@@ -14,4 +14,7 @@
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <ProjectReference Include="../../IVSoftware.OnePage.Maui.Clickables/IVSoftware.OnePage.Maui.Clickables.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface/IVSoftware.OnePage.Portable.Interface.csproj" />
+  </ItemGroup>
 </Project>

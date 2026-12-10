@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.OnePage.Portable.Mappable;

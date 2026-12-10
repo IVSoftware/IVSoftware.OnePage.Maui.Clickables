@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo

@@ -1,4 +1,7 @@
-using IVSoftware.OnePage.Portable.Clickables.Enums;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Maui.Mappable;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable;
@@ -137,7 +140,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             set => PortableContext.PXOP = value;
         }
 
-        public DualKeyLookup? DKL => PortableContext.DKL;
+        public IOnePageDualKeyLookup? DKL => PortableContext.DKL;
 
         public XBoundAttribute XBA => ((IOnePageMappable)PortableContext).XBA;
 

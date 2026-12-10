@@ -1,6 +1,10 @@
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Clickables;
-using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.Portable;
 using System.Reflection;
 using IVSoftware.OnePage.Portable.Mappable;
@@ -9,7 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using IVSoftware.Portable.Disposable;
-using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 
 namespace IVSoftware.OnePage.Maui.Clickables
 {

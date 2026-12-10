@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using System.ComponentModel;
 
 namespace IVSoftware.OnePage.Maui.Clickables
