@@ -137,7 +137,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
             base.Pressed += (sender, nativeArgs) =>
             {
-                var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Pressed);
+                var e = new ClickableEventArgs(sender, nativeArgs, ClickableEventType.Pressed);
                 PerformClickableEvent(this, e);
                 if (!e.Handled)
                 {
