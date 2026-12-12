@@ -119,7 +119,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
-        public event EventHandler<ClickableEventArgs>? DescendantClickableEvent
+        public event ClickableEventHandler? DescendantClickableEvent
         {
             add
             {
