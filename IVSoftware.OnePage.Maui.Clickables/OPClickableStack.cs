@@ -232,7 +232,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     button.StyleClass = styleClasses;
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
-                    button.Text = peer.OnePageId.ToString();
+                    if (button is OPButton opButton && !opButton.WidthTracksHeight)
+                    {
+                        opButton.SetMenuCaption(peer.OnePageId.ToString());
+                    }
+                    else
+                    {
+                        button.Text = peer.OnePageId.ToString();
+                    }
                     Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
                 }
                 if (isVertical)

@@ -203,6 +203,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 _normalValues ??= new NormalButtonValues(this);
                 WidthRequest = Height;
+                if (_menuCaption is not null) ImageSource = null;
                 var fontRegistrar = Handler?.MauiContext?.Services.GetService(typeof(IFontRegistrar)) as IFontRegistrar;
                 if (TryResolveGlyph(out var fontName, out var glyph) &&
                     (fontName is null || !string.IsNullOrEmpty(fontRegistrar?.GetFont(fontName))))
@@ -223,7 +224,43 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 _normalValues?.Restore(this);
                 _normalValues = null;
+                UpdateMenuGlyph();
             }
+        }
+
+        /// <summary>
+        /// Presents a stack caption beside its declared symbol using the retained native button.
+        /// </summary>
+        public void SetMenuCaption(string caption)
+        {
+            _menuCaption = caption;
+            Text = caption;
+            ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Left, 12);
+            UpdateMenuGlyph();
+        }
+
+        private string? _menuCaption;
+
+        private void UpdateMenuGlyph()
+        {
+            if (_menuCaption is null || WidthTracksHeight) return;
+
+            var registrar = Handler?.MauiContext?.Services.GetService(typeof(IFontRegistrar)) as IFontRegistrar;
+            if (!TryResolveGlyph(out var fontName, out var glyph) ||
+                (fontName is not null && string.IsNullOrEmpty(registrar?.GetFont(fontName))))
+            {
+                ImageSource = null;
+                return;
+            }
+
+            var image = new FontImageSource
+            {
+                FontFamily = fontName ?? FontFamily,
+                Glyph = glyph,
+                Size = 22,
+            };
+            image.SetBinding(FontImageSource.ColorProperty, new Binding(nameof(TextColor), source: this));
+            ImageSource = image;
         }
 
         /// <summary>
