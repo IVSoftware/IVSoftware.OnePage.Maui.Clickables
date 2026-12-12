@@ -162,8 +162,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
             Grid.Padding = ContainerPadding;
             var rowCount = PortableContext.RowCount;
             var isVertical = Orientation == ClickableStackOrientation.Vertical;
-            var isLink = PortableContext.StackConfig?.GetCustomAttribute<OnePageButtonStyleAttribute>()
-                ?.Style == OnePageButtonStyle.Link;
+            var isLink = PortableContext.StackConfig?.GetCustomAttribute<OnePageButtonAppearanceAttribute>()
+                ?.Style == OnePageButtonAppearance.Link;
             var topPadding = isVertical && rowCount > 0 ? VerticalTopPadding : 0;
             var contentRowOffset = topPadding > 0 ? 1 : 0;
             if (rowCount > 0)
