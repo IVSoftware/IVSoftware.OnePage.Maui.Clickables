@@ -70,7 +70,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 nameof(IsOnePageClickableSource),
                 typeof(bool),
                 typeof(OPButton),
-                defaultValue: false,
+                defaultValue: true,
                 propertyChanged: static (bindable, _, newValue) =>
                 {
                     ((OPButton)bindable).IsOnePageClickableSource = (bool)newValue;
