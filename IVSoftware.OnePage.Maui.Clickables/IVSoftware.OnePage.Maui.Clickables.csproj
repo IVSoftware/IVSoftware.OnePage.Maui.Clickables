@@ -72,7 +72,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
-    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+    <PackageReference Include="IVSoftware.OnePage.Portable.Mappable" Version="1.0.0-beta.3" />
   </ItemGroup>
 
   <ItemGroup>
