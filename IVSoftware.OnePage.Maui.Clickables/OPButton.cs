@@ -204,19 +204,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 _normalValues ??= new NormalButtonValues(this);
                 WidthRequest = Height;
                 if (_menuCaption is not null) ImageSource = null;
-                var fontRegistrar = Handler?.MauiContext?.Services.GetService(typeof(IFontRegistrar)) as IFontRegistrar;
-                if (TryResolveGlyph(out var fontName, out var glyph) &&
-                    (fontName is null || !string.IsNullOrEmpty(fontRegistrar?.GetFont(fontName))))
+                if (TryResolveGlyph(out var fontName, out var glyph))
                 {
                     FontFamily = fontName ?? _normalValues.FontFamily;
                     Text = glyph;
-                }
-                else
-                {
-                    // Render the identity initial with the saved text font, never the icon font.
-                    FontFamily = _normalValues.FontFamily;
-                    var identity = OnePageId?.ToString();
-                    Text = string.IsNullOrEmpty(identity) ? string.Empty : identity.Substring(0, 1).ToUpper();
                 }
                 this.TryAutoSizeFont();
             }
@@ -245,9 +236,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         {
             if (_menuCaption is null || WidthTracksHeight) return;
 
-            var registrar = Handler?.MauiContext?.Services.GetService(typeof(IFontRegistrar)) as IFontRegistrar;
-            if (!TryResolveGlyph(out var fontName, out var glyph) ||
-                (fontName is not null && string.IsNullOrEmpty(registrar?.GetFont(fontName))))
+            if (!TryResolveGlyph(out var fontName, out var glyph))
             {
                 ImageSource = null;
                 return;
