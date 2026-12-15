@@ -8,8 +8,16 @@ namespace IVSoftware.OnePage.Maui.Clickables
     /// </summary>
     public partial class OPClickableStack
     {
+        public static readonly BindableProperty ConfigurationProperty =
+            BindableProperty.Create(
+                nameof(Configuration),
+                typeof(Type),
+                typeof(OPClickableStack),
+                defaultValue: null,
+                defaultBindingMode: BindingMode.TwoWay);
+
         /// <summary>
-        /// Forwards to the portable configuration selection.
+        /// Forwards enum-type configuration to the portable owner.
         /// </summary>
         public Type? Configuration
         {
@@ -17,8 +25,16 @@ namespace IVSoftware.OnePage.Maui.Clickables
             set => ((IOnePageConfigurable)PortableContext).Configuration = value;
         }
 
+        public static readonly BindableProperty PresetProperty =
+            BindableProperty.Create(
+                nameof(Preset),
+                typeof(Enum),
+                typeof(OPClickableStack),
+                defaultValue: null,
+                defaultBindingMode: BindingMode.TwoWay);
+
         /// <summary>
-        /// Forwards to the portable preset selection.
+        /// Forwards preset configuration to the portable owner.
         /// </summary>
         public Enum? Preset
         {
