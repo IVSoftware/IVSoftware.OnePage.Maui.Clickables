@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(MSBuildThisFileDirectory)..\..\IVSoftware.OnePage.Maui.Mappable\OnePage.Source.props" Condition="'$(SolutionName)' == 'IVSoftware.OnePage.Maui.Mappable'" />
 
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -89,13 +90,15 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\IVSoftware.OnePage.Maui.Clickables\IVSoftware.OnePage.Maui.Clickables.csproj" />
-	  <PackageReference Include="IVSoftware.OnePage.Maui.Mappable" Version="1.0.0-beta.0" />
+	  <PackageReference Include="IVSoftware.OnePage.Maui.Mappable" Version="1.0.0-beta.0" Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+	  <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Maui.Views\IVSoftware.OnePage.Maui.Views\IVSoftware.OnePage.Maui.Views.csproj" />
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Clickables\IVSoftware.OnePage.Portable.Clickables\IVSoftware.OnePage.Portable.Clickables.csproj" />
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo.csproj" />
 	</ItemGroup>
   <ItemGroup>
-    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.3" />
+    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.3" Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
   </ItemGroup>
 </Project>
