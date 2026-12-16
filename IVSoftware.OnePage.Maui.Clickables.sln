@@ -14,7 +14,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.OPC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Demo", "..\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo.csproj", "{FF86FDF5-7F00-4B38-84EF-F6FA6D40C6AB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui", "..\IVSoftware.OnePage.Maui\IVSoftware.OnePage.Maui\IVSoftware.OnePage.Maui.csproj", "{1B381380-EEE7-4F18-B02E-6A447F54A98D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui", "..\IVSoftware.OnePage.Maui.Prisma\IVSoftware.OnePage.Maui\IVSoftware.OnePage.Maui.csproj", "{1B381380-EEE7-4F18-B02E-6A447F54A98D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Views", "..\IVSoftware.OnePage.Portable.Views\IVSoftware.OnePage.Portable.Views\IVSoftware.OnePage.Portable.Views.csproj", "{ACD50177-EB94-D828-596F-854F84AA5554}"
 EndProject
