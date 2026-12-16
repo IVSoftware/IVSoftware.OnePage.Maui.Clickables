@@ -14,7 +14,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.OPB
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Maui.OPClickableStack.Demo", "IVSoftware.OnePage.Maui.OPClickableStack.Demo\IVSoftware.OnePage.Maui.OPClickableStack.Demo.csproj", "{D5F2CD02-8EF9-4250-971A-F21A770E6514}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Demo", "IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo.csproj", "{FF86FDF5-7F00-4B38-84EF-F6FA6D40C6AB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Demo", "..\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo.csproj", "{FF86FDF5-7F00-4B38-84EF-F6FA6D40C6AB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
