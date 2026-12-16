@@ -11,7 +11,6 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         public MainPage()
         {
             InitializeComponent();
-            BindingContext.InitializeComponent();
             Framework.Model.Add(ModalStack.XOP);
             Framework.Model.Add(CommandStack.XOP);
             Framework.Model.Add(DemoStack.XOP);
