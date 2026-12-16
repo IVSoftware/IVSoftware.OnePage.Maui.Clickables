@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<Import
-		Project="$(MSBuildThisFileDirectory)..\..\IVSoftware.OnePage.Maui.Mappable\OnePage.Source.props"
-		Condition="'$(SolutionName)' == 'IVSoftware.OnePage.Maui.Mappable'" />
+		Project="$(MSBuildThisFileDirectory)..\..\OnePage.Source.prop" />
 
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -52,7 +51,7 @@
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 
 		<IsPackable>true</IsPackable>
-		<GeneratePackageOnBuild Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'">true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' != 'Debug' Or ('$(OPDebugWithInterfaceSource)' != 'true' And '$(OPDebugWithPortableMappableSource)' != 'true' And '$(OPDebugWithMauiMappableSource)' != 'true')">true</GeneratePackageOnBuild>
 		<Authors>Thomas C. Gregor</Authors>
 		<Owners>IVSoftware LLC</Owners>
 		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
@@ -85,18 +84,18 @@
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
 			Version="1.0.0-beta.0"
-			Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithMauiMappableSource)' != 'true'" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj"
-			Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
+			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithMauiMappableSource)' == 'true'" />
 
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
 			Version="1.0.0-beta.3"
-			Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithPortableMappableSource)' != 'true'" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
-			Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
+			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true'" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -142,9 +141,9 @@
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
 			Version="1.0.0-beta.5"
-			Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithInterfaceSource)' != 'true'" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj"
-			Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
+			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithInterfaceSource)' == 'true'" />
 	</ItemGroup>
 </Project>
