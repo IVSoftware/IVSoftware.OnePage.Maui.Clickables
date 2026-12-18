@@ -101,7 +101,7 @@
 	  <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo\IVSoftware.OnePage.Portable.Demo.csproj" />
 	</ItemGroup>
   <ItemGroup>
-    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.3" Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithInterfaceSource)' != 'true'" />
+    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.7" Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithInterfaceSource)' != 'true'" />
 		<ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithInterfaceSource)' == 'true'" />
   </ItemGroup>
 </Project>
