@@ -12,9 +12,7 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
         public MainPage()
         {
             InitializeComponent();
-            Framework.Model.Add(ModalStack.XOP);
-            Framework.Model.Add(CommandStack.XOP);
-            Framework.Model.Add(DemoStack.XOP);
+            Loaded += AttachModel;
             _ = InitAsync();
 #if DEBUG
             if (Environment.GetEnvironmentVariable("ONEPAGE_VERIFY_FONT_REPORT") is { Length: > 0 } reportPath)
@@ -22,6 +20,14 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                 Loaded += (_, _) => VerifyFontFamily(reportPath);
             }
 #endif
+        }
+
+        private void AttachModel(object? sender, EventArgs e)
+        {
+            Loaded -= AttachModel;
+            Framework.Model.Add(ModalStack.XOP);
+            Framework.Model.Add(CommandStack.XOP);
+            Framework.Model.Add(DemoStack.XOP);
         }
 
         private async Task InitAsync()

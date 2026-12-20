@@ -104,6 +104,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
             StyleClass = new List<string> { "OPClickableStackTopRule" },
         };
 
+        public Task Ready => ((IOnePageMappable)PortableContext).Ready;
+
         private BoxView? _topRule;
 
         public event EventHandler ConfigurationChanged

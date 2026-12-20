@@ -147,6 +147,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
             set => PortableContext.GlyphAutoPadding = value;
         }
 
+        public Task Ready => PortableContext.Ready;
+
         private void InitializeComponent()
         {
             ClickableStyles.EnsureDefaults();
