@@ -142,8 +142,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         public IOnePageDualKeyLookup? DKL => PortableContext.DKL;
 
-        public XBoundAttribute XBA => ((IOnePageMappable)PortableContext).XBA;
-
         /// <summary>
         /// Exposes the component contract selected by the portable peer.
         /// </summary>
