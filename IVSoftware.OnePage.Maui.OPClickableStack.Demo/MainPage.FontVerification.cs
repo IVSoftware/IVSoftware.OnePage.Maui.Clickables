@@ -42,6 +42,10 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                 return new
                 {
                     identity = peer.OnePageId.ToString(),
+                    widthTracksHeight = button.WidthTracksHeight,
+                    width = button.Width,
+                    height = button.Height,
+                    inset = button.Padding.Left,
                     expectedIcon = expected[index].ToString(),
                     attributeType = declaration?.GetType().ToString(),
                     fontFamily = button.FontFamily,
@@ -49,7 +53,8 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                     glyph = button.Text,
                     expectedGlyph,
                     attached = button.Handler is not null,
-                    passed = declaration?.GetType() == typeof(OnePageGlyphAttribute<StdOnePageIcons>)
+                    passed = button.WidthTracksHeight
+                        && declaration?.GetType() == typeof(OnePageGlyphAttribute<StdOnePageIcons>)
                         && declaration.GlyphType == glyphType
                         && declaration.FontFamily == family
                         && family == "onepage-icons"

@@ -1,8 +1,6 @@
 using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
-using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
-using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.Portable;
@@ -61,6 +59,15 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
 
+        public static readonly BindableProperty OrientationProperty =
+        BindableProperty.Create(
+            nameof(Orientation),
+            typeof(ClickableStackOrientation),
+            typeof(OPClickableStack),
+            defaultValue: ClickableStackOrientation.Horizontal,
+            defaultBindingMode: BindingMode.TwoWay);
+
+
         public static readonly BindableProperty AutoRowHeightProperty = BindableProperty.Create(
             nameof(AutoRowHeight), typeof(double?), typeof(OPClickableStack), default(double?),
             defaultBindingMode: BindingMode.TwoWay,
@@ -81,14 +88,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
             get => PortableContext.AutoRowHeight;
             set => PortableContext.AutoRowHeight = value;
         }
-
-        public static readonly BindableProperty OrientationProperty =
-        BindableProperty.Create(
-            nameof(Orientation),
-            typeof(ClickableStackOrientation),
-            typeof(OPClickableStack),
-            defaultValue: ClickableStackOrientation.Horizontal,
-            defaultBindingMode: BindingMode.TwoWay);
         public ClickableStackOrientation Orientation { get => ((IOnePageClickableStack)PortableContext).Orientation; set => ((IOnePageClickableStack)PortableContext).Orientation = value; }
 
         Grid? _grid = null;
@@ -234,13 +233,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     button.StyleClass = styleClasses;
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
-                    if (button is OPButton opButton && !opButton.WidthTracksHeight)
+                    button.Text = peer.OnePageId.ToString();
+                    if (button is OPButton opButton)
                     {
-                        opButton.SetMenuCaption(peer.OnePageId.ToString());
-                    }
-                    else
-                    {
-                        button.Text = peer.OnePageId.ToString();
+                        opButton.ApplyStackPresentation();
                     }
                     Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
                 }

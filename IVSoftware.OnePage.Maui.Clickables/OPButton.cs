@@ -273,6 +273,21 @@ namespace IVSoftware.OnePage.Maui.Clickables
         private Thickness? _autoPadding;
 
         /// <summary>
+        /// Reapply the glyph after the stack supplies the caption, even for a retained button.
+        /// </summary>
+        internal void ApplyStackPresentation()
+        {
+            if (WidthTracksHeight)
+            {
+                OnWidthTracksHeight(EventArgs.Empty);
+            }
+            else
+            {
+                SetMenuCaption(Text);
+            }
+        }
+
+        /// <summary>
         /// Presents a stack caption beside its declared symbol using the retained native button.
         /// </summary>
         public void SetMenuCaption(string caption)
