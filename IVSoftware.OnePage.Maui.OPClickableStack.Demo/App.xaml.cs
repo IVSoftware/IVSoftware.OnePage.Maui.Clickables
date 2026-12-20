@@ -12,7 +12,11 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            var window = new Window(new AppShell());
+#if WINDOWS
+            window.Title = "Clickable Stack";
+#endif
+            return window;
         }
     }
 }

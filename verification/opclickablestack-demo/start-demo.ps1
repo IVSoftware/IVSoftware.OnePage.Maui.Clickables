@@ -29,7 +29,7 @@ do {
     $taskHandle = $taskProcess.MainWindowHandle
     $taskReady = $taskHandle -ne [IntPtr]::Zero -and
         [ClickableStackStartupEvidence]::IsWindowVisible($taskHandle) -and $taskProcess.Responding -and
-        $taskProcess.MainWindowTitle.Contains('OPClickableStack Demo')
+        $taskProcess.MainWindowTitle -eq 'Clickable Stack'
 } while (!$taskReady -and [DateTime]::UtcNow -lt $taskDeadline)
 if (!$taskReady) { throw 'Demo startup was not verified within the bounded Windows startup check.' }
 [void] $taskProcess.WaitForInputIdle(3000)

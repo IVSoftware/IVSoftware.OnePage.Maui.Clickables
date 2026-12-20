@@ -284,19 +284,40 @@ namespace IVSoftware.OnePage.Maui.Clickables
         private double? _autoFontSize;
 
         /// <summary>
-        /// Reapply the glyph after the stack supplies the caption, even for a retained button.
+        /// Apply the stack's presentation after it supplies the full caption.
         /// </summary>
+        /// <remarks>
+        /// Vertical rows release the default glyph style so button and link styles can apply.
+        /// Preserve explicit per-button styles. SetMenuCaption opts into an icon beside text.
+        /// </remarks>
         internal void ApplyStackPresentation()
         {
-            if (WidthTracksHeight)
+            if (!WidthTracksHeight)
             {
-                OnWidthTracksHeight(EventArgs.Empty);
+                if (Style is null ||
+                    (Application.Current?.Resources is { } resources &&
+                     resources.TryGetValue(ClickableStyles.ButtonStyleKey, out var defaultStyle) &&
+                     ReferenceEquals(Style, defaultStyle)))
+                {
+                    // ClearValue alone leaves the dynamic glyph style in place.
+                    Style = null;
+                    _usesNormalStackStyle = true;
+                }
+                return;
             }
-            else
+
+            if (_usesNormalStackStyle)
             {
-                SetMenuCaption(Text);
+                if (Style is null)
+                {
+                    ClearValue(StyleProperty);
+                    SetDynamicResource(StyleProperty, ClickableStyles.ButtonStyleKey);
+                }
+                _usesNormalStackStyle = false;
             }
+            OnWidthTracksHeight(EventArgs.Empty);
         }
+        private bool _usesNormalStackStyle;
 
         /// <summary>
         /// Presents a stack caption beside its declared symbol using the retained native button.
