@@ -53,17 +53,17 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         public bool IsLongPress => PortableContext.IsLongPress;
 
-        public Enum? Glyph
-        {
-            get => PortableContext.Glyph;
-            set => PortableContext.Glyph = value;
-        }
-
         public static readonly BindableProperty GlyphProperty =
         BindableProperty.Create(
             nameof(Glyph),
             typeof(Enum),
             typeof(OPButton));
+
+        public Enum? Glyph
+        {
+            get => PortableContext.Glyph;
+            set => PortableContext.Glyph = value;
+        }
 
         public static readonly BindableProperty IsOnePageClickableSourceProperty =
             BindableProperty.Create(
@@ -129,6 +129,23 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         public IOnePagePCIAuthorityDictionary PCIAuthorities => ((IOnePageClickable)PortableContext).PCIAuthorities;
+
+        public static readonly BindableProperty GlyphAutoPaddingProperty =
+            BindableProperty.Create(
+                nameof(GlyphAutoPadding),
+                typeof(double?),
+                typeof(OPButton),
+                defaultValue: null,
+                defaultBindingMode: BindingMode.TwoWay);
+
+        /// <summary>
+        /// Fraction of the square available to the glyph, defaulting to 70% when unset.
+        /// </summary>
+        public double? GlyphAutoPadding
+        {
+            get => PortableContext.GlyphAutoPadding;
+            set => PortableContext.GlyphAutoPadding = value;
+        }
 
         private void InitializeComponent()
         {
@@ -204,20 +221,54 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 _normalValues ??= new NormalButtonValues(this);
                 WidthRequest = Height;
                 if (_menuCaption is not null) ImageSource = null;
-                if (TryResolveGlyph(out var fontName, out var glyph))
+                var hasGlyph = TryResolveGlyph(out var fontName, out var glyph);
+                if (hasGlyph)
                 {
                     FontFamily = fontName ?? _normalValues.FontFamily;
                     Text = glyph;
                 }
+                UpdateGlyphPadding(hasGlyph);
                 this.TryAutoSizeFont();
             }
             else
             {
+                UpdateGlyphPadding(false);
                 _normalValues?.Restore(this);
                 _normalValues = null;
                 UpdateMenuGlyph();
             }
         }
+
+        /// <summary>
+        /// Reserve a symmetric inset for square glyphs unless the caller supplies padding.
+        /// </summary>
+        private void UpdateGlyphPadding(bool hasGlyph)
+        {
+            if (_autoPadding is { } previous && !Padding.Equals(previous))
+                _autoPadding = null;
+
+            if (!hasGlyph || !double.IsFinite(Height) || Height <= 0)
+            {
+                if (_autoPadding is not null)
+                {
+                    _autoPadding = null;
+                    ClearValue(PaddingProperty);
+                }
+                return;
+            }
+
+            if (_autoPadding is null && !Padding.Equals(Thickness.Zero))
+                return;
+
+            var fraction = GlyphAutoPadding ?? 0.70;
+            var inset = new Thickness(Height * (1.0 - fraction) / 2.0);
+            if (!Padding.Equals(inset))
+            {
+                _autoPadding = inset;
+                Padding = inset;
+            }
+        }
+        private Thickness? _autoPadding;
 
         /// <summary>
         /// Presents a stack caption beside its declared symbol using the retained native button.
@@ -307,14 +358,12 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 WidthRequest = button.WidthRequest;
                 FontFamily = button.FontFamily;
                 Text = button.Text;
-                Padding = button.Padding;
                 FontSize = button.FontSize;
             }
 
             public double WidthRequest { get; }
             public string? FontFamily { get; }
             public string? Text { get; }
-            public Thickness Padding { get; }
             public double FontSize { get; }
 
             public void Restore(Button button)
@@ -322,7 +371,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 button.WidthRequest = WidthRequest;
                 button.FontFamily = FontFamily;
                 button.Text = Text;
-                button.Padding = Padding;
                 button.FontSize = FontSize;
             }
         }

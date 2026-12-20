@@ -59,7 +59,6 @@
                 BackgroundColor="{AppThemeBinding Light=#EDF7F5, Dark=#113A45}"
                 TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
                 BorderColor="{AppThemeBinding Light=#588E86, Dark=#5D9692}"
-                BorderWidth="1"
                 Text="Click me" 
                 SemanticProperties.Hint="Counts the number of times you click"
                 IsChecked="{Binding CounterButtonIsChecked}"
@@ -67,6 +66,14 @@
                 Command="{Binding CounterButtonClickedCommand}"
                 LongPressedCommand="{Binding CounterButtonLongPressedCommand}"
                 CommandParameter="{Binding Source={RelativeSource Self}}">
+                <local:LateralButton.Triggers>
+                    <DataTrigger
+                        TargetType="local:LateralButton"
+                        Binding="{Binding WidthTracksHeight, Source={RelativeSource Self}, x:DataType=local:LateralButton}"
+                        Value="False">
+                        <Setter Property="BorderWidth" Value="1" />
+                    </DataTrigger>
+                </local:LateralButton.Triggers>
                 <VisualStateManager.VisualStateGroups>
                     <VisualStateGroup Name="CommonStates">
                         <VisualState Name="Normal" />
