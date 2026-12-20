@@ -217,6 +217,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     if (isVertical)
                     {
                         styleClasses.Remove("OPClickableStackButton");
+                        styleClasses.Remove("OPHorizontalGlyph");
                         styleClasses.Remove("OPVerticalStackButton");
                         styleClasses.Remove("OPVerticalStackLink");
                         styleClasses.Add(isLink ? "OPVerticalStackLink" : "OPVerticalStackButton");
@@ -228,6 +229,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                         if (!styleClasses.Contains("OPClickableStackButton"))
                         {
                             styleClasses.Add("OPClickableStackButton");
+                        }
+                        if (button is OPButton && !styleClasses.Contains("OPHorizontalGlyph"))
+                        {
+                            styleClasses.Add("OPHorizontalGlyph");
                         }
                     }
                     button.StyleClass = styleClasses;

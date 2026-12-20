@@ -45,6 +45,8 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                     widthTracksHeight = button.WidthTracksHeight,
                     width = button.Width,
                     height = button.Height,
+                    fraction = button.GlyphAutoPadding,
+                    fontSize = button.FontSize,
                     inset = button.Padding.Left,
                     expectedIcon = expected[index].ToString(),
                     attributeType = declaration?.GetType().ToString(),
@@ -54,6 +56,8 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                     expectedGlyph,
                     attached = button.Handler is not null,
                     passed = button.WidthTracksHeight
+                        && button.GlyphAutoPadding == 0.50
+                        && button.Height > 0 && Math.Abs(button.Padding.Left - button.Height * 0.25) < 0.01
                         && declaration?.GetType() == typeof(OnePageGlyphAttribute<StdOnePageIcons>)
                         && declaration.GlyphType == glyphType
                         && declaration.FontFamily == family
@@ -108,12 +112,31 @@ namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo
                     }
                 });
             }).ToArray();
+            var standalone = new OPButton { Glyph = StdOnePageIcons.Search };
+            var standaloneHandler = standalone.ToHandler(DemoStack.Handler!.MauiContext!);
+            var styledSize = standalone.FontSize;
+            var styledPadding = standalone.Padding;
+            var standaloneFraction = standalone.GlyphAutoPadding;
+            standalone.WidthTracksHeight = true;
+            ((IView)standalone).Arrange(new Rect(0, 0, 60, 60));
+            var standaloneInset = standalone.Padding.Left;
+            var fittedSize = standalone.FontSize;
+            standalone.GlyphAutoPadding = null;
+            var restored = standalone.GlyphAutoPadding is null && standalone.Padding.Equals(styledPadding)
+                && standalone.FontSize.Equals(styledSize);
+            standaloneHandler.DisconnectHandler();
             var report = new
             {
+                standaloneFraction,
+                standaloneInset,
+                styledSize,
+                fittedSize,
+                restored,
                 machine = Environment.MachineName,
                 verifiedUtc = DateTimeOffset.UtcNow,
                 providerKey = provider?.Key,
                 passed = typeof(OnePageGlyphAttribute).IsAbstract
+                    && standaloneFraction == 0.70 && Math.Abs(standaloneInset - 9) < 0.01 && restored
                     && results.Length == expected.Length && results.All(result => result.passed)
                     && declarations.Length == 6 && declarations.All(result => result.passed),
                 results,

@@ -139,7 +139,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 defaultBindingMode: BindingMode.TwoWay);
 
         /// <summary>
-        /// Fraction of the square available to the glyph, defaulting to 70% when unset.
+        /// Fraction of the square available to the glyph. Null leaves font sizing to the style.
         /// </summary>
         public double? GlyphAutoPadding
         {
@@ -230,7 +230,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     Text = glyph;
                 }
                 UpdateGlyphPadding(hasGlyph);
-                this.TryAutoSizeFont();
             }
             else
             {
@@ -249,28 +248,40 @@ namespace IVSoftware.OnePage.Maui.Clickables
             if (_autoPadding is { } previous && !Padding.Equals(previous))
                 _autoPadding = null;
 
-            if (!hasGlyph || !double.IsFinite(Height) || Height <= 0)
+            if (!hasGlyph || GlyphAutoPadding is not double fraction || !double.IsFinite(Height) || Height <= 0)
             {
                 if (_autoPadding is not null)
                 {
                     _autoPadding = null;
                     ClearValue(PaddingProperty);
                 }
+                if (_autoFontSize is double fitted)
+                {
+                    _autoFontSize = null;
+                    if (FontSize.Equals(fitted))
+                        ClearValue(FontSizeProperty);
+                }
                 return;
             }
 
-            if (_autoPadding is null && !Padding.Equals(Thickness.Zero))
-                return;
-
-            var fraction = GlyphAutoPadding ?? 0.70;
-            var inset = new Thickness(Height * (1.0 - fraction) / 2.0);
-            if (!Padding.Equals(inset))
+            if (_autoPadding is not null || Padding.Equals(Thickness.Zero))
             {
-                _autoPadding = inset;
-                Padding = inset;
+                var inset = new Thickness(Height * (1.0 - fraction) / 2.0);
+                if (!Padding.Equals(inset))
+                {
+                    _autoPadding = inset;
+                    Padding = inset;
+                }
+            }
+
+            var before = FontSize;
+            if (this.TryAutoSizeFont() && !FontSize.Equals(before))
+            {
+                _autoFontSize = FontSize;
             }
         }
         private Thickness? _autoPadding;
+        private double? _autoFontSize;
 
         /// <summary>
         /// Reapply the glyph after the stack supplies the caption, even for a retained button.
@@ -375,20 +386,17 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 WidthRequest = button.WidthRequest;
                 FontFamily = button.FontFamily;
                 Text = button.Text;
-                FontSize = button.FontSize;
             }
 
             public double WidthRequest { get; }
             public string? FontFamily { get; }
             public string? Text { get; }
-            public double FontSize { get; }
 
             public void Restore(Button button)
             {
                 button.WidthRequest = WidthRequest;
                 button.FontFamily = FontFamily;
                 button.Text = Text;
-                button.FontSize = FontSize;
             }
         }
         private NormalButtonValues? _normalValues;

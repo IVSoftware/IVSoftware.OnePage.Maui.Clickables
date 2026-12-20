@@ -25,6 +25,19 @@
     <!-- Windows supplies pointer feedback through this shared appearance-only base. -->
     <Style x:Key="OPStackHoverStyle" TargetType="Button" />
 
+    <Style
+        TargetType="local:OPButton"
+        ApplyToDerivedTypes="True">
+        <Setter Property="GlyphAutoPadding" Value="0.70" />
+    </Style>
+
+    <Style
+        Class="OPHorizontalGlyph"
+        TargetType="local:OPButton"
+        ApplyToDerivedTypes="True">
+        <Setter Property="GlyphAutoPadding" Value="0.50" />
+    </Style>
+
     <Style x:Key="OPButtonStyle" TargetType="local:OPButton"
            BaseResourceKey="OPStackHoverStyle">
         <Setter Property="BackgroundColor" Value="Transparent" />
