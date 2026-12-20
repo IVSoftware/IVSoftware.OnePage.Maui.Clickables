@@ -290,8 +290,15 @@ namespace IVSoftware.OnePage.Maui.Clickables
         /// Vertical rows release the default glyph style so button and link styles can apply.
         /// Preserve explicit per-button styles. SetMenuCaption opts into an icon beside text.
         /// </remarks>
-        internal void ApplyStackPresentation()
+        internal void ApplyStackPresentation(ButtonContentLayout.ImagePosition? glyphPosition)
         {
+            if (_hasStackMenuGlyph && (WidthTracksHeight || glyphPosition is null))
+            {
+                _hasStackMenuGlyph = false;
+                _menuCaption = null;
+                ClearValue(ImageSourceProperty);
+                ClearValue(ContentLayoutProperty);
+            }
             if (!WidthTracksHeight)
             {
                 if (Style is null ||
@@ -302,6 +309,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     // ClearValue alone leaves the dynamic glyph style in place.
                     Style = null;
                     _usesNormalStackStyle = true;
+                }
+                if (glyphPosition is { } position)
+                {
+                    SetMenuCaption(Text, position);
+                    _hasStackMenuGlyph = true;
                 }
                 return;
             }
@@ -318,15 +330,19 @@ namespace IVSoftware.OnePage.Maui.Clickables
             OnWidthTracksHeight(EventArgs.Empty);
         }
         private bool _usesNormalStackStyle;
+        private bool _hasStackMenuGlyph;
 
         /// <summary>
         /// Presents a stack caption beside its declared symbol using the retained native button.
         /// </summary>
         public void SetMenuCaption(string caption)
+            => SetMenuCaption(caption, ButtonContentLayout.ImagePosition.Left);
+
+        private void SetMenuCaption(string caption, ButtonContentLayout.ImagePosition position)
         {
             _menuCaption = caption;
             Text = caption;
-            ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Left, 12);
+            ContentLayout = new ButtonContentLayout(position, 12);
             UpdateMenuGlyph();
         }
 

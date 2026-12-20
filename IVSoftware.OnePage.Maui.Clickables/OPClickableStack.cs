@@ -3,6 +3,9 @@ using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+#if DEBUG || USE_STAGED
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.Staged;
+#endif
 using IVSoftware.Portable;
 using System.Reflection;
 using IVSoftware.OnePage.Portable.Mappable;
@@ -163,8 +166,23 @@ namespace IVSoftware.OnePage.Maui.Clickables
             Grid.Padding = ContainerPadding;
             var rowCount = PortableContext.RowCount;
             var isVertical = Orientation == ClickableStackOrientation.Vertical;
-            var isLink = PortableContext.StackConfig?.GetCustomAttribute<OnePageButtonAppearanceAttribute>()
+            var config = PortableContext.StackConfig;
+            var isLink = config?.GetCustomAttribute<OnePageButtonAppearanceAttribute>()
                 ?.Style == OnePageButtonAppearance.Link;
+            Button.ButtonContentLayout.ImagePosition? glyphPosition = null;
+#if DEBUG || USE_STAGED
+            // Beta.9 owns the original button and link presets. Only new declarations opt into glyphs.
+            if (config?.GetCustomAttribute<OnePageHButtonAppearanceAttribute>()?.Style is { } appearance)
+            {
+                isLink = appearance.HasFlag(OnePageHButtonAppearance.Link);
+                if (appearance.HasFlag(OnePageHButtonAppearance.GlyphPlusText))
+                {
+                    glyphPosition = appearance.HasFlag(OnePageHButtonAppearance.GlyphOnRight)
+                        ? Button.ButtonContentLayout.ImagePosition.Right
+                        : Button.ButtonContentLayout.ImagePosition.Left;
+                }
+            }
+#endif
             var topPadding = isVertical && rowCount > 0 ? VerticalTopPadding : 0;
             var contentRowOffset = topPadding > 0 ? 1 : 0;
             if (rowCount > 0)
@@ -220,7 +238,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                         styleClasses.Remove("OPHorizontalGlyph");
                         styleClasses.Remove("OPVerticalStackButton");
                         styleClasses.Remove("OPVerticalStackLink");
-                        styleClasses.Add(isLink ? "OPVerticalStackLink" : "OPVerticalStackButton");
+                        styleClasses.Add(isLink
+                            ? "OPVerticalStackLink"
+                            : "OPVerticalStackButton");
                     }
                     else
                     {
@@ -241,7 +261,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     button.Text = peer.OnePageId.ToString();
                     if (button is OPButton opButton)
                     {
-                        opButton.ApplyStackPresentation();
+                        opButton.ApplyStackPresentation(glyphPosition);
                     }
                     Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
                 }
