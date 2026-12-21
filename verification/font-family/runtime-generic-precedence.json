@@ -1,0 +1,112 @@
+{
+  "machine": "ASTRALIS",
+  "verifiedUtc": "2026-12-06T00:27:08.2978303+00:00",
+  "declaredType": "IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons",
+  "enumFamilyAbsent": true,
+  "providerKey": "IVSoftware.OnePage.Portable.Demo.onepage-icons",
+  "passed": false,
+  "results": [
+    {
+      "identity": "InfoOverlay",
+      "expectedIcon": "HelpCircledAlt",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE80E",
+      "expectedGlyph": "\uE80E",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "NavSearchBar",
+      "expectedIcon": "Search",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE807",
+      "expectedGlyph": "\uE807",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "ContentDeck",
+      "expectedIcon": "Doc",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE810",
+      "expectedGlyph": "\uE810",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "CommandBarStack",
+      "expectedIcon": "EllipsisHorizontal",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE803",
+      "expectedGlyph": "\uE803",
+      "attached": true,
+      "passed": true
+    },
+    {
+      "identity": "ModalStack",
+      "expectedIcon": "EllipsisVertical",
+      "attributeType": "IVSoftware.OnePage.Portable.Mappable.Attributes.OnePageGlyphAttribute\u00601[IVSoftware.OnePage.Portable.Demo.ClickableStack.StdOnePageIcons]",
+      "fontFamily": "onepage-icons",
+      "registeredFont": "ms-appx:///onepage-icons.ttf",
+      "glyph": "\uE804",
+      "expectedGlyph": "\uE804",
+      "attached": true,
+      "passed": true
+    }
+  ],
+  "precedence": [
+    {
+      "scenario": "MemberFontPrecedenceVerification.Generic",
+      "enumFamily": "icon-basics",
+      "expectedFamily": "onepage-icons",
+      "actualFamily": "OpenSansRegular",
+      "expectedGlyph": "\uE807",
+      "actualGlyph": null,
+      "passed": false
+    },
+    {
+      "scenario": "MemberFontPrecedenceVerification.Typed",
+      "enumFamily": "icon-basics",
+      "expectedFamily": "onepage-icons",
+      "actualFamily": "OpenSansRegular",
+      "expectedGlyph": "\uE807",
+      "actualGlyph": null,
+      "passed": false
+    },
+    {
+      "scenario": "MemberFontPrecedenceVerification.String",
+      "enumFamily": "icon-basics",
+      "expectedFamily": "onepage-icons",
+      "actualFamily": "OpenSansRegular",
+      "expectedGlyph": "\uE807",
+      "actualGlyph": null,
+      "passed": false
+    },
+    {
+      "scenario": "MemberFontPrecedenceVerification.Named",
+      "enumFamily": "icon-basics",
+      "expectedFamily": "onepage-icons",
+      "actualFamily": "OpenSansRegular",
+      "expectedGlyph": "\uE807",
+      "actualGlyph": null,
+      "passed": false
+    },
+    {
+      "scenario": "EnumFontFallbackVerification.Search",
+      "enumFamily": "icon-basics",
+      "expectedFamily": "icon-basics",
+      "actualFamily": "OpenSansRegular",
+      "expectedGlyph": "\uE807",
+      "actualGlyph": null,
+      "passed": false
+    }
+  ]
+}

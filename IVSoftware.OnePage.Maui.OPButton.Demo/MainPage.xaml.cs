@@ -1,0 +1,42 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
+using IVSoftware.OnePage.Portable.Demo.Button;
+
+namespace IVSoftware.OnePage.Maui.OPButton.Demo
+{
+    public partial class MainPage : ContentPage
+    {
+        public MainPage()
+        {
+            InitializeComponent();
+            BindingContext.InitializeComponent(
+                CounterBtn,
+                execute => new Command<ILateralButton>(execute),
+                ReadModifiers,
+                (title, message) => DisplayAlertAsync(title, message, "OK"),
+                text => SemanticScreenReader.Announce(text));
+        }
+
+        new MainPageBindingContext BindingContext => (MainPageBindingContext)base.BindingContext;
+
+        private static OnePageModifier ReadModifiers()
+        {
+            OnePageModifier modifiers = 0;
+#if WINDOWS
+            if (Microsoft.UI.Input.InputKeyboardSource
+                .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Menu)
+                .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down))
+            {
+                modifiers |= OnePageModifier.Alt;
+            }
+            if (Microsoft.UI.Input.InputKeyboardSource
+                .GetKeyStateForCurrentThread(Windows.System.VirtualKey.Control)
+                .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down))
+            {
+                modifiers |= OnePageModifier.Control;
+            }
+#endif
+            return modifiers;
+        }
+    }
+}

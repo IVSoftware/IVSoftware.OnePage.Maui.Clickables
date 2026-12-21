@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:op="http://schemas.ivsoftware.com/2026/onepage/maui/"
+                    x:Class="OnePage.NamespacePolicy.SchemaProbe">
+    <x:Type x:Key="MauiButton" TypeName="op:OPButton" />
+    <x:Type x:Key="MauiStack" TypeName="op:OPClickableStack" />
+    <x:Type x:Key="MauiMappable" TypeName="op:MauiPropertyChangedInterop" />
+    <x:Type x:Key="PortableClickable" TypeName="op:OPClickableImpl" />
+    <x:Type x:Key="PortableMappable" TypeName="op:OPMappableImpl" />
+    <x:Type x:Key="PortableButtonIdentity" TypeName="op:OPButtonId" />
+</ResourceDictionary>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:local="clr-namespace:IVSoftware.OnePage.Maui.Clickables"
+                    xmlns:portable="clr-namespace:IVSoftware.OnePage.Portable.Interface.Clickables;assembly=IVSoftware.OnePage.Portable.Interface"
+                    x:Class="IVSoftware.OnePage.Maui.Clickables.ClickableStyles">
+    <!-- Override these keys in app, page or stack resources without replacing controls. -->
+    <Color x:Key="OPHorizontalStackBackgroundLight">#D4E5E1</Color>
+    <Color x:Key="OPHorizontalStackBackgroundDark">#315C65</Color>
+    <x:Double x:Key="OPStackTopRuleThickness">1</x:Double>
+    <x:Double x:Key="OPVerticalStackTopPadding">8</x:Double>
+    <Color x:Key="OPVerticalStackBackgroundLight">White</Color>
+    <Color x:Key="OPVerticalStackBackgroundDark">#1E1E1E</Color>
+    <Color x:Key="OPVerticalButtonBackgroundLight">#DBEEEA</Color>
+    <Color x:Key="OPVerticalButtonBackgroundDark">#124752</Color>
+    <Color x:Key="OPVerticalButtonBorderLight">#A9CECA</Color>
+    <Color x:Key="OPVerticalButtonBorderDark">#4A777E</Color>
+    <Color x:Key="OPVerticalButtonTextLight">#173F49</Color>
+    <Color x:Key="OPVerticalButtonTextDark">#E5F3F3</Color>
+    <Color x:Key="OPVerticalLinkTextLight">#12343D</Color>
+    <Color x:Key="OPVerticalLinkTextDark">#9AB6BF</Color>
+    <x:Double x:Key="OPVerticalButtonBorderWidth">1</x:Double>
+    <x:Double x:Key="OPVerticalButtonMinimumWidth">120</x:Double>
+
+    <!-- Windows supplies pointer feedback through this shared appearance-only base. -->
+    <Style x:Key="OPStackHoverStyle" TargetType="Button" />
+
+    <Style
+        TargetType="local:OPButton"
+        ApplyToDerivedTypes="True">
+        <Setter Property="GlyphAutoPadding" Value="0.70" />
+    </Style>
+
+    <Style
+        Class="OPHorizontalGlyph"
+        TargetType="local:OPButton"
+        ApplyToDerivedTypes="True">
+        <Setter Property="GlyphAutoPadding" Value="0.50" />
+    </Style>
+
+    <Style x:Key="OPButtonStyle" TargetType="local:OPButton"
+           BaseResourceKey="OPStackHoverStyle">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#12343D, Dark=#9AB6BF}" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- Stack layout also applies to retained plain Button peers. -->
+    <Style Class="OPClickableStackButton" TargetType="Button" ApplyToDerivedTypes="True"
+           BaseResourceKey="OPStackHoverStyle">
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="MinimumHeightRequest" Value="25" />
+        <Setter Property="MinimumWidthRequest" Value="25" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Both appearances retain Button input, minimum target size and ordinary text fonts. -->
+    <Style x:Key="OPVerticalTextButtonStyle" TargetType="Button"
+           BaseResourceKey="OPStackHoverStyle">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="MinimumWidthRequest" Value="{DynamicResource OPVerticalButtonMinimumWidth}" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="TextColor"
+                Value="{AppThemeBinding Light={DynamicResource OPVerticalButtonTextLight}, Dark={DynamicResource OPVerticalButtonTextDark}}" />
+    </Style>
+
+    <Style x:Key="OPVerticalButtonStyle" TargetType="Button"
+           BaseResourceKey="OPVerticalTextButtonStyle">
+        <Setter Property="BackgroundColor"
+                Value="{AppThemeBinding Light={DynamicResource OPVerticalButtonBackgroundLight}, Dark={DynamicResource OPVerticalButtonBackgroundDark}}" />
+        <Setter Property="BorderColor"
+                Value="{AppThemeBinding Light={DynamicResource OPVerticalButtonBorderLight}, Dark={DynamicResource OPVerticalButtonBorderDark}}" />
+        <Setter Property="BorderWidth" Value="{DynamicResource OPVerticalButtonBorderWidth}" />
+    </Style>
+
+    <Style x:Key="OPVerticalLinkStyle" TargetType="Button"
+           BaseResourceKey="OPVerticalTextButtonStyle">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="TextColor"
+                Value="{AppThemeBinding Light={DynamicResource OPVerticalLinkTextLight}, Dark={DynamicResource OPVerticalLinkTextDark}}" />
+    </Style>
+
+    <!-- Override this selector with BaseResourceKey="OPVerticalLinkStyle" for link appearance. -->
+    <Style x:Key="OPVerticalStackItemStyle" TargetType="Button"
+           BaseResourceKey="OPVerticalButtonStyle" />
+    <Style Class="OPVerticalStackButton" TargetType="Button" ApplyToDerivedTypes="True"
+           BaseResourceKey="OPVerticalStackItemStyle" />
+    <Style Class="OPVerticalStackLink" TargetType="Button" ApplyToDerivedTypes="True"
+           BaseResourceKey="OPVerticalLinkStyle" />
+
+    <!-- The rule stays at the top edge, independently of the content inset. -->
+    <Style Class="OPClickableStackTopRule" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="{DynamicResource OPStackTopRuleThickness}" />
+        <Setter Property="MinimumHeightRequest" Value="0" />
+        <Setter Property="Color"
+                Value="{AppThemeBinding Light={DynamicResource OPHorizontalStackBackgroundLight}, Dark={DynamicResource OPHorizontalStackBackgroundDark}}" />
+    </Style>
+
+    <Style TargetType="local:OPClickableStack" ApplyToDerivedTypes="True">
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="BackgroundColor"
+                Value="{AppThemeBinding Light={DynamicResource OPHorizontalStackBackgroundLight}, Dark={DynamicResource OPHorizontalStackBackgroundDark}}" />
+        <Style.Triggers>
+            <Trigger TargetType="local:OPClickableStack" Property="Orientation"
+                     Value="{x:Static portable:ClickableStackOrientation.Vertical}">
+                <Setter Property="VerticalTopPadding" Value="{DynamicResource OPVerticalStackTopPadding}" />
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={DynamicResource OPVerticalStackBackgroundLight}, Dark={DynamicResource OPVerticalStackBackgroundDark}}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>
