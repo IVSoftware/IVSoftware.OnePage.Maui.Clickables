@@ -1,23 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-  <!-- Discover the local checkpoint during evaluation, before choosing references. -->
-  <PropertyGroup>
-    <_OnePageRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..'))</_OnePageRoot>
-    <_OnePageFolders>$([System.IO.Directory]::GetDirectories('$(_OnePageRoot)', 'Commit.All.Repos.*'))</_OnePageFolders>
-    <_OnePageCandidates>;$(_OnePageFolders);</_OnePageCandidates>
-    <_OnePageCheckpoint>$(_OnePageCandidates.Replace(';$(_OnePageRoot)Commit.All.Repos.Common;', ';').Trim(';'))</_OnePageCheckpoint>
-  </PropertyGroup>
-  <Import
-    Project="$(_OnePageCheckpoint)\OnePage.Source.prop"
-    Condition="'$(_OnePageCheckpoint)' != '' And !$(_OnePageCheckpoint.Contains(';')) And Exists('$(_OnePageCheckpoint)\OnePage.Source.prop')" />
-  <Target Name="CheckOnePageCheckpoint" BeforeTargets="PrepareForBuild" Condition="$(_OnePageCheckpoint.Contains(';'))">
-    <Error Text="Multiple checkpoints under $(_OnePageRoot). Keep one named checkpoint per workspace." />
-  </Target>
-
+﻿<Project
+	Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
-		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
-
+		<TargetFrameworks
+			Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks
+			Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
 		<UseMaui>true</UseMaui>
 		<MauiVersion>10.0.110</MauiVersion>
 		<SingleProject>true</SingleProject>
@@ -31,12 +19,16 @@
 		       <MauiXaml Update="MyPage.xaml" Inflator="Default" /> (reverts to defaults: Runtime for Debug, XamlC for Release)
 		       <MauiXaml Update="MyPage.xaml" Inflator="Runtime" /> (force runtime inflation) -->
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
-
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
-		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -54,15 +46,14 @@
 		<RepositoryType>git</RepositoryType>
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Maui.Clickables.git</PackageProjectUrl>
 		<RootNamespace>IVSoftware.OnePage.Maui.Clickables</RootNamespace>
-
 		<BaseVersion>1.0.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
 		<VersionSuffix>beta.0</VersionSuffix>
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
-
 		<IsPackable>true</IsPackable>
-		<GeneratePackageOnBuild Condition="'$(Configuration)' != 'Debug' Or ('$(OPDebugWithInterfaceSource)' != 'true' And '$(OPDebugWithPortableMappableSource)' != 'true' And '$(OPDebugWithMauiMappableSource)' != 'true')">true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild
+			Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">true</GeneratePackageOnBuild>
 		<Authors>Thomas C. Gregor</Authors>
 		<Owners>IVSoftware LLC</Owners>
 		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
@@ -74,7 +65,8 @@
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)' != 'Debug'">
+	<PropertyGroup
+		Condition="'$(Configuration)' != 'Debug'">
 		<AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
 		<SignAssembly>true</SignAssembly>
 	</PropertyGroup>
@@ -84,7 +76,8 @@
 			Include="..\README.md"
 			Pack="true"
 			PackagePath="/" />
-		<None Remove="img\ivs-nuget-logo.8.png" />
+		<None
+			Remove="img\ivs-nuget-logo.8.png" />
 		<None
 			Include="img\ivs-nuget-logo.8.png"
 			Pack="true"
@@ -92,44 +85,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference
-			Include="IVSoftware.OnePage.Maui.Mappable"
-			Version="1.0.0-beta.0"
-			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithMauiMappableSource)' != 'true'" />
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj"
-			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithMauiMappableSource)' == 'true'" />
-
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.3"
-			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithPortableMappableSource)' != 'true'" />
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
-			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true'" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<PackageReference
-			Include="IVSoftware.Portable.Common"
-			Version="1.1.2" />
-
-		<PackageReference
-			Include="IVSoftware.Portable.Disposable"
-			Version="2.0.0" />
-
-		<PackageReference
-			Include="IVSoftware.Portable.Xml.Linq.XBoundObject"
-			Version="2.1.3-beta.0" />
-
-		<PackageReference
-			Include="IVSoftware.Portable.Threading"
-			Version="2.0.0" />
-
-		<PackageReference
-			Include="IVSoftware.Portable.WatchdogTimer"
-			Version="2.0.0-rc" />
-
 		<PackageReference
 			Include="Newtonsoft.Json"
 			Version="13.0.4" />
@@ -141,20 +96,110 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Folder Include="Platforms\Android\" />
-		<Folder Include="Platforms\iOS\" />
-		<Folder Include="Platforms\MacCatalyst\" />
-		<Folder Include="Platforms\Windows\" />
-		<Folder Include="Resources\Fonts\" />
+		<Folder
+			Include="Platforms\Android\" />
+		<Folder
+			Include="Platforms\iOS\" />
+		<Folder
+			Include="Platforms\MacCatalyst\" />
+		<Folder
+			Include="Platforms\Windows\" />
+		<Folder
+			Include="Resources\Fonts\" />
 	</ItemGroup>
 
-	<ItemGroup>
+	<PropertyGroup
+		Label="Workspace.DebugNuGet">
+		<Configurations>Debug;Release;DebugNuGet</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup
+		Condition="'$(Configuration)' == 'DebugNuGet'">
+		<DebugSymbols>true</DebugSymbols>
+		<Optimize>false</Optimize>
+		<DebugType
+			Condition="'$(DebugType)' == ''">portable</DebugType>
+		<DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup
+		Condition="'$(Configuration)' == 'Debug'">
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+		<PackageReference
+			Include="IVSoftware.Portable.Common"
+			Version="1.1.2" />
+		<PackageReference
+			Include="IVSoftware.Portable.Disposable"
+			Version="2.0.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.Xml.Linq.XBoundObject"
+			Version="2.1.3-beta.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.Threading"
+			Version="2.0.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.WatchdogTimer"
+			Version="2.0.0-rc" />
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" />
+	</ItemGroup>
+
+	<ItemGroup
+		Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
+		<PackageReference
+			Include="IVSoftware.OnePage.Maui.Mappable"
+			Version="1.0.0-beta.0" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-beta.3" />
+		<PackageReference
+			Include="IVSoftware.Portable.Common"
+			Version="1.1.2" />
+		<PackageReference
+			Include="IVSoftware.Portable.Disposable"
+			Version="2.0.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.Xml.Linq.XBoundObject"
+			Version="2.1.3-beta.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.Threading"
+			Version="2.0.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.WatchdogTimer"
+			Version="2.0.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8"
-			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithInterfaceSource)' != 'true'" />
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj"
-			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithInterfaceSource)' == 'true'" />
+			Version="1.0.0-beta.8" />
+	</ItemGroup>
+
+	<ItemGroup
+		Condition="'$(Configuration)' == 'DebugNuGet'">
+		<PackageReference
+			Include="IVSoftware.OnePage.Maui.Mappable"
+			Version="1.0.0-beta.0" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-beta.3" />
+		<PackageReference
+			Include="IVSoftware.Portable.Common"
+			Version="1.1.2" />
+		<PackageReference
+			Include="IVSoftware.Portable.Disposable"
+			Version="2.0.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.Xml.Linq.XBoundObject"
+			Version="2.1.3-beta.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.Threading"
+			Version="2.0.0" />
+		<PackageReference
+			Include="IVSoftware.Portable.WatchdogTimer"
+			Version="2.0.0-rc" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Interface"
+			Version="1.0.0-beta.8" />
 	</ItemGroup>
 </Project>
