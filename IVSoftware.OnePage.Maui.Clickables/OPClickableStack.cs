@@ -167,8 +167,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var rowCount = PortableContext.RowCount;
             var isVertical = Orientation == ClickableStackOrientation.Vertical;
             var config = PortableContext.StackConfig;
-            var isLink = config?.GetCustomAttribute<OnePageButtonAppearanceAttribute>()
-                ?.Style == OnePageButtonAppearance.Link;
+            var isLink = config?.GetCustomAttribute<OnePageHButtonAppearanceAttribute>()
+                ?.Style == OnePageHButtonAppearance.Link;
             Button.ButtonContentLayout.ImagePosition? glyphPosition = null;
 #if DEBUG || USE_STAGED
             // Beta.9 owns the original button and link presets. Only new declarations opt into glyphs.
