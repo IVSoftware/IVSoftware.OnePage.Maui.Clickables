@@ -53,6 +53,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         public bool IsLongPress => PortableContext.IsLongPress;
 
+        /// <summary>
+        /// Exposes the optional glyph fraction retained by the portable peer.
+        /// </summary>
+        public double? GlyphAutoPadding
+        {
+            get => PortableContext.GlyphAutoPadding;
+            set => PortableContext.GlyphAutoPadding = value;
+        }
         public Enum? Glyph
         {
             get => PortableContext.Glyph;
