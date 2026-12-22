@@ -8,7 +8,7 @@ This is a walkthrough and evidence record. It does not install a test runner.
 | Demo | Coverage as of December 21, 2026 |
 | --- | --- |
 | IVSoftware.OnePage.Maui.OPButton.Demo | [Accepted behavioral test](#opbutton) exercised on Windows Debug |
-| IVSoftware.OnePage.Maui.OPClickableStack.Demo | [Windows DebugNuGet startup accepted](#opclickablestack). Interaction walkthrough in progress |
+| IVSoftware.OnePage.Maui.OPClickableStack.Demo | [Golden Windows DebugNuGet walkthrough](#opclickablestack) accepted through both wraparounds |
 | IVSoftware.OnePage.Maui.NavSearchBar.Demo | Discovery pending |
 | IVSoftware.OnePage.Maui.Deck.Demo | Discovery pending |
 
@@ -222,36 +222,42 @@ the unchecked glyph right of Cancel. Stack height stays unchanged. The
 status reads `ApplyCancelLinkGOR`. The legend shows `ModalStack: Pressed`,
 then `ModalStack: Released: 5`.
 
-### Source findings and remaining walkthrough
+### Golden modal wraparound
+
+From ApplyCancelLinkGOR, press ⋮ once. The entire white stack collapses
+on press and the status reads `Empty`. Both ellipsis selectors stay fixed.
+The legend shows `ModalStack: Pressed`, then `ModalStack: Released: 6`.
+Wrapping the configuration does not reset the count because the OPID
+stayed the same. Leave the demo here at the end of the test.
+
+### Replay and diagnosis
 
 AppShell opens MainPage. On load it attaches ModalStack, CommandStack and
 DemoStack XOPs. The portable [binding context](../IVSoftware.OnePage.Portable.Demo/IVSoftware.OnePage.Portable.Demo/ClickableStack/MainPageBindingContext.cs)
 discovers the stacks by OPID. The [two selectors](../IVSoftware.OnePage.Portable.Demo/IVSoftware.OnePage.Portable.Demo/ClickableStack/Enums.cs)
 live in DemoStack. CommandStack is the separate row with OPID CommandBarStack.
 DemoStackItemClickedCommand handles selector Pressed events first. Trace other
-unhandled events to the root app sink. Verify each prediction in the live demo.
+unhandled events to the root app sink.
 
-1. Check the logo, heading, manifest, both selectors and both feedback areas.
-   Record settled text after model attachment. Configuration callbacks can
-   replace initial strings. ClickResponse reports item events. The bottom
-   ConfigResponse status bar reports configuration names.
-2. Press … repeatedly. Expect Hidden → Blank → AddEditDeleteMore → Hidden.
-   Distinguish a reserved empty row from a collapsed one. Exercise every
-   exposed item, including More, and follow any resulting UI.
-3. Press ⋮ through a full cycle. Debug declarations suggest Hidden → Blank1x
-   → Blank2x → Blank3x → ApplyCancel → ApplyCancelLink → ApplyCancelGOL
-   → ApplyCancelGOR → ApplyCancelLinkGOL → ApplyCancelLinkGOR → Hidden.
-   Check row counts, text, link appearance and left/right glyph placement.
-   Exercise Apply and Cancel in each visible variant. Compare the bottom report
-   with the resolved configuration type. Hidden maps to Empty. See the
-   Blank1x correction above.
-4. Keep one stack populated while cycling the other. Check retained state,
-   reachability, clipping, movement and stale targets. Hold a selector to see
-   whether one press advances exactly once. Watch transitions live.
-5. For events reaching the root sink, look for the item OPID and Pressed,
-   LongPressed on a hold, then Released with a consecutive release count.
-   Try A, A, B, A and check for 1, 2, 1, 1. Confirm where handled events stop.
-   Do not transfer OPButton's counter semantics to a release counter.
+Run the accepted sequence in order. Compare the legend (ClickResponse)
+and configuration (ConfigResponse) independently at every step. Each selector
+changes its configuration on press. The release counts below assume no extra
+gestures. The original walkthrough resumed from a fresh debugger instance
+for the vertical cycle. Both starting points give the first vertical release 1.
+
+| Action | Status in order | Release counts |
+| --- | --- | --- |
+| Lower … twice | Blank → AddEditDeleteMore | 1, 2 |
+| Hold upper More, then click lower … | AddEditDeleteMore → Empty | 1, 1 |
+| ⋮ four times | Blank1x → Blank2x → Blank3x → ApplyCancel | 1, 2, 3, 4 |
+| Hover Apply, Cancel, outside, then click Apply | ApplyCancel | Hover unchanged, Apply 1 |
+| ⋮ three times | ApplyCancelLink → ApplyCancelGOL → ApplyCancelGOR | 1, 2, 3 |
+| ⋮ three more times | ApplyCancelLinkGOL → ApplyCancelLinkGOR → Empty | 4, 5, 6 |
+
+Report the first mismatch with the starting configuration, gesture, expected
+and actual legend, status and screenshot. The accepted scope covers the
+sequence above. Add, Edit, Delete, Cancel clicks, simultaneous stack changes,
+dark mode and mobile remain exploratory.
 
 ## Workspace maintenance
 
