@@ -8,11 +8,17 @@ This is a walkthrough and evidence record. It does not install a test runner.
 | Demo | Coverage as of December 21, 2026 |
 | --- | --- |
 | IVSoftware.OnePage.Maui.OPButton.Demo | [Accepted behavioral test](#opbutton) exercised on Windows Debug |
-| IVSoftware.OnePage.Maui.OPClickableStack.Demo | [Preflight](#opclickablestack) with developer-confirmed two-button startup requirement |
+| IVSoftware.OnePage.Maui.OPClickableStack.Demo | [Windows DebugNuGet startup accepted](#opclickablestack). Interaction walkthrough in progress |
 | IVSoftware.OnePage.Maui.NavSearchBar.Demo | Discovery pending |
 | IVSoftware.OnePage.Maui.Deck.Demo | Discovery pending |
 
 ## How to derive acceptance criteria
+
+For a quick source briefing, start at `OnDescendantClickableEvent` in the
+demo’s MainPage binding context. Read each event branch for the visible
+result and state changes. Then check which events are handled before reaching
+that sink. Use these predictions to guide live exploration, widening the
+search only when something remains unexplained.
 
 1. Record the actual build, platform, theme, display scale, window size and
    initial state. Observe first paint through settled startup. Inspect labels,
@@ -95,9 +101,128 @@ walkthrough. Dark mode, mobile, Ctrl/Alt prompts and unchecking remain explorato
 **Agreed startup change.** Exactly two ellipsis buttons belong on the initial
 command bar. Horizontal … selects CommandBarStack. Vertical ⋮ selects ModalStack.
 Do not require historical extra icons. The [December 8 capture](verification/opclickablestack-demo/startup.png)
-is entirely white. Obtain a settled image and ask before establishing a baseline.
+is entirely white. Use the [developer-approved Windows DebugNuGet startup](verification/opclickablestack-demo/OPClickableStack-b82b4d2e-592f-4dec-bcbf-316243c14b78.png)
+instead. At 540 × 1005 the logo and heading appear above an open area,
+“Click a command” and the two selectors. No icon list or configuration
+text is visible before the first interaction. Accepted December 21, 2026.
 
-### Source findings and proposed first walkthrough
+### Golden first horizontal press
+
+From startup, press … once. While held, an empty command row appears
+above the selectors, the response reads `CommandBarStack: Pressed` and
+the bottom status bar shows `Blank`. Release changes the response to
+`CommandBarStack: Released: 1`. The empty row and `Blank` remain visible.
+Accepted on Windows DebugNuGet.
+
+### Golden second horizontal press
+
+Press the same lower … again. The reserved row fills with Add, Edit, Delete
+and More in that order, without shifting the selectors. The legend reads
+`CommandBarStack: Pressed` and the bottom status reads `AddEditDeleteMore`.
+Release shows `CommandBarStack: Released: 2`. Accepted on Windows DebugNuGet.
+
+### Golden upper ellipsis long press
+
+After `CommandBarStack: Released: 2`, long-press the upper … and verify
+`More: Pressed` → `More: LongPressed` → `More: Released: 1`. Both stacks
+stay in place and the bottom status remains `AddEditDeleteMore`. The two
+ellipsis glyphs have distinct OPIDs. Accepted on Windows DebugNuGet.
+
+### Golden return to the lower horizontal ellipsis
+
+After `More: Released: 1`, press the lower … again. The upper command
+row collapses on press, the legend reads `CommandBarStack: Pressed` and
+the bottom status reads `Empty`. Release shows `CommandBarStack: Released: 1`.
+Unlike `Blank`, `Empty` reserves no command row. Accepted on Windows DebugNuGet.
+
+### Golden first three vertical presses
+
+From the collapsed command row, press ⋮. One blank white row appears above
+the selectors. The legend changes from `ModalStack: Pressed` to
+`ModalStack: Released: 1` on release. The status reads `Blank1x`. In the
+approved light theme the vertical bar is white and the horizontal bar is
+pale teal, even for the same blank configuration. Accepted on Windows DebugNuGet.
+
+### Legend and release count
+
+The developer confirmed that changing OPID resets the shared count on press.
+The legend shows the OPID and Pressed, then LongPressed if held. Only Released
+displays the incremented count. The first release after switching shows 1.
+The selector command and root sink share this state. Verify the reset live
+using the two horizontal ellipses. Upper More and lower CommandBarStack
+look alike but have different OPIDs. Check the configuration separately.
+
+### Compare the declared orientation with the resolved preset
+
+Follow each selector member's OnePagePreset attribute to the configuration
+enum and read its OnePageConstraint usage. Compare that with the target
+stack orientation, visible rows and reported configuration. In the Windows
+DebugNuGet Interface assembly, Blank declares horizontal usage. Blank1x,
+Blank2x and Blank3x declare vertical usage. ModalStackDesignTimeStyle.Blank1x
+resolved to Blank in the original walkthrough. The Interface and staged
+Portable.Clickables sources were corrected to use `[OnePagePreset<Blank1x>]`.
+Verified and accepted in the running Windows DebugNuGet demo from startup.
+Three successive ⋮ presses report `Blank1x`, `Blank2x`, then `Blank3x`
+on press. Each shows `ModalStack: Pressed` followed by `ModalStack: Released: N`
+with N advancing from 1 to 3. After the first configuration appears, the white
+stack expands upward while the selectors stay fixed. Horizontal remains `Blank`.
+
+### Golden ApplyCancel hover on Windows
+
+The fourth ⋮ press replaces Blank3x with Apply above Cancel, both rounded
+and outlined. The status shows `ApplyCancel` and the legend settles at
+`ModalStack: Released: 4`. Nudge the pointer over Apply, then Cancel, then
+outside. Only the hovered button fills pale blue. Both return to white on
+exit. The legend, count and configuration remain unchanged throughout.
+
+### Golden Apply click on Windows
+
+Apply is white at rest, pale blue on hover and pale teal while pressed.
+The legend shows `Apply: Pressed`, then `Apply: Released: 1`. Release
+restores the hover fill while the pointer remains over Apply. Both buttons
+remain visible and the status stays `ApplyCancel`.
+
+### Golden ApplyCancelLink transition
+
+After clicking Apply, press ⋮. The status changes to `ApplyCancelLink`.
+Apply and Cancel become text links without outlines, retaining their positions
+and the same stack height. The legend shows `ModalStack: Pressed`, then
+`ModalStack: Released: 1` because the OPID changed from Apply.
+
+### Golden ApplyCancelGOL transition
+
+From ApplyCancelLink, press ⋮ again. Rounded outlines return without a
+change in stack height. A checked glyph appears left of Apply and an
+unchecked glyph left of Cancel. The status reads `ApplyCancelGOL`. The
+legend changes from `ModalStack: Pressed` to `ModalStack: Released: 2`.
+The developer confirmed both glyphs looked clear on the live Windows display.
+Apparent softness in the capture alone does not establish a rendering defect.
+
+### Golden ApplyCancelGOR transition
+
+From ApplyCancelGOL, press ⋮ again. The checked glyph moves to the right
+of Apply and the unchecked glyph to the right of Cancel. Rounded outlines,
+button dimensions and stack height stay unchanged. The status reads
+`ApplyCancelGOR`. The legend shows `ModalStack: Pressed`, then
+`ModalStack: Released: 3`.
+
+### Golden ApplyCancelLinkGOL transition
+
+From ApplyCancelGOR, press ⋮ again. The outlines disappear and the checked
+and unchecked glyphs move to the left of Apply and Cancel respectively.
+The rows retain their positions and the stack height stays unchanged.
+The status reads `ApplyCancelLinkGOL`. The legend shows `ModalStack: Pressed`,
+then `ModalStack: Released: 4`.
+
+### Golden ApplyCancelLinkGOR transition
+
+From ApplyCancelLinkGOL, press ⋮ again. The links retain their positions
+and remain without outlines. The checked glyph moves right of Apply and
+the unchecked glyph right of Cancel. Stack height stays unchanged. The
+status reads `ApplyCancelLinkGOR`. The legend shows `ModalStack: Pressed`,
+then `ModalStack: Released: 5`.
+
+### Source findings and remaining walkthrough
 
 AppShell opens MainPage. On load it attaches ModalStack, CommandStack and
 DemoStack XOPs. The portable [binding context](../IVSoftware.OnePage.Portable.Demo/IVSoftware.OnePage.Portable.Demo/ClickableStack/MainPageBindingContext.cs)
@@ -118,7 +243,8 @@ unhandled events to the root app sink. Verify each prediction in the live demo.
    → ApplyCancelGOR → ApplyCancelLinkGOL → ApplyCancelLinkGOR → Hidden.
    Check row counts, text, link appearance and left/right glyph placement.
    Exercise Apply and Cancel in each visible variant. Compare the bottom report
-   with the resolved configuration type. Hidden maps to Empty and Blank1x to Blank.
+   with the resolved configuration type. Hidden maps to Empty. See the
+   Blank1x correction above.
 4. Keep one stack populated while cycling the other. Check retained state,
    reachability, clipping, movement and stale targets. Hold a selector to see
    whether one press advances exactly once. Watch transitions live.
@@ -127,9 +253,11 @@ unhandled events to the root app sink. Verify each prediction in the live demo.
    Try A, A, B, A and check for 1, 2, 1, 1. Confirm where handled events stop.
    Do not transfer OPButton's counter semantics to a release counter.
 
-No live OPClickableStack result has been established by this preflight.
-
 ## Workspace maintenance
+
+Default to the solution's DebugNuGet configuration whenever available unless
+the developer specifies otherwise. Check Commit.All.Repos.Prisma.slnx even
+when the component solution omits it. Match restore, build and launch.
 
 Guard optional OnePage workspace imports in projects and forwarding props
 with Exists on the identical Project path, preserving existing conditions,

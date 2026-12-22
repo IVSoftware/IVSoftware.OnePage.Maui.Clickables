@@ -201,8 +201,9 @@
 		<PackageReference
 			Include="IVSoftware.Portable.WatchdogTimer"
 			Version="2.0.0-rc" />
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-beta.6" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
 		<PackageReference
