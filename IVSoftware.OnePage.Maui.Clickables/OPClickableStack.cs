@@ -57,7 +57,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public Type? StackConfig
         {
             get => PortableContext.StackConfig;
-            internal set => SetValue(StackConfigProperty, value);
+            set => SetValue(StackConfigProperty, value);
         }
 
 
@@ -106,7 +106,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private BoxView? _topRule;
 
-        public event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged
+        public event EventHandler ConfigurationChanged
         {
             add
             {
