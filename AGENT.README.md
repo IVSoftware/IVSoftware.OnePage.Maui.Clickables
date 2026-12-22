@@ -64,8 +64,11 @@ Use the older pale teal, rounder button. At 150% the button measured 300 × 66
 pixels, with light fill #EDF7F5. The historical window includes an 11 px margin
 on each side of its 540 × 1005 client area. The December 21 restyle matched
 the outline and fill. Caption ink began about two pixels lower. Keep the reference.
-Verify the running build anew. The earlier session captures and controller were
-absent from this checkout at preflight.
+Verify the running build anew. This guide preserves the December 21 walkthrough
+from the session. Local master (d20bcdb) and the preflight checkout (758d28a)
+share the same OPButton MainPage.xaml and December 6 reference. Neither contains
+the demonstrated page-local OPButtonStyle override or the ui-demo-validator
+folder. Do not assume the restyle or the walkthrough controller is installed.
 
 The portable Button/MainPageBindingContext adds CounterBtn.XOP to the model.
 The same clickable presents two modes. LateralButtonImpl reports gesture status.
