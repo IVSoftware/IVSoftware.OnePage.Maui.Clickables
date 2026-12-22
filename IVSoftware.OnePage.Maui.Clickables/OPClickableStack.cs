@@ -236,7 +236,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     {
                         opButton.SetMenuCaption(peer.OnePageId.ToString());
                     }
-                    else
+                    // Compact OPButtons already own their glyph or fallback initial.
+                    else if (button is not OPButton)
                     {
                         button.Text = peer.OnePageId.ToString();
                     }
