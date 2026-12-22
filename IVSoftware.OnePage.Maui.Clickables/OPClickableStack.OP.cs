@@ -132,6 +132,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
             set => PortableContext.OnePageId = value;
         }
 
+        public Task Ready => PortableContext.Ready;
+
         public XElement XOP => PortableContext.XOP;
 
         public XElement PXOP
@@ -142,7 +144,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         public IOnePageDualKeyLookup? DKL => PortableContext.DKL;
 
-        public XBoundAttribute XBA => ((IOnePageMappable)PortableContext).XBA;
 
         /// <summary>
         /// Exposes the component contract selected by the portable peer.
