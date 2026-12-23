@@ -3,9 +3,6 @@ using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
-#if DEBUG || USE_STAGED
-using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes.Staged;
-#endif
 using IVSoftware.Portable;
 using System.Reflection;
 using IVSoftware.OnePage.Portable.Mappable;
@@ -183,6 +180,17 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 }
             }
 #endif
+            // Content direction is independent of the stack's row/column layout.
+            var verticalContent = config?.GetCustomAttribute<OnePageVButtonAppearanceAttribute>();
+            if (verticalContent is { Style: var style })
+            {
+                isLink = style.HasFlag(OnePageVButtonAppearance.Link);
+                glyphPosition = !style.HasFlag(OnePageVButtonAppearance.GlyphPlusText)
+                    ? null
+                    : style.HasFlag(OnePageVButtonAppearance.GlyphOnBottom)
+                        ? Button.ButtonContentLayout.ImagePosition.Bottom
+                        : Button.ButtonContentLayout.ImagePosition.Top;
+            }
             var topPadding = isVertical && rowCount > 0 ? VerticalTopPadding : 0;
             var contentRowOffset = topPadding > 0 ? 1 : 0;
             if (rowCount > 0)
@@ -232,7 +240,17 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     }
                     button.Margin = ButtonMargin;
                     var styleClasses = button.StyleClass?.ToList() ?? new List<string>();
-                    if (isVertical)
+                    styleClasses.Remove("OPStackCaption");
+                    styleClasses.Remove("OPStackCaptionLink");
+                    if (verticalContent is not null)
+                    {
+                        styleClasses.Remove("OPClickableStackButton");
+                        styleClasses.Remove("OPHorizontalGlyph");
+                        styleClasses.Remove("OPVerticalStackButton");
+                        styleClasses.Remove("OPVerticalStackLink");
+                        styleClasses.Add(isLink ? "OPStackCaptionLink" : "OPStackCaption");
+                    }
+                    else if (isVertical)
                     {
                         styleClasses.Remove("OPClickableStackButton");
                         styleClasses.Remove("OPHorizontalGlyph");
@@ -261,7 +279,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     button.Text = peer.OnePageId.ToString();
                     if (button is OPButton opButton)
                     {
-                        opButton.ApplyStackPresentation(glyphPosition);
+                        opButton.ApplyStackPresentation(glyphPosition, verticalContent is not null);
                     }
                     Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
                 }

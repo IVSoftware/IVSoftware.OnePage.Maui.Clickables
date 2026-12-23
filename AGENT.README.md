@@ -128,7 +128,21 @@ After `CommandBarStack: Released: 2`, long-press the upper … and verify
 stay in place and the bottom status remains `AddEditDeleteMore`. The two
 ellipsis glyphs have distinct OPIDs. Accepted on Windows DebugNuGet.
 
-### Golden return to the lower horizontal ellipsis
+### Horizontal presets in the current Prisma demo
+
+After AddEditDeleteMore, keep pressing the lower … to advance the portable
+demo's `CommandBarDemoPreset` with `NextMember()`. Expect `EditorText`,
+`EditorTextLink`, `EditorLinks`, `EditorLinksBottom`, `EditorActions` and
+`EditorActionsBottom`. Each presents Add, Edit, Delete and More. The last
+four put glyphs above or below their captions, first on transparent links
+and then on framed buttons. The next press wraps to `Empty`. Press again for `Blank`.
+
+The command row disables `AutoRowHeight`. The glyph-only style requests
+44 DIPs. Captioned buttons have a 40-DIP minimum height, 18-DIP icons
+and 11-DIP text. Both caption styles use `OPStackCaptionCornerRadius`
+(default 5 DIPs). The lower selector row inherits viewport sizing.
+
+### Golden return to the lower horizontal ellipsis (original snapshot)
 
 After `More: Released: 1`, press the lower … again. The upper command
 row collapses on press, the legend reads `CommandBarStack: Pressed` and
@@ -258,6 +272,22 @@ Report the first mismatch with the starting configuration, gesture, expected
 and actual legend, status and screenshot. The accepted scope covers the
 sequence above. Add, Edit, Delete, Cancel clicks, simultaneous stack changes,
 dark mode and mobile remain exploratory.
+
+### Optional caption check in Windows Debug
+
+Launch the Clickable Stack demo with the process environment variable
+`ONEPAGE_VERIFY_CAPTION_REPORT` set to a writable JSON file path. Use a
+fresh path each run. The check leaves the app-defined `EditorLinks` bar
+visible above the original selectors. Expect Add, Edit, Delete and More
+with a glyph above each caption. All eleven entries under `checks` should
+be true. Compare the measured width and height of each horizontal
+button under `sizes`. They should match within half a DIP.
+
+The check records one complete horizontal cycle under `observed`.
+It also covers the native button properties for compact, text-only,
+top, bottom, retained, plain and left/right presentations. Inspect the
+visible row separately for clipping. Omit the variable for the normal
+startup and interaction walkthrough above.
 
 ## Workspace maintenance
 
