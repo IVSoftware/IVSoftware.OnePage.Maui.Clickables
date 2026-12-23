@@ -154,6 +154,34 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
+        /// <summary>
+        /// Share the widest natural caption across visible side-glyph buttons in this vertical stack.
+        /// </summary>
+        protected override Size MeasureOverride(double widthConstraint, double heightConstraint)
+        {
+            if (_grid is not null && _portableContext is not null && Orientation == ClickableStackOrientation.Vertical)
+            {
+                // Measure the labels independently of the previous column width so the group can shrink.
+                double widest = 0;
+                foreach (var child in _grid.Children)
+                {
+                    if (child is OPButton { IsVisible: true, SideCaption: { } caption })
+                    {
+                        var size = ((IView)caption).Measure(double.PositiveInfinity, double.PositiveInfinity);
+                        widest = Math.Max(widest, size.Width);
+                    }
+                }
+
+                var width = widest > 0 ? new GridLength(Math.Ceiling(widest)) : GridLength.Auto;
+                foreach (var child in _grid.Children)
+                {
+                    if (child is OPButton { SideCaption: not null, Presenter: { } presenter })
+                        presenter.ColumnDefinitions[1].Width = width;
+                }
+            }
+            return base.MeasureOverride(widthConstraint, heightConstraint);
+        }
+
         private void ConfigurePlatform(AuthorityEpochProvider<Provenance> auth)
         {
             ReleaseAutoButtonSizing();

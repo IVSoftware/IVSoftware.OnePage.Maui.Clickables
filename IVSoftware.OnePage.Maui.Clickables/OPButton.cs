@@ -307,9 +307,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             _verticalContent = verticalContent;
             if (_presenter is not null && (WidthTracksHeight && !_verticalContent || glyphPosition is null))
             {
-                _presenter = null;
-                _caption = _symbol = null!;
-                _menuCaption = null;
+                ReleasePresenter();
             }
             if (!IsCompactGlyph)
             {

@@ -26,6 +26,21 @@ public partial class OPButton
         return _presenter;
     }
 
+    /// <summary>
+    /// Release a detached overlay before returning to native button content.
+    /// </summary>
+    protected void ReleasePresenter()
+    {
+        _presenter = null;
+        _caption = _symbol = null!;
+        _menuCaption = null;
+    }
+
+    /// <summary>
+    /// Supplies the glyph size for the captioned layout.
+    /// </summary>
+    protected virtual double PresenterGlyphSize => WidthTracksHeight ? 17 : 22;
+
     private Grid CreatePresenter()
     {
         var grid = new Grid
@@ -63,7 +78,7 @@ public partial class OPButton
         _symbol.Text = glyph;
         _symbol.IsVisible = !string.IsNullOrEmpty(glyph);
         _symbol.FontFamily = family ?? FontFamily;
-        _symbol.FontSize = WidthTracksHeight ? 17 : 22;
+        _symbol.FontSize = PresenterGlyphSize;
 
         var (column, row) = _caption.IsVisible && _symbol.IsVisible
             ? _position switch
@@ -78,13 +93,23 @@ public partial class OPButton
         Grid.SetColumn(_symbol, column);
         Grid.SetRow(_symbol, row);
 
-        // Keep side glyphs aligned across buttons with different caption lengths.
-        var side = column != 1;
-        grid.HorizontalOptions = side ? LayoutOptions.Fill : LayoutOptions.Center;
-        grid.ColumnDefinitions[0].Width = side ? new GridLength(column == 0 ? 44 : 12) : GridLength.Auto;
-        grid.ColumnDefinitions[1].Width = side ? GridLength.Star : GridLength.Auto;
-        grid.ColumnDefinitions[2].Width = side ? new GridLength(column == 2 ? 44 : 12) : GridLength.Auto;
+        // Center the whole group. Only the caption inside a side layout aligns to the leading edge.
+        grid.HorizontalOptions = LayoutOptions.Center;
+        _caption.HorizontalTextAlignment = column == 1 ? TextAlignment.Center : TextAlignment.Start;
+        _caption.TranslationY = column == 1 ? 0 : -2;
+        _symbol.WidthRequest = column == 1 ? -1 : 24;
+        _symbol.Margin = column switch
+        {
+            0 => new Thickness(0, 0, 10, 0),
+            2 => new Thickness(10, 0, 0, 0),
+            _ => Thickness.Zero
+        };
+        if (column == 1)
+            grid.ColumnDefinitions[1].Width = GridLength.Auto;
     }
+
+    internal Label? SideCaption =>
+        _presenter is not null && Grid.GetColumn(_symbol) != 1 ? _caption : null;
 
     private Label CreatePresenterLabel()
     {
