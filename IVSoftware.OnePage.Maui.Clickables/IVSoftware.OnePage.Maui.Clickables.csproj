@@ -107,6 +107,13 @@
 			Include="Resources\Fonts\" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<!-- Shared UIKit sources participate in both Apple platform configurations. -->
+		<MauiPlatformSpecificFolder
+			Include="Platforms\Apple\"
+			TargetPlatformIdentifiers="ios;maccatalyst" />
+	</ItemGroup>
+
 	<PropertyGroup
 		Label="Workspace.DebugNuGet">
 		<Configurations>Debug;Release;DebugNuGet</Configurations>
