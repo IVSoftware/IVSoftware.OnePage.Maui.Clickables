@@ -292,7 +292,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     var buttonColumn = isVertical ? 1 : index;
                     var buttonRow = (isVertical ? index : 0) + contentRowOffset;
                     Grid.Add(button, buttonColumn, buttonRow);
-                    if (button is OPButton { StackPresenter: { } presenter })
+                    if (button is OPButton { Presenter: { } presenter })
                         Grid.Add(presenter, buttonColumn, buttonRow);
                 }
                 if (isVertical)

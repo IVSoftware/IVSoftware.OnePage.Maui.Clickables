@@ -222,7 +222,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 _normalValues ??= new NormalButtonValues(this);
                 WidthRequest = Height;
-                if (_verticalContent)
+                if (_verticalContent || _presenter is not null)
                 {
                     UpdateMenuGlyph();
                     return;
@@ -240,7 +240,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 UpdateGlyphPadding(false);
                 _normalValues?.Restore(this);
-                if (StackPresenter is not null) Text = string.Empty;
+                if (_presenter is not null) Text = string.Empty;
                 _normalValues = null;
                 UpdateMenuGlyph();
             }
@@ -305,9 +305,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 FontFamily = normal.FontFamily;
             }
             _verticalContent = verticalContent;
-            if (StackPresenter is not null && (IsCompactGlyph || glyphPosition is null))
+            if (_presenter is not null && (WidthTracksHeight && !_verticalContent || glyphPosition is null))
             {
-                StackPresenter = null;
+                _presenter = null;
+                _caption = _symbol = null!;
                 _menuCaption = null;
             }
             if (!IsCompactGlyph)
@@ -323,12 +324,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 }
                 if (glyphPosition is { } position)
                 {
-                    if (StackPresenter?.Position != position)
-                        StackPresenter = new StackCaptionPresenter(this, position);
-                    StackPresenter.Caption = _menuCaption = Text;
-                    Text = string.Empty;
-                    ImageSource = null;
-                    UpdateMenuGlyph();
+                    PresentContent(Text, position);
                 }
                 return;
             }
@@ -344,9 +340,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
             OnWidthTracksHeight(EventArgs.Empty);
         }
-        internal StackCaptionPresenter? StackPresenter { get; private set; }
+        internal Grid? Presenter => _presenter;
         private bool _verticalContent;
-        internal bool IsCompactGlyph => WidthTracksHeight && !_verticalContent;
+        internal bool IsCompactGlyph => WidthTracksHeight && !_verticalContent && _presenter is null;
         private bool _usesNormalStackStyle;
 
         /// <summary>
@@ -355,9 +351,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public void SetMenuCaption(string caption)
         {
             _menuCaption = caption;
-            if (StackPresenter is { } presenter)
-                presenter.Caption = caption;
-            else
+            if (_presenter is null)
             {
                 Text = caption;
                 ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Left, 12);
@@ -372,9 +366,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
             if (_menuCaption is null || IsCompactGlyph) return;
 
             var resolved = TryResolveGlyph(out var fontName, out var glyph);
-            if (StackPresenter is { } presenter)
+            if (_presenter is { } presenter)
             {
-                presenter.SetGlyph(fontName ?? FontFamily, resolved ? glyph : null, WidthTracksHeight ? 17 : 22);
+                UpdatePresenter(presenter, fontName, resolved ? glyph : null);
                 return;
             }
             if (!resolved)
