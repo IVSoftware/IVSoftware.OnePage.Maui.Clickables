@@ -273,6 +273,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                             styleClasses.Add("OPHorizontalGlyph");
                         }
                     }
+                    styleClasses.Remove("OPCaptionLinkFeedback");
+                    if (button is OPButton && isLink && glyphPosition is not null)
+                        styleClasses.Add("OPCaptionLinkFeedback");
                     button.StyleClass = styleClasses;
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
@@ -281,7 +284,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     {
                         opButton.ApplyStackPresentation(glyphPosition, verticalContent is not null);
                     }
-                    Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
+                    var buttonColumn = isVertical ? 1 : index;
+                    var buttonRow = (isVertical ? index : 0) + contentRowOffset;
+                    Grid.Add(button, buttonColumn, buttonRow);
+                    if (button is OPButton { StackPresenter: { } presenter })
+                        Grid.Add(presenter, buttonColumn, buttonRow);
                 }
                 if (isVertical)
                 {

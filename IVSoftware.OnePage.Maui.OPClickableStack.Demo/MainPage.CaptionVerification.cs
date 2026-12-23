@@ -19,10 +19,35 @@ public partial class MainPage
         static OPButton[] Buttons(Clickables.OPClickableStack stack) => stack.PortableContext.Buttons
             .Select(peer => (OPButton)peer.PlatformContext!).ToArray();
 
-        static bool HasCaption(OPButton button, string caption, Position position, Icon icon) =>
-            button.Text == caption &&
-            button.ContentLayout.Position == position &&
-            button.ImageSource is FontImageSource image && image.Glyph == icon.ToGlyph();
+        static int Row(View view) => (int)view.GetValue(Grid.RowProperty);
+        static int Column(View view) => (int)view.GetValue(Grid.ColumnProperty);
+
+        static bool HasCaption(OPButton button, string caption, Position position, Icon icon)
+        {
+            if (button.Parent is not Grid host || !string.IsNullOrEmpty(button.Text) ||
+                button.ImageSource is not null || SemanticProperties.GetDescription(button) != caption)
+                return false;
+
+            var presenter = host.Children.OfType<Grid>().SingleOrDefault(grid =>
+                Row(grid) == Row(button) && Column(grid) == Column(button));
+            if (presenter is not { InputTransparent: true, CascadeInputTransparent: true } ||
+                AutomationProperties.GetExcludedWithChildren(presenter) != true)
+                return false;
+
+            var labels = presenter.Children.OfType<Label>().Where(label => label.InputTransparent).ToArray();
+            var glyph = labels.SingleOrDefault(label => label.Text == icon.ToGlyph());
+            var text = labels.SingleOrDefault(label => label.Text == caption);
+            if (labels.Length != 2 || glyph is null || text is null) return false;
+
+            return (Column(glyph) - Column(text), Row(glyph) - Row(text)) == (position switch
+            {
+                Position.Top => (0, -1),
+                Position.Bottom => (0, 1),
+                Position.Left => (-1, 0),
+                Position.Right => (1, 0),
+                _ => (0, 0)
+            });
+        }
 
         var checks = new Dictionary<string, bool>();
         var stack = new Clickables.OPClickableStack();
@@ -72,13 +97,32 @@ public partial class MainPage
         var buttons = Buttons(CommandStack);
         checks["top"] = buttons.Length == icons.Length && buttons.Select((b, i) =>
             HasCaption(b, ((EditorLinks)i).ToString(), Position.Top, icons[i])).All(ok => ok);
+        if (Environment.GetEnvironmentVariable("ONEPAGE_VERIFY_GOB") == "1")
+        {
+            NextPreset();
+            buttons = Buttons(CommandStack);
+            checks["bottomRow"] = buttons.Length == icons.Length && buttons.Select((b, i) =>
+                HasCaption(b, ((EditorLinksBottom)i).ToString(), Position.Bottom, icons[i])).All(ok => ok);
+        }
+        var link = buttons[0];
+        var normal = link.TextColor;
+        bool CheckState(string state) =>
+            VisualStateManager.GoToState(link, state) && !Equals(normal, link.TextColor) &&
+            ((Grid)link.Parent).Children.OfType<Grid>().Where(grid => Column(grid) == Column(link))
+                .SelectMany(grid => grid.Children.OfType<Label>())
+                .Count(label => Equals(label.TextColor, link.TextColor)) == 2;
+
+        checks["hover"] = CheckState("PointerOver");
+        checks["pressed"] = CheckState("Pressed");
+        checks["normal"] = VisualStateManager.GoToState(link, "Normal") && Equals(normal, link.TextColor);
+
         void Measure(object? sender, EventArgs args)
         {
             if (buttons.Any(b => b.Height <= 0 || b.Width <= 0)) return;
             checks["square"] = buttons.Length == 4 && buttons.All(b =>
                 b.WidthTracksHeight && Math.Abs(b.Width - b.Height) < 0.5);
             checks["borderless"] = buttons.All(b => b.BackgroundColor?.Alpha == 0 && b.BorderWidth == 0);
-            var sizes = buttons.Select(b => new { b.Text, b.Width, b.Height, b.CornerRadius, b.BorderWidth });
+            var sizes = buttons.Select(b => new { Text = SemanticProperties.GetDescription(b), b.Width, b.Height, b.CornerRadius, b.BorderWidth });
             File.WriteAllText(reportPath, System.Text.Json.JsonSerializer.Serialize(new { checks, observed, sizes }));
         }
         foreach (var button in buttons) button.SizeChanged += Measure;

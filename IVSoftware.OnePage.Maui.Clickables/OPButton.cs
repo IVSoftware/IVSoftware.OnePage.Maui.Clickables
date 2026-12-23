@@ -240,6 +240,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 UpdateGlyphPadding(false);
                 _normalValues?.Restore(this);
+                if (StackPresenter is not null) Text = string.Empty;
                 _normalValues = null;
                 UpdateMenuGlyph();
             }
@@ -293,7 +294,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         /// </summary>
         /// <remarks>
         /// Captioned buttons release the default glyph style so button and link styles can apply.
-        /// Preserve explicit per-button styles. SetMenuCaption positions the icon relative to the caption.
+        /// Keep the button as the accessible input target and let its presenter draw both labels.
         /// </remarks>
         internal void ApplyStackPresentation(ButtonContentLayout.ImagePosition? glyphPosition, bool verticalContent)
         {
@@ -304,12 +305,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 FontFamily = normal.FontFamily;
             }
             _verticalContent = verticalContent;
-            if (_hasStackMenuGlyph && (IsCompactGlyph || glyphPosition is null))
+            if (StackPresenter is not null && (IsCompactGlyph || glyphPosition is null))
             {
-                _hasStackMenuGlyph = false;
+                StackPresenter = null;
                 _menuCaption = null;
-                ClearValue(ImageSourceProperty);
-                ClearValue(ContentLayoutProperty);
             }
             if (!IsCompactGlyph)
             {
@@ -324,8 +323,12 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 }
                 if (glyphPosition is { } position)
                 {
-                    SetMenuCaption(Text, position);
-                    _hasStackMenuGlyph = true;
+                    if (StackPresenter?.Position != position)
+                        StackPresenter = new StackCaptionPresenter(this, position);
+                    StackPresenter.Caption = _menuCaption = Text;
+                    Text = string.Empty;
+                    ImageSource = null;
+                    UpdateMenuGlyph();
                 }
                 return;
             }
@@ -341,23 +344,24 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
             OnWidthTracksHeight(EventArgs.Empty);
         }
+        internal StackCaptionPresenter? StackPresenter { get; private set; }
         private bool _verticalContent;
         internal bool IsCompactGlyph => WidthTracksHeight && !_verticalContent;
         private bool _usesNormalStackStyle;
-        private bool _hasStackMenuGlyph;
 
         /// <summary>
-        /// Presents a stack caption beside its declared symbol using the retained native button.
+        /// Updates the stack presenter or the native image and text for standalone menu buttons.
         /// </summary>
         public void SetMenuCaption(string caption)
-            => SetMenuCaption(caption, ButtonContentLayout.ImagePosition.Left);
-
-        private void SetMenuCaption(string caption, ButtonContentLayout.ImagePosition position)
         {
             _menuCaption = caption;
-            Text = caption;
-            var stacked = position is ButtonContentLayout.ImagePosition.Top or ButtonContentLayout.ImagePosition.Bottom;
-            ContentLayout = new ButtonContentLayout(position, stacked ? 2 : 12);
+            if (StackPresenter is { } presenter)
+                presenter.Caption = caption;
+            else
+            {
+                Text = caption;
+                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Left, 12);
+            }
             UpdateMenuGlyph();
         }
 
@@ -367,7 +371,13 @@ namespace IVSoftware.OnePage.Maui.Clickables
         {
             if (_menuCaption is null || IsCompactGlyph) return;
 
-            if (!TryResolveGlyph(out var fontName, out var glyph))
+            var resolved = TryResolveGlyph(out var fontName, out var glyph);
+            if (StackPresenter is { } presenter)
+            {
+                presenter.SetGlyph(fontName ?? FontFamily, resolved ? glyph : null, WidthTracksHeight ? 18 : 22);
+                return;
+            }
+            if (!resolved)
             {
                 ImageSource = null;
                 return;
@@ -377,7 +387,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 FontFamily = fontName ?? FontFamily,
                 Glyph = glyph,
-                Size = _verticalContent && WidthTracksHeight ? 18 : 22,
+                Size = 22,
             };
             image.SetBinding(FontImageSource.ColorProperty, new Binding(nameof(TextColor), source: this));
             ImageSource = image;

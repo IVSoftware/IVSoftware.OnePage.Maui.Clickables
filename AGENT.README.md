@@ -279,13 +279,21 @@ Launch the Clickable Stack demo with the process environment variable
 `ONEPAGE_VERIFY_CAPTION_REPORT` set to a writable JSON file path. Use a
 fresh path each run. The check leaves the app-defined `EditorLinks` bar
 visible above the original selectors. Expect Add, Edit, Delete and More
-with a glyph above each caption. All eleven entries under `checks` should
+with a glyph above each caption. All fourteen entries under `checks` should
 be true. Compare the measured width and height of each horizontal
 button under `sizes`. They should match within half a DIP.
 
+To check glyphs on the bottom, also set `ONEPAGE_VERIFY_GOB=1` for
+that launch. Expect `EditorLinksBottom` and a fifteenth passing check,
+`bottomRow`. Verify visually that Add, Edit, Delete and More share a
+baseline even though the ellipsis is shorter than the other glyphs.
+
 The check records one complete horizontal cycle under `observed`.
-It also covers the native button properties for compact, text-only,
-top, bottom, retained, plain and left/right presentations. Inspect the
+Compact and plain buttons render their own content. For all four glyph
+positions, check the two labels in the input-transparent grid sharing the
+button cell. OPButton owns the accessible name, input and visual states.
+The hover, pressed and normal checks drive managed button states directly.
+Standalone menus retain their native image and text. Inspect the
 visible row separately for clipping. Omit the variable for the normal
 startup and interaction walkthrough above.
 
