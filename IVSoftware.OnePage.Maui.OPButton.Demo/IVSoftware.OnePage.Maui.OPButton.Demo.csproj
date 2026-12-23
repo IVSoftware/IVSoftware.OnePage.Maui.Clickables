@@ -184,7 +184,7 @@
 			Version="1.0.0-beta.6" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.10" />
+			Version="1.0.0-rc.0" />
 	</ItemGroup>
 
 	<ItemGroup
@@ -203,11 +203,10 @@
 			Version="2.0.0-rc" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.6" />
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.10" />
+			Version="1.0.0-rc.0" />
 	</ItemGroup>
 </Project>
