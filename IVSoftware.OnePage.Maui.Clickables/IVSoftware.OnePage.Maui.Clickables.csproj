@@ -157,7 +157,7 @@
 		Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
-			Version="1.0.0-beta.0" />
+			Version="1.0.0-beta.1" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
 			Version="1.0.0-rc.0" />
@@ -183,8 +183,9 @@
 
 	<ItemGroup
 		Condition="'$(Configuration)' == 'DebugNuGet'">
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Maui.Mappable"
+			Version="1.0.0-beta.1" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
 			Version="1.0.0-rc.0" />
