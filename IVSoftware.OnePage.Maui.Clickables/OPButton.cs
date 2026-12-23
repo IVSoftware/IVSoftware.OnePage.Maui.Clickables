@@ -374,7 +374,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var resolved = TryResolveGlyph(out var fontName, out var glyph);
             if (StackPresenter is { } presenter)
             {
-                presenter.SetGlyph(fontName ?? FontFamily, resolved ? glyph : null, WidthTracksHeight ? 18 : 22);
+                presenter.SetGlyph(fontName ?? FontFamily, resolved ? glyph : null, WidthTracksHeight ? 17 : 22);
                 return;
             }
             if (!resolved)

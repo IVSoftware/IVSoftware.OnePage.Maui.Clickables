@@ -288,6 +288,10 @@ that launch. Expect `EditorLinksBottom` and a fifteenth passing check,
 `bottomRow`. Verify visually that Add, Edit, Delete and More share a
 baseline even though the ellipsis is shorter than the other glyphs.
 
+Set `ONEPAGE_VERIFY_GOR=1` alongside the report path to display the staged
+ApplyCancelGOR preset. The additional `rightAligned` check compares the
+two rendered glyph centers in the right column of the 3×3 presenters.
+
 The check records one complete horizontal cycle under `observed`.
 Compact and plain buttons render their own content. For all four glyph
 positions, check the two labels in the input-transparent grid sharing the

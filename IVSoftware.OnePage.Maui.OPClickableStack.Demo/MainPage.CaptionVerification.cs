@@ -5,6 +5,7 @@ using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.Portable;
 using Icon = IVSoftware.OnePage.Portable.Interface.Mappable.Enums.StdOnePageIcons;
+using DemoRight = IVSoftware.OnePage.Portable.Interface.Clickables.Staged.ApplyCancelGOR;
 using Position = Microsoft.Maui.Controls.Button.ButtonContentLayout.ImagePosition;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo;
@@ -37,7 +38,9 @@ public partial class MainPage
             var labels = presenter.Children.OfType<Label>().Where(label => label.InputTransparent).ToArray();
             var glyph = labels.SingleOrDefault(label => label.Text == icon.ToGlyph());
             var text = labels.SingleOrDefault(label => label.Text == caption);
-            if (labels.Length != 2 || glyph is null || text is null) return false;
+            if (labels.Length != 2 || glyph is null || text is null ||
+                presenter.RowDefinitions.Count != 3 || presenter.ColumnDefinitions.Count != 3 ||
+                Row(text) != 1 || Column(text) != 1) return false;
 
             return (Column(glyph) - Column(text), Row(glyph) - Row(text)) == (position switch
             {
@@ -116,9 +119,32 @@ public partial class MainPage
         checks["pressed"] = CheckState("Pressed");
         checks["normal"] = VisualStateManager.GoToState(link, "Normal") && Equals(normal, link.TextColor);
 
+        var verifyRight = Environment.GetEnvironmentVariable("ONEPAGE_VERIFY_GOR") == "1";
+        if (verifyRight)
+        {
+            var modal = DemoStack.PortableContext.Buttons.Single(b => Equals(b.OnePageId, DemoStackConfig.ModalStack));
+            for (var i = 0; i < 12 && ModalStack.PortableContext.StackConfig != typeof(DemoRight); i++)
+            {
+                modal.PerformClickableEvent(modal, new ClickableEventArgs(modal, ClickableEventType.Pressed));
+                modal.PerformClickableEvent(modal, new ClickableEventArgs(modal, ClickableEventType.Released));
+            }
+        }
+
+        var rightGlyphs = Buttons(ModalStack).Select(b => (Grid)b.Parent).Distinct()
+            .SelectMany(host => host.Children.OfType<Grid>())
+            .SelectMany(grid => grid.Children.OfType<Label>())
+            .Where(label => Column(label) == 2).ToArray();
+
         void Measure(object? sender, EventArgs args)
         {
             if (buttons.Any(b => b.Height <= 0 || b.Width <= 0)) return;
+            if (verifyRight)
+            {
+                var centers = rightGlyphs.Select(label => ((Grid)label.Parent).X + label.X + label.Width / 2).ToArray();
+                checks["rightAligned"] = ModalStack.PortableContext.StackConfig == typeof(DemoRight) &&
+                    centers.Length == 2 && rightGlyphs.All(label => label.Width > 0) &&
+                    Math.Abs(centers[0] - centers[1]) < 0.5;
+            }
             checks["square"] = buttons.Length == 4 && buttons.All(b =>
                 b.WidthTracksHeight && Math.Abs(b.Width - b.Height) < 0.5);
             checks["borderless"] = buttons.All(b => b.BackgroundColor?.Alpha == 0 && b.BorderWidth == 0);
@@ -126,6 +152,7 @@ public partial class MainPage
             File.WriteAllText(reportPath, System.Text.Json.JsonSerializer.Serialize(new { checks, observed, sizes }));
         }
         foreach (var button in buttons) button.SizeChanged += Measure;
+        foreach (var glyph in rightGlyphs) glyph.SizeChanged += Measure;
         Measure(null, EventArgs.Empty);
     }
 }

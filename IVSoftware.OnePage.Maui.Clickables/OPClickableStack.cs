@@ -191,6 +191,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
                         ? Button.ButtonContentLayout.ImagePosition.Bottom
                         : Button.ButtonContentLayout.ImagePosition.Top;
             }
+            // Center the auto-sized command row within the stack's minimum height.
+            // Keep the button and its presenter in the same coordinate space.
+            Grid.VerticalOptions = !isVertical && verticalContent is not null && !RowHeight.HasValue
+                ? LayoutOptions.Center
+                : LayoutOptions.Fill;
             var topPadding = isVertical && rowCount > 0 ? VerticalTopPadding : 0;
             var contentRowOffset = topPadding > 0 ? 1 : 0;
             if (rowCount > 0)
