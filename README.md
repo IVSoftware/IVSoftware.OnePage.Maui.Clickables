@@ -17,6 +17,8 @@
 >                  BY ANYONE.
 > ```
 
+**On a serious note:** We strive to avoid breaking changes in all but the most dire circumstances. However, we reserve the right to introduce breaking changes in any prerelease prior to the stable release of 1.0.0.
+
 # IVSoftware.OnePage.Maui.Clickables
 
 .NET MAUI class library for OnePage clickable controls.
