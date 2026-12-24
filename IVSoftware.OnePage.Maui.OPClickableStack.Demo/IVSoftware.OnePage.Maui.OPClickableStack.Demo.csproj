@@ -1,4 +1,4 @@
-﻿<Project
+<Project
 	Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
@@ -178,13 +178,13 @@
 			Version="2.0.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.3" />
+			Version="1.0.0-rc.0" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
-			Version="1.0.0-beta.0" />
+			Version="1.0.0-beta.1" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8" />
+			Version="1.0.0-rc.1" />
 	</ItemGroup>
 
 	<ItemGroup
@@ -203,12 +203,12 @@
 			Version="2.0.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.3" />
+			Version="1.0.0-rc.0" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
-			Version="1.0.0-beta.0" />
+			Version="1.0.0-beta.1" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.8" />
+			Version="1.0.0-rc.1" />
 	</ItemGroup>
 </Project>

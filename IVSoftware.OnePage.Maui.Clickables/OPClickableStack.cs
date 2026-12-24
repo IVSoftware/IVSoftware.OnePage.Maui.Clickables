@@ -154,6 +154,34 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
         }
 
+        /// <summary>
+        /// Share the widest natural caption across visible side-glyph buttons in this vertical stack.
+        /// </summary>
+        protected override Size MeasureOverride(double widthConstraint, double heightConstraint)
+        {
+            if (_grid is not null && _portableContext is not null && Orientation == ClickableStackOrientation.Vertical)
+            {
+                // Measure the labels independently of the previous column width so the group can shrink.
+                double widest = 0;
+                foreach (var child in _grid.Children)
+                {
+                    if (child is OPButton { IsVisible: true, SideCaption: { } caption })
+                    {
+                        var size = ((IView)caption).Measure(double.PositiveInfinity, double.PositiveInfinity);
+                        widest = Math.Max(widest, size.Width);
+                    }
+                }
+
+                var width = widest > 0 ? new GridLength(Math.Ceiling(widest)) : GridLength.Auto;
+                foreach (var child in _grid.Children)
+                {
+                    if (child is OPButton { SideCaption: not null, Presenter: { } presenter })
+                        presenter.ColumnDefinitions[1].Width = width;
+                }
+            }
+            return base.MeasureOverride(widthConstraint, heightConstraint);
+        }
+
         private void ConfigurePlatform(AuthorityEpochProvider<Provenance> auth)
         {
             ReleaseAutoButtonSizing();
@@ -163,8 +191,39 @@ namespace IVSoftware.OnePage.Maui.Clickables
             Grid.Padding = ContainerPadding;
             var rowCount = PortableContext.RowCount;
             var isVertical = Orientation == ClickableStackOrientation.Vertical;
-            var isLink = PortableContext.StackConfig?.GetCustomAttribute<OnePageButtonAppearanceAttribute>()
-                ?.Style == OnePageButtonAppearance.Link;
+            var config = PortableContext.StackConfig;
+            var isLink = config?.GetCustomAttribute<OnePageHButtonAppearanceAttribute>()
+                ?.Style == OnePageHButtonAppearance.Link;
+            Button.ButtonContentLayout.ImagePosition? glyphPosition = null;
+#if DEBUG || USE_STAGED
+            // Beta.9 owns the original button and link presets. Only new declarations opt into glyphs.
+            if (config?.GetCustomAttribute<OnePageHButtonAppearanceAttribute>()?.Style is { } appearance)
+            {
+                isLink = appearance.HasFlag(OnePageHButtonAppearance.Link);
+                if (appearance.HasFlag(OnePageHButtonAppearance.GlyphPlusText))
+                {
+                    glyphPosition = appearance.HasFlag(OnePageHButtonAppearance.GlyphOnRight)
+                        ? Button.ButtonContentLayout.ImagePosition.Right
+                        : Button.ButtonContentLayout.ImagePosition.Left;
+                }
+            }
+#endif
+            // Content direction is independent of the stack's row/column layout.
+            var verticalContent = config?.GetCustomAttribute<OnePageVButtonAppearanceAttribute>();
+            if (verticalContent is { Style: var style })
+            {
+                isLink = style.HasFlag(OnePageVButtonAppearance.Link);
+                glyphPosition = !style.HasFlag(OnePageVButtonAppearance.GlyphPlusText)
+                    ? null
+                    : style.HasFlag(OnePageVButtonAppearance.GlyphOnBottom)
+                        ? Button.ButtonContentLayout.ImagePosition.Bottom
+                        : Button.ButtonContentLayout.ImagePosition.Top;
+            }
+            // Center the auto-sized command row within the stack's minimum height.
+            // Keep the button and its presenter in the same coordinate space.
+            Grid.VerticalOptions = !isVertical && verticalContent is not null && !RowHeight.HasValue
+                ? LayoutOptions.Center
+                : LayoutOptions.Fill;
             var topPadding = isVertical && rowCount > 0 ? VerticalTopPadding : 0;
             var contentRowOffset = topPadding > 0 ? 1 : 0;
             if (rowCount > 0)
@@ -214,13 +273,25 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     }
                     button.Margin = ButtonMargin;
                     var styleClasses = button.StyleClass?.ToList() ?? new List<string>();
-                    if (isVertical)
+                    styleClasses.Remove("OPStackCaption");
+                    styleClasses.Remove("OPStackCaptionLink");
+                    if (verticalContent is not null)
                     {
                         styleClasses.Remove("OPClickableStackButton");
                         styleClasses.Remove("OPHorizontalGlyph");
                         styleClasses.Remove("OPVerticalStackButton");
                         styleClasses.Remove("OPVerticalStackLink");
-                        styleClasses.Add(isLink ? "OPVerticalStackLink" : "OPVerticalStackButton");
+                        styleClasses.Add(isLink ? "OPStackCaptionLink" : "OPStackCaption");
+                    }
+                    else if (isVertical)
+                    {
+                        styleClasses.Remove("OPClickableStackButton");
+                        styleClasses.Remove("OPHorizontalGlyph");
+                        styleClasses.Remove("OPVerticalStackButton");
+                        styleClasses.Remove("OPVerticalStackLink");
+                        styleClasses.Add(isLink
+                            ? "OPVerticalStackLink"
+                            : "OPVerticalStackButton");
                     }
                     else
                     {
@@ -235,15 +306,22 @@ namespace IVSoftware.OnePage.Maui.Clickables
                             styleClasses.Add("OPHorizontalGlyph");
                         }
                     }
+                    styleClasses.Remove("OPCaptionLinkFeedback");
+                    if (button is OPButton && isLink && glyphPosition is not null)
+                        styleClasses.Add("OPCaptionLinkFeedback");
                     button.StyleClass = styleClasses;
                     SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
 
                     button.Text = peer.OnePageId.ToString();
                     if (button is OPButton opButton)
                     {
-                        opButton.ApplyStackPresentation();
+                        opButton.ApplyStackPresentation(glyphPosition, verticalContent is not null);
                     }
-                    Grid.Add(button, isVertical ? 1 : index, (isVertical ? index : 0) + contentRowOffset);
+                    var buttonColumn = isVertical ? 1 : index;
+                    var buttonRow = (isVertical ? index : 0) + contentRowOffset;
+                    Grid.Add(button, buttonColumn, buttonRow);
+                    if (button is OPButton { Presenter: { } presenter })
+                        Grid.Add(presenter, buttonColumn, buttonRow);
                 }
                 if (isVertical)
                 {

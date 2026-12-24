@@ -222,6 +222,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 _normalValues ??= new NormalButtonValues(this);
                 WidthRequest = Height;
+                if (_verticalContent || _presenter is not null)
+                {
+                    UpdateMenuGlyph();
+                    return;
+                }
                 if (_menuCaption is not null) ImageSource = null;
                 var hasGlyph = TryResolveGlyph(out var fontName, out var glyph);
                 if (hasGlyph)
@@ -235,6 +240,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 UpdateGlyphPadding(false);
                 _normalValues?.Restore(this);
+                if (_presenter is not null) Text = string.Empty;
                 _normalValues = null;
                 UpdateMenuGlyph();
             }
@@ -284,28 +290,70 @@ namespace IVSoftware.OnePage.Maui.Clickables
         private double? _autoFontSize;
 
         /// <summary>
-        /// Reapply the glyph after the stack supplies the caption, even for a retained button.
+        /// Apply the stack's presentation after it supplies the full caption.
         /// </summary>
-        internal void ApplyStackPresentation()
+        /// <remarks>
+        /// Captioned buttons release the default glyph style so button and link styles can apply.
+        /// Keep the button as the accessible input target and let its presenter draw both labels.
+        /// </remarks>
+        internal void ApplyStackPresentation(ButtonContentLayout.ImagePosition? glyphPosition, bool verticalContent)
         {
-            if (WidthTracksHeight)
+            // A horizontal stack still owns square sizing when its buttons include captions.
+            if (verticalContent && !_verticalContent && _normalValues is { } normal)
             {
-                OnWidthTracksHeight(EventArgs.Empty);
+                UpdateGlyphPadding(false);
+                FontFamily = normal.FontFamily;
             }
-            else
+            _verticalContent = verticalContent;
+            if (_presenter is not null && (WidthTracksHeight && !_verticalContent || glyphPosition is null))
             {
-                SetMenuCaption(Text);
+                ReleasePresenter();
             }
+            if (!IsCompactGlyph)
+            {
+                if (Style is null ||
+                    (Application.Current?.Resources is { } resources &&
+                     resources.TryGetValue(ClickableStyles.ButtonStyleKey, out var defaultStyle) &&
+                     ReferenceEquals(Style, defaultStyle)))
+                {
+                    // ClearValue alone leaves the dynamic glyph style in place.
+                    Style = null;
+                    _usesNormalStackStyle = true;
+                }
+                if (glyphPosition is { } position)
+                {
+                    PresentContent(Text, position);
+                }
+                return;
+            }
+
+            if (_usesNormalStackStyle)
+            {
+                if (Style is null)
+                {
+                    ClearValue(StyleProperty);
+                    SetDynamicResource(StyleProperty, ClickableStyles.ButtonStyleKey);
+                }
+                _usesNormalStackStyle = false;
+            }
+            OnWidthTracksHeight(EventArgs.Empty);
         }
+        internal Grid? Presenter => _presenter;
+        private bool _verticalContent;
+        internal bool IsCompactGlyph => WidthTracksHeight && !_verticalContent && _presenter is null;
+        private bool _usesNormalStackStyle;
 
         /// <summary>
-        /// Presents a stack caption beside its declared symbol using the retained native button.
+        /// Updates the stack presenter or the native image and text for standalone menu buttons.
         /// </summary>
         public void SetMenuCaption(string caption)
         {
             _menuCaption = caption;
-            Text = caption;
-            ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Left, 12);
+            if (_presenter is null)
+            {
+                Text = caption;
+                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Left, 12);
+            }
             UpdateMenuGlyph();
         }
 
@@ -313,9 +361,15 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void UpdateMenuGlyph()
         {
-            if (_menuCaption is null || WidthTracksHeight) return;
+            if (_menuCaption is null || IsCompactGlyph) return;
 
-            if (!TryResolveGlyph(out var fontName, out var glyph))
+            var resolved = TryResolveGlyph(out var fontName, out var glyph);
+            if (_presenter is { } presenter)
+            {
+                UpdatePresenter(presenter, fontName, resolved ? glyph : null);
+                return;
+            }
+            if (!resolved)
             {
                 ImageSource = null;
                 return;

@@ -57,7 +57,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 return;
             }
 
-            var isCompact = button is OPButton { WidthTracksHeight: true };
+            var isCompact = button is OPButton { IsCompactGlyph: true };
             var enabled = isCompact || (bool)button.GetValue(WindowsHoverEnabledProperty);
             var foregroundOnly = isCompact || (bool)button.GetValue(WindowsLinkFeedbackProperty);
             var hoverColor = native.ActualTheme == Microsoft.UI.Xaml.ElementTheme.Dark

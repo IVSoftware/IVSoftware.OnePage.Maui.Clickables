@@ -21,6 +21,7 @@
     <Color x:Key="OPVerticalLinkTextDark">#9AB6BF</Color>
     <x:Double x:Key="OPVerticalButtonBorderWidth">1</x:Double>
     <x:Double x:Key="OPVerticalButtonMinimumWidth">120</x:Double>
+    <x:Int32 x:Key="OPStackCaptionCornerRadius">5</x:Int32>
 
     <!-- Windows supplies pointer feedback through this shared appearance-only base. -->
     <Style x:Key="OPStackHoverStyle" TargetType="Button" />
@@ -98,6 +99,65 @@
     <Style Class="OPVerticalStackLink" TargetType="Button" ApplyToDerivedTypes="True"
            BaseResourceKey="OPVerticalLinkStyle" />
 
+    <Style
+        Class="OPStackCaption"
+        TargetType="Button"
+        ApplyToDerivedTypes="True"
+        BaseResourceKey="OPVerticalButtonStyle">
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinimumWidthRequest" Value="0" />
+        <Setter Property="MinimumHeightRequest" Value="40" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OPStackCaptionCornerRadius}" />
+        <Setter Property="FontSize" Value="11" />
+    </Style>
+    <Style
+        Class="OPStackCaptionLink"
+        TargetType="Button"
+        ApplyToDerivedTypes="True"
+        BaseResourceKey="OPVerticalLinkStyle">
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinimumWidthRequest" Value="0" />
+        <Setter Property="MinimumHeightRequest" Value="40" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OPStackCaptionCornerRadius}" />
+        <Setter Property="FontSize" Value="11" />
+    </Style>
+
+    <!-- The transparent presenter follows the button's managed foreground. -->
+    <Style
+        Class="OPCaptionLinkFeedback"
+        TargetType="Button"
+        ApplyToDerivedTypes="True">
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Focused" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.45" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter
+                                Property="TextColor"
+                                Value="{AppThemeBinding Light=#00818F, Dark=#71F4FF}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter
+                                Property="TextColor"
+                                Value="{AppThemeBinding Light=#00818F, Dark=#71F4FF}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
     <!-- The rule stays at the top edge, independently of the content inset. -->
     <Style Class="OPClickableStackTopRule" TargetType="BoxView">
         <Setter Property="HeightRequest" Value="{DynamicResource OPStackTopRuleThickness}" />
@@ -107,6 +167,15 @@
     </Style>
 
     <Style TargetType="local:OPClickableStack" ApplyToDerivedTypes="True">
+        <Setter Property="AutoRowHeight">
+            <Setter.Value>
+                <OnPlatform x:TypeArguments="x:Double"
+                            Default="0.06">
+                    <On Platform="WinUI, MacCatalyst"
+                        Value="0.055" />
+                </OnPlatform>
+            </Setter.Value>
+        </Setter>
         <Setter Property="MinimumHeightRequest" Value="48" />
         <Setter Property="HorizontalOptions" Value="Fill" />
         <Setter Property="BackgroundColor"

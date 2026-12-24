@@ -15,6 +15,16 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
                 ReadModifiers,
                 (title, message) => DisplayAlertAsync(title, message, "OK"),
                 text => SemanticScreenReader.Announce(text));
+            StyleDrawer.RegisterItemTemplate<IVSoftware.OnePage.Portable.Demo.Templates.MenuItemWithChildren>(
+                static () => new StyleMenuParent());
+            BindingContext.AttachStyles(StyleButton, StyleDrawer);
+            BindingContext.PropertyChanged += (_, args) =>
+            {
+                if (args.PropertyName == nameof(MainPageBindingContext.SelectedStyle))
+                    CounterBtn.ShowStyle(BindingContext.SelectedStyle, ButtonSurface);
+            };
+            PaddingSlider.ValueChanged += (_, args) =>
+                BindingContext.GlyphAutoPaddingCommand.Execute(args.NewValue);
         }
 
         new MainPageBindingContext BindingContext => (MainPageBindingContext)base.BindingContext;

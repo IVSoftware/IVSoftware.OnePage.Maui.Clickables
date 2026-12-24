@@ -13,28 +13,31 @@
         <bc:MainPageBindingContext />
     </ContentPage.BindingContext>
     <Grid
-        RowDefinitions="2*, *, *, *, Auto, Auto, Auto, Auto"
+        RowDefinitions="3*, Auto, 2*, Auto, Auto, Auto, Auto, Auto"
         RowSpacing="2">
         <Image Grid.Row="0"
-                HorizontalOptions="Fill"
-                VerticalOptions="Fill"
-                Source="onepage.png"
-                Aspect="AspectFit"
-                SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
+               HorizontalOptions="Fill"
+               VerticalOptions="End"
+               MaximumHeightRequest="184"
+               Source="onepage.png"
+               Aspect="AspectFit"
+               SemanticProperties.Description="OnePage logo: interlocking turquoise rings" />
 
-        <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="4">
+        <VerticalStackLayout Grid.Row="1"
+                             Margin="16,18,16,0"
+                             Spacing="4">
             <Label Text="ONEPAGE"
-                    FontFamily="OpenSansSemibold"
-                    FontSize="12"
-                    CharacterSpacing="3"
-                    HorizontalTextAlignment="Center"
-                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+                   FontFamily="OpenSansSemibold"
+                   FontSize="11"
+                   CharacterSpacing="3"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{AppThemeBinding Light=#296962, Dark=#90D9CB}" />
             <Label Text="Clickable Stack Demo"
-                    FontFamily="OpenSansSemibold"
-                    FontSize="18"
-                    HorizontalTextAlignment="Center"
-                    TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
-                    SemanticProperties.HeadingLevel="Level1" />
+                   FontFamily="OpenSansSemibold"
+                   FontSize="21"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}"
+                   SemanticProperties.HeadingLevel="Level1" />
         </VerticalStackLayout>
 
         <Label Grid.Row="2"
@@ -44,11 +47,12 @@
                 TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
 
         <Label Grid.Row="3"
-                AutomationId="ClickResponse"
-                Text="{Binding StatusLabelText}"
-                HorizontalTextAlignment="Center"
-                VerticalOptions="Center"
-                TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+               AutomationId="ClickResponse"
+               Margin="16,8,16,18"
+               Text="{Binding StatusLabelText}"
+               HorizontalTextAlignment="Center"
+               VerticalOptions="Center"
+               TextColor="{AppThemeBinding Light=#42616A, Dark=#B9D5D9}" />
 
         <op:OPClickableStack
             Grid.Row="4"
@@ -68,14 +72,13 @@
             AutoRowHeight="{x:Null}"
             VerticalOptions="End" />
 
-        <!-- On: seven percent of the page content viewport, clamped to a 48–72 DIP row. -->
+        <!-- Inherit the library's viewport-based row height. -->
         <op:OPClickableStack
             Grid.Row="6"
             x:Name="DemoStack"
             OnePageId="{Static bc:OPComponents.DemoStack}"
             StackConfig="{x:Type bc:DemoStackConfig}"
             AutomationId="DemoStack"
-            AutoRowHeight="0.06"
             VerticalOptions="End"
             ItemClickedCommand="{Binding DemoStackItemClickedCommand}" />
 
