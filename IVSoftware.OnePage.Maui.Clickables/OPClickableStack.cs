@@ -192,11 +192,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var rowCount = PortableContext.RowCount;
             var isVertical = Orientation == ClickableStackOrientation.Vertical;
             var config = PortableContext.StackConfig;
-            var isLink = config?.GetCustomAttribute<OnePageHButtonAppearanceAttribute>()
-                ?.Style == OnePageHButtonAppearance.Link;
+            var isLink = false;
             Button.ButtonContentLayout.ImagePosition? glyphPosition = null;
-#if DEBUG || USE_STAGED
-            // Beta.9 owns the original button and link presets. Only new declarations opt into glyphs.
             if (config?.GetCustomAttribute<OnePageHButtonAppearanceAttribute>()?.Style is { } appearance)
             {
                 isLink = appearance.HasFlag(OnePageHButtonAppearance.Link);
@@ -207,7 +204,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                         : Button.ButtonContentLayout.ImagePosition.Left;
                 }
             }
-#endif
             // Content direction is independent of the stack's row/column layout.
             var verticalContent = config?.GetCustomAttribute<OnePageVButtonAppearanceAttribute>();
             if (verticalContent is { Style: var style })

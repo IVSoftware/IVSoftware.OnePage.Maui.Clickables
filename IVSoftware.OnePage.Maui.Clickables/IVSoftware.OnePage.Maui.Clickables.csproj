@@ -40,7 +40,7 @@
 	<PropertyGroup>
 		<Title>IVSoftware.OnePage.Maui.Clickables</Title>
 		<PackageId>IVSoftware.OnePage.Maui.Clickables</PackageId>
-		<Description>.NET MAUI class library for OnePage clickable controls. Initial beta package scaffold.</Description>
+		<Description>Bring OnePage buttons, clickable stacks and menu drawers to .NET MAUI with enum configuration, shared commands and native styling.</Description>
 		<PackageTags>onepage;maui;cross-platform;android;ios;maccatalyst;windows;clickables;prisma</PackageTags>
 		<RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Maui.Clickables.git</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
@@ -61,7 +61,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>Initial 1.0.0-beta.0 package scaffold for OnePage clickable controls on .NET MAUI. No stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>First beta. Use OPButton, OPClickableStack and OPMenuDrawer in .NET MAUI. Configure buttons from enums, bind commands to your view model and position glyphs around their captions.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
@@ -87,11 +87,6 @@
 		<PackageReference
 			Include="Newtonsoft.Json"
 			Version="13.0.4" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<ProjectReference
-			Include="../../IVSoftware.OnePage.Portable.Clickables/IVSoftware.OnePage.Portable.Clickables/IVSoftware.OnePage.Portable.Clickables.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -131,6 +126,8 @@
 	<ItemGroup
 		Condition="'$(Configuration)' == 'Debug'">
 		<ProjectReference
+			Include="../../IVSoftware.OnePage.Portable.Clickables/IVSoftware.OnePage.Portable.Clickables/IVSoftware.OnePage.Portable.Clickables.csproj" />
+		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable\IVSoftware.OnePage.Maui.Mappable.csproj" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
@@ -155,6 +152,9 @@
 
 	<ItemGroup
 		Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Clickables"
+			Version="1.0.0-beta.0" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
 			Version="1.0.0-beta.1" />
@@ -183,6 +183,9 @@
 
 	<ItemGroup
 		Condition="'$(Configuration)' == 'DebugNuGet'">
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Clickables"
+			Version="1.0.0-beta.0" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Maui.Mappable"
 			Version="1.0.0-beta.1" />
