@@ -22,4 +22,17 @@ Advance the vertical selector through Blank1x, Blank2x, Blank3x and ApplyCancel.
 
 All four packaged assemblies passed strong-name verification. The separate Release stack build launched. Pointer activity stopped both guarded attempts before the first test click. Release gesture behavior remains unverified.
 
-After Maui.Clickables clears NuGet.org, switch the demos to that package in DebugNuGet, verify both Clickables packages in the resolved graphs and repeat both walkthroughs. Keep Android, iOS and WinForms results separate. WinForms has no agreed acceptance criteria or confirmed working capstones as of this review.
+## Published package replay — December 24, 2026
+
+**OPButton and OPClickableStack both passed** the same DebugNuGet walkthroughs on MAUI Windows x64 at 150% scaling. The captures linked above are from the earlier mixed run.
+
+Both demos resolved Portable.Clickables and Maui.Clickables 1.0.0-beta.0 as packages from NuGet.org. The restore graphs and runtime manifests contained no Clickables project references. The SHA-256 hashes of both output DLLs matched their installed package files in each demo.
+
+| Assembly | SHA-256 |
+| --- | --- |
+| Portable.Clickables | 517806418A94195696F0E001D464291D7AF43EDAE49CA398FCD3B0D1125DD7B6 |
+| Maui.Clickables | 0D8EA28DD3E8747BDE0D373A694F690ADB89C1126FF23A19928889BF8C02ECFC |
+
+Excluding window chrome, 16 of 16 button captures and 45 of 47 stack captures matched the earlier run pixel for pixel. The two remaining frames showed nine changed pixels each along the Edit border when pressing and releasing the horizontal selector after holding More. The preset, status, event counts and round-trip behavior matched.
+
+This replay exercised the published Release libraries inside DebugNuGet demos. Android, iOS and WinForms remain separate and untested here.
