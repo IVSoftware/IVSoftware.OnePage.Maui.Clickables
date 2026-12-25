@@ -117,7 +117,6 @@
 
 	<ItemGroup>
 		<ProjectReference
-			Condition="'$(Configuration)' != 'DebugNuGet'"
 			Include="..\IVSoftware.OnePage.Maui.Clickables\IVSoftware.OnePage.Maui.Clickables.csproj" />
 		<ProjectReference
 			Include="..\..\IVSoftware.OnePage.Maui.Views\IVSoftware.OnePage.Maui.Views\IVSoftware.OnePage.Maui.Views.csproj" />
@@ -193,9 +192,6 @@
 
 	<ItemGroup
 		Condition="'$(Configuration)' == 'DebugNuGet'">
-		<PackageReference
-			Include="IVSoftware.OnePage.Maui.Clickables"
-			Version="1.0.0-beta.0" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Clickables"
 			Version="1.0.0-beta.0" />

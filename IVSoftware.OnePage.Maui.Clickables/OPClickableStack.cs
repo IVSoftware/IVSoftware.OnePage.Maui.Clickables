@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Text;
 using IVSoftware.Portable.Disposable;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
+using System.Globalization;
 
 namespace IVSoftware.OnePage.Maui.Clickables
 {
@@ -182,6 +183,20 @@ namespace IVSoftware.OnePage.Maui.Clickables
             return base.MeasureOverride(widthConstraint, heightConstraint);
         }
 
+        /// <summary>
+        /// Share horizontal space among visible commands while keeping each presenter in its button's cell.
+        /// </summary>
+        private sealed class CommandColumnWidth : IValueConverter
+        {
+            internal static readonly CommandColumnWidth Instance = new();
+
+            public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+                value is true ? GridLength.Star : new GridLength(0);
+
+            public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+                Binding.DoNothing;
+        }
+
         private void ConfigurePlatform(AuthorityEpochProvider<Provenance> auth)
         {
             ReleaseAutoButtonSizing();
@@ -257,6 +272,12 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 {
                     var peer = buttons[index];
                     var button = peer.PlatformContext as Button ?? new OPButton(peer);
+                    if (!isVertical)
+                    {
+                        Grid.ColumnDefinitions[index].SetBinding(ColumnDefinition.WidthProperty,
+                            Binding.Create(static (Button command) => command.IsVisible,
+                                mode: BindingMode.OneWay, converter: CommandColumnWidth.Instance, source: button));
+                    }
                     if (PortableContext.EffectiveButtonHeight is double height)
                     {
                         if (!isVertical && button is not OPButton)
