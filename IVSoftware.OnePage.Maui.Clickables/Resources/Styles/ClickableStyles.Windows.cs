@@ -48,7 +48,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         /// <summary>
-        /// Keeps compact glyphs and text links transparent while WinUI highlights their foreground.
+        /// Preserves supplied backgrounds while WinUI highlights compact glyph and link foregrounds.
         /// </summary>
         private static void ApplyWindowsHover(IButtonHandler handler, IButton view)
         {
@@ -60,12 +60,20 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var isCompact = button is OPButton { IsCompactGlyph: true };
             var enabled = isCompact || (bool)button.GetValue(WindowsHoverEnabledProperty);
             var foregroundOnly = isCompact || (bool)button.GetValue(WindowsLinkFeedbackProperty);
+            // Transparent remains the default; consumer colors own every background state.
+            var background = button.BackgroundColor ?? Colors.Transparent;
+            var backgroundColor = Windows.UI.Color.FromArgb(
+                (byte)Math.Round(background.Alpha * 255),
+                (byte)Math.Round(background.Red * 255),
+                (byte)Math.Round(background.Green * 255),
+                (byte)Math.Round(background.Blue * 255));
             var hoverColor = native.ActualTheme == Microsoft.UI.Xaml.ElementTheme.Dark
                 ? Windows.UI.Color.FromArgb(0xFF, 0x71, 0xF4, 0xFF)
                 : Windows.UI.Color.FromArgb(0xFF, 0x00, 0x81, 0x8F);
             if (WindowsHoverResources.TryGetValue(native, out var previous) &&
                 (!enabled || previous.ForegroundOnly != foregroundOnly ||
-                 (foregroundOnly && !previous.Foreground.Color.Equals(hoverColor))))
+                 (foregroundOnly && (!previous.Foreground.Color.Equals(hoverColor) ||
+                     !previous.BackgroundColor.Equals(backgroundColor)))))
             {
                 previous.Detach(native);
                 native.Resources.MergedDictionaries.Remove(previous.Resources);
@@ -79,7 +87,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 return;
             }
 
-            var feedback = WindowsHoverResources.GetValue(native, _ => new WindowsFeedback(native, foregroundOnly, hoverColor));
+            var feedback = WindowsHoverResources.GetValue(native,
+                _ => new WindowsFeedback(native, foregroundOnly, hoverColor, backgroundColor));
             var changed = false;
             // Enumerate local entries; ContainsKey also resolves merged/theme resources.
             foreach (var entry in native.Resources.ToArray())
@@ -114,20 +123,22 @@ namespace IVSoftware.OnePage.Maui.Clickables
         /// </summary>
         private sealed class WindowsFeedback
         {
-            internal WindowsFeedback(NativeButton native, bool foregroundOnly, Windows.UI.Color hoverColor)
+            internal WindowsFeedback(NativeButton native, bool foregroundOnly, Windows.UI.Color hoverColor,
+                Windows.UI.Color backgroundColor)
             {
                 ForegroundOnly = foregroundOnly;
+                BackgroundColor = backgroundColor;
                 // Initialize before publishing the brush to WinUI's resource consumers.
                 Foreground = new NativeBrush(hoverColor);
                 // Populate a fresh dictionary through its indexer: Add rejects resolved theme keys.
                 if (foregroundOnly)
                 {
-                    var transparent = new NativeBrush(Windows.UI.Color.FromArgb(0, 0, 0, 0));
+                    var background = new NativeBrush(backgroundColor);
                     Keys = new object[] { "ButtonBackground", WindowsHoverBrushKey, "ButtonBackgroundPressed",
                         "ButtonBackgroundDisabled", "ButtonForegroundPointerOver", "ButtonForegroundPressed" };
                     foreach (var key in Keys.Take(4))
                     {
-                        Resources[key] = transparent;
+                        Resources[key] = background;
                     }
                     Resources[Keys[4]] = Foreground;
                     Resources[Keys[5]] = Foreground;
@@ -143,6 +154,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             }
 
             internal bool ForegroundOnly { get; }
+            internal Windows.UI.Color BackgroundColor { get; }
             internal NativeResources Resources { get; } = new();
             internal NativeBrush Foreground { get; }
             internal object[] Keys { get; }
