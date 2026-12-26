@@ -12,6 +12,23 @@ This is a walkthrough and evidence record. It does not install a test runner.
 | IVSoftware.OnePage.Maui.NavSearchBar.Demo | Discovery pending |
 | IVSoftware.OnePage.Maui.Deck.Demo | Discovery pending |
 
+## Current capstone scope — December 24, 2026
+
+Use [the beta.0 acceptance record](verification/beta0-acceptance/README.md)
+for the current MAUI on Windows results. Track Android, iOS and WinForms
+separately. The developer confirmed that WinForms has no agreed acceptance
+criteria or confirmed working capstones as of this date. No WinForms app
+or mobile gesture is required to reproduce this Windows walkthrough.
+
+The current OPButton [approved startup](verification/beta0-acceptance/opbutton-start.png)
+has a style menu, no Home heading, the hint “Click to count · Long press for
+square” and a 300 × 72 pixel counter at 150%. It supersedes only the old
+startup appearance below. Keep the gesture, status and preservation checks.
+The current horizontal cycle includes the six Editor presets before Empty.
+After holding More, the lower selector starts again at 1 for EditorText and
+reaches 7 at Empty. Use this order in place of the old immediate wrap below.
+The original snapshots and historical observations remain for comparison.
+
 ## How to derive acceptance criteria
 
 For a quick source briefing, start at `OnDescendantClickableEvent` in the
@@ -288,7 +305,7 @@ that launch. Expect `EditorLinksBottom` and a fifteenth passing check,
 `bottomRow`. Verify visually that Add, Edit, Delete and More share a
 baseline even though the ellipsis is shorter than the other glyphs.
 
-Set `ONEPAGE_VERIFY_GOR=1` alongside the report path to display the staged
+Set `ONEPAGE_VERIFY_GOR=1` alongside the report path to display the published
 ApplyCancelGOR preset. The additional `rightAligned` check compares the
 two rendered glyph centers in the right column of the 3×3 presenters.
 

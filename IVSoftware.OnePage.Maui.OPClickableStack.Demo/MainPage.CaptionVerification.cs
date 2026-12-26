@@ -5,7 +5,6 @@ using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.Portable;
 using Icon = IVSoftware.OnePage.Portable.Interface.Mappable.Enums.StdOnePageIcons;
-using DemoRight = IVSoftware.OnePage.Portable.Interface.Clickables.Staged.ApplyCancelGOR;
 using Position = Microsoft.Maui.Controls.Button.ButtonContentLayout.ImagePosition;
 
 namespace IVSoftware.OnePage.Maui.OPClickableStack.Demo;
@@ -123,7 +122,7 @@ public partial class MainPage
         if (verifyRight)
         {
             var modal = DemoStack.PortableContext.Buttons.Single(b => Equals(b.OnePageId, DemoStackConfig.ModalStack));
-            for (var i = 0; i < 12 && ModalStack.PortableContext.StackConfig != typeof(DemoRight); i++)
+            for (var i = 0; i < 12 && ModalStack.PortableContext.StackConfig != typeof(ApplyCancelGOR); i++)
             {
                 modal.PerformClickableEvent(modal, new ClickableEventArgs(modal, ClickableEventType.Pressed));
                 modal.PerformClickableEvent(modal, new ClickableEventArgs(modal, ClickableEventType.Released));
@@ -141,7 +140,7 @@ public partial class MainPage
             if (verifyRight)
             {
                 var centers = rightGlyphs.Select(label => ((Grid)label.Parent).X + label.X + label.Width / 2).ToArray();
-                checks["rightAligned"] = ModalStack.PortableContext.StackConfig == typeof(DemoRight) &&
+                checks["rightAligned"] = ModalStack.PortableContext.StackConfig == typeof(ApplyCancelGOR) &&
                     centers.Length == 2 && rightGlyphs.All(label => label.Width > 0) &&
                     Math.Abs(centers[0] - centers[1]) < 0.5;
             }
