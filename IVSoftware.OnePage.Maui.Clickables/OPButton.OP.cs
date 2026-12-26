@@ -177,6 +177,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(Height) or nameof(GlyphAutoPadding) when _portableContext?.WidthTracksHeight == true:
                         OnWidthTracksHeight(EventArgs.Empty);
                         break;
+                    case nameof(Width) or nameof(Height):
+                        _wdtGlyphFit?.StartOrRestart();
+                        break;
                     case nameof(OnePageId):
                     case nameof(WidthTracksHeight):
                         OnWidthTracksHeight(EventArgs.Empty);

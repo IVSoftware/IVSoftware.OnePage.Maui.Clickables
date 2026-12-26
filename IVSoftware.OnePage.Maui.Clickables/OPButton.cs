@@ -224,6 +224,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 WidthRequest = Height;
                 if (_verticalContent || _presenter is not null)
                 {
+                    _wdtGlyphFit?.StartOrRestart();
                     UpdateMenuGlyph();
                     return;
                 }
@@ -234,11 +235,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     FontFamily = fontName ?? _normalValues.FontFamily;
                     Text = glyph;
                 }
-                UpdateGlyphPadding(hasGlyph);
+                if (hasGlyph && GlyphAutoPadding is not null)
+                    WDTGlyphFit.StartOrRestart();
+                else
+                    _wdtGlyphFit?.StartOrRestart();
             }
             else
             {
-                UpdateGlyphPadding(false);
+                _wdtGlyphFit?.StartOrRestart();
                 _normalValues?.Restore(this);
                 if (_presenter is not null) Text = string.Empty;
                 _normalValues = null;
@@ -247,45 +251,74 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         /// <summary>
-        /// Reserve a symmetric inset for square glyphs unless the caller supplies padding.
+        /// Wait for the last size change before computing the inset and measuring the glyph.
         /// </summary>
-        private void UpdateGlyphPadding(bool hasGlyph)
+        [OnePageSkill("Encapsulate WatchdogTimer settlement",
+            "Create one WDT per owner in an explicit factory getter. Place its nullable backing field immediately below the property.",
+            "Keep completion in the getter's LFX region as a local function. Dispatch UI work to the owning thread and recheck the current state.",
+            "Restart the WDT on each relevant change, including animation frames that change width or height.",
+            "Let the settled callback alone apply or clear automatic glyph padding, then fit the glyph to the current content area.")]
+        private WatchdogTimer WDTGlyphFit
         {
-            if (_autoPadding is { } previous && !Padding.Equals(previous))
-                _autoPadding = null;
-
-            if (!hasGlyph || GlyphAutoPadding is not double fraction || !double.IsFinite(Height) || Height <= 0)
+            get
             {
-                if (_autoPadding is not null)
+                if (_wdtGlyphFit is null)
                 {
-                    _autoPadding = null;
-                    ClearValue(PaddingProperty);
+                    var dispatcher = Dispatcher;
+                    _wdtGlyphFit = new WatchdogTimer(defaultCompleteAction: () => dispatcher.Dispatch(localUpdateGlyphPadding))
+                    {
+                        Interval = TimeSpan.FromMilliseconds(75)
+                    };
                 }
-                if (_autoFontSize is double fitted)
-                {
-                    _autoFontSize = null;
-                    if (FontSize.Equals(fitted))
-                        ClearValue(FontSizeProperty);
-                }
-                return;
-            }
+                return _wdtGlyphFit;
 
-            if (_autoPadding is not null || Padding.Equals(Thickness.Zero))
-            {
-                var inset = new Thickness(Height * (1.0 - fraction) / 2.0);
-                if (!Padding.Equals(inset))
+                #region L o c a l F x
+                void localUpdateGlyphPadding()
                 {
-                    _autoPadding = inset;
-                    Padding = inset;
-                }
-            }
+                    // A size change can restart the timer while UI dispatch is pending.
+                    if (WDTGlyphFit.Running || Handler is null)
+                        return;
 
-            var before = FontSize;
-            if (this.TryAutoSizeFont() && !FontSize.Equals(before))
-            {
-                _autoFontSize = FontSize;
+                    if (_autoPadding is { } previous && !Padding.Equals(previous))
+                        _autoPadding = null;
+
+                    if (!IsCompactGlyph || GlyphAutoPadding is not double fraction ||
+                        !double.IsFinite(Height) || Height <= 0 || !TryResolveGlyph(out _, out _))
+                    {
+                        if (_autoPadding is not null)
+                        {
+                            _autoPadding = null;
+                            ClearValue(PaddingProperty);
+                        }
+                        if (_autoFontSize is double fitted)
+                        {
+                            _autoFontSize = null;
+                            if (FontSize.Equals(fitted))
+                                ClearValue(FontSizeProperty);
+                        }
+                        return;
+                    }
+
+                    if (_autoPadding is not null || Padding.Equals(Thickness.Zero))
+                    {
+                        var inset = new Thickness(Height * (1.0 - fraction) / 2.0);
+                        if (!Padding.Equals(inset))
+                        {
+                            _autoPadding = inset;
+                            Padding = inset;
+                        }
+                    }
+
+                    var before = FontSize;
+                    if (this.TryAutoSizeFont() && !FontSize.Equals(before))
+                    {
+                        _autoFontSize = FontSize;
+                    }
+                }
+                #endregion
             }
         }
+        private WatchdogTimer? _wdtGlyphFit = null;
         private Thickness? _autoPadding;
         private double? _autoFontSize;
 
@@ -301,7 +334,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             // A horizontal stack still owns square sizing when its buttons include captions.
             if (verticalContent && !_verticalContent && _normalValues is { } normal)
             {
-                UpdateGlyphPadding(false);
+                _wdtGlyphFit?.StartOrRestart();
                 FontFamily = normal.FontFamily;
             }
             _verticalContent = verticalContent;
