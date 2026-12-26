@@ -83,3 +83,21 @@ Call `EditorDrawer.Present<EditorMenu>()` from the page’s **More** handler. Th
 ## Customize the controls
 
 The library installs its default styles automatically. Override named resources in your app or on an individual stack. See the [style and sizing reference](https://github.com/IVSoftware/IVSoftware.OnePage.Maui.Clickables/blob/master/STYLING.md) for colors, borders, links and row sizing.
+
+### Portable-first drawer item presentations
+
+Declare `[OnePageType<TContract>]` on the portable menu member. The portable
+contract is an interface; it references no MAUI types. A public native
+`MenuDrawerItemView` implements that contract and provides a public parameterless
+constructor. The drawer infers the unique implementation from Common.TypeCache's
+loaded-type inventory. No template registration or native type attribute is
+required in MainPage. Load the presentation assembly before presenting its menu,
+and preserve reflection-discovered presentation types/constructors when trimming.
+
+Each drawer retains one presentation per enum-valued item identity and contract.
+The source-owned button remains the input/navigation owner and the application
+BindingContext remains independent. Missing, ambiguous or nonconstructible
+implementations use the retained button with a diagnostic once per contract.
+Unannotated items retain ordinary button presentation. Separate app demo
+assemblies can supply different implementations; loading competing implementations
+for one contract is ambiguous and does not select an arbitrary winner.

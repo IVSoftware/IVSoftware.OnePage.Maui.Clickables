@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Demo.Templates;
 using IVSoftware.OnePage.Maui.Clickables;
 
 namespace IVSoftware.OnePage.Maui.OPButton.Demo;
@@ -5,7 +6,8 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo;
 /// <summary>
 /// Keep the drawer button as the sole input target beneath the submenu cue.
 /// </summary>
-internal sealed class StyleMenuParent : MenuDrawerItemView
+[Microsoft.Maui.Controls.Internals.Preserve(AllMembers = true)]
+public sealed class StyleMenuParent : MenuDrawerItemView, IMenuItemWithChildren
 {
     protected override void OnItemContextChanged(MenuDrawerItemContext context)
     {

@@ -15,8 +15,6 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
                 ReadModifiers,
                 (title, message) => DisplayAlertAsync(title, message, "OK"),
                 text => SemanticScreenReader.Announce(text));
-            StyleDrawer.RegisterItemTemplate<IVSoftware.OnePage.Portable.Demo.Templates.MenuItemWithChildren>(
-                static () => new StyleMenuParent());
             BindingContext.AttachStyles(StyleButton, StyleDrawer);
             BindingContext.PropertyChanged += (_, args) =>
             {
