@@ -268,6 +268,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(Buttons):
                         RenderDrawerButtons();
                         break;
+                    case nameof(OPMenuDrawerImpl.HighlightedItem):
+                        RefreshMenuHighlight();
+                        break;
                     case nameof(Edge):
                     case nameof(Width):
                     case nameof(Height):
