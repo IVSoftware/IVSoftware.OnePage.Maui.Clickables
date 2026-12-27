@@ -1,4 +1,5 @@
 using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Views;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable;
@@ -66,6 +67,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         private readonly Border _border;
         private readonly bool _hasChildren;
         private bool? _highlighted;
+        internal OnepageMenuItemStyle? MenuItemStyle { get; set; }
 
         public MenuItemCard()
         {
@@ -154,7 +156,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
             _header.HorizontalOptions = right ? LayoutOptions.End : left ? LayoutOptions.Start : LayoutOptions.Center;
             _glyph.HorizontalOptions = right ? LayoutOptions.End : LayoutOptions.Start;
             _chevron.HorizontalOptions = right ? LayoutOptions.Start : LayoutOptions.End;
-            _chevron.Text = right ? "<" : left ? ">" : context.Edge == MenuDrawerEdge.Top ? "⌄" : "⌃";
+            _chevron.IsVisible = _hasChildren || MenuItemStyle.HasValue;
+            _chevron.Text = MenuItemStyle == OnepageMenuItemStyle.Ellipsis ? "…"
+                : right ? "<" : left ? ">" : context.Edge == MenuDrawerEdge.Top ? "⌄" : "⌃";
             Grid.SetColumn(_glyph, right ? 2 : 0);
             Grid.SetColumn(_title, 1);
             Grid.SetColumn(_chevron, right ? 0 : 2);
@@ -230,7 +234,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             _glyph.IsVisible = _glyphImage is not null;
             _glyph.WidthRequest = _glyph.HeightRequest = glyphSize;
             var glyphSlot = glyphSize > 0 ? glyphSize + (_button?.ContentLayout.Spacing ?? 12) : 0;
-            var chevronSlot = _hasChildren ? ChevronWidth + ChevronSpacing : 0;
+            var chevronSlot = _chevron.IsVisible ? ChevronWidth + ChevronSpacing : 0;
             var right = context.Edge == MenuDrawerEdge.Right;
             _header.ColumnDefinitions[0].Width = new GridLength(right ? chevronSlot : glyphSlot);
             _header.ColumnDefinitions[1].Width = new GridLength(captionWidth);

@@ -14,8 +14,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private View GetDrawerItemView(OPButtonImpl item, Button button)
         {
-            var marker = item.OnePageId.GetOnePageAttribute<OnePageTypeAttribute>()?.Type;
-            var useCard = item.OnePageId.GetType().GetOnePageAttribute<OnePageMenuHighlightAttribute>() != null
+            var declaration = item.OnePageId.GetOnePageAttribute<OnePageTypeAttribute>();
+            var marker = declaration?.Type;
+            var useCard = declaration?.MenuItemStyle != null
+                || item.OnePageId.GetType().GetOnePageAttribute<OnePageMenuHighlightAttribute>() != null
                 || item.OnePageId.GetOnePageAttribute<OnePageMenuHighlightAttribute>() != null;
             if (marker is null && !useCard) return button;
             marker ??= typeof(MenuItemCard);
@@ -51,10 +53,13 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 _itemTemplateViews[item.OnePageId] = retained;
             }
 
+            if (retained.View is MenuItemCard card)
+            {
+                card.MenuItemStyle = declaration?.MenuItemStyle;
+                card.SetHighlighted(Equals(item.OnePageId, PortableContext.HighlightedItem));
+            }
             retained.View.ApplyItemContext(new MenuDrawerItemContext(item, button,
                 OPMenuDrawerImpl.GetItemText(item.OnePageId), Edge));
-            if (retained.View is MenuItemCard card)
-                card.SetHighlighted(Equals(item.OnePageId, PortableContext.HighlightedItem));
             return retained.View;
         }
 
