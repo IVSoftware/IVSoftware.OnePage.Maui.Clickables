@@ -150,7 +150,7 @@
 			Version="1.1.2" />
 		<PackageReference
 			Include="IVSoftware.Portable.Disposable.AuthorityEpochProvider"
-			Version="1.0.3" />
+			Version="1.1.0" />
 		<PackageReference
 			Include="IVSoftware.Portable.WatchdogTimer"
 			Version="2.0.0-rc" />
