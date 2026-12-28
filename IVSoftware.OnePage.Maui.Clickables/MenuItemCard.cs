@@ -67,7 +67,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         private readonly Border _border;
         private readonly bool _hasChildren;
         private bool? _highlighted;
-        internal OnepageMenuItemStyle? MenuItemStyle { get; set; }
+        internal OnePageMenuItemStyle? MenuItemStyle { get; set; }
 
         public MenuItemCard()
         {
@@ -157,7 +157,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             _glyph.HorizontalOptions = right ? LayoutOptions.End : LayoutOptions.Start;
             _chevron.HorizontalOptions = right ? LayoutOptions.Start : LayoutOptions.End;
             _chevron.IsVisible = _hasChildren || MenuItemStyle.HasValue;
-            _chevron.Text = MenuItemStyle == OnepageMenuItemStyle.Ellipsis ? "…"
+            _chevron.Text = MenuItemStyle == OnePageMenuItemStyle.Ellipsis ? "…"
                 : right ? "<" : left ? ">" : context.Edge == MenuDrawerEdge.Top ? "⌄" : "⌃";
             Grid.SetColumn(_glyph, right ? 2 : 0);
             Grid.SetColumn(_title, 1);
