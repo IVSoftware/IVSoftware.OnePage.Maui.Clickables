@@ -158,7 +158,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 var e = new ClickableEventArgs(sender, nativeArgs, ClickableEventType.Pressed);
                 PerformClickableEvent(this, e);
-                if (!e.Handled)
+                if (e.CanExecuteDefault)
                 {
                     ExecutePressedCommand(sender, e);
                 }
@@ -168,7 +168,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Clicked);
                 PerformClickableEvent(this, e);
-                if (!e.Handled)
+                if (e.CanExecuteDefault)
                 {
                     ExecuteClickedCommand(sender, e);
                 }
@@ -178,17 +178,12 @@ namespace IVSoftware.OnePage.Maui.Clickables
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Released);
                 PerformClickableEvent(this, e);
-                if (!e.Handled)
+                if (e.CanExecuteDefault)
                 {
                     ExecuteReleasedCommand(sender, e);
                 }
             };
 
-            // The portable peer has already routed the long press.
-            this.LongPressed += (sender, e) =>
-            {
-                ExecuteLongPressedCommand(this, e);
-            };
         }
 
         private void ExecutePressedCommand(object? sender, EventArgs e) => ExecuteCommand(PressedCommand);
@@ -201,7 +196,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         /// Special handling for MAUI built-in bindable Command. 
         /// </summary>
         /// <remarks>
-        /// Ensured that walking the IOnePageClickableSink objects gives them first right of refusal on click.
+        /// Local handlers and eligible sinks receive the click before the native command.
         /// </remarks>
         private void ExecuteClickedCommand(object? sender, ClickableEventArgs e)
         {
@@ -464,6 +459,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
             ((IOnePageClickable)PortableContext).PerformClickableEvent(sender, e);
+            if (e.EventType == ClickableEventType.LongPressed && e.CanExecuteDefault)
+                ExecuteLongPressedCommand(this, e);
         }
 
         private sealed class NormalButtonValues
