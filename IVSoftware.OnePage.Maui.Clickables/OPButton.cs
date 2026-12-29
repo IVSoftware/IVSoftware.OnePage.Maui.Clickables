@@ -3,7 +3,6 @@ using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Maui.Mappable;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
-using System.Reflection;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
@@ -52,6 +51,28 @@ namespace IVSoftware.OnePage.Maui.Clickables
         }
 
         public bool IsLongPress => PortableContext.IsLongPress;
+
+        protected override bool IsEnabledCore =>
+            base.IsEnabledCore && PortableContext is not OPButtonImpl { IsRadioBusy: true };
+
+        public static readonly BindableProperty BehaviorProperty = BindableProperty.Create(
+            nameof(Behavior), typeof(OnePageButtonBehavior), typeof(OPButton), OnePageButtonBehavior.Momentary);
+        public OnePageButtonBehavior Behavior { get => PortableContext.Behavior; set => PortableContext.Behavior = value; }
+
+        public static readonly BindableProperty IsCheckedProperty = BindableProperty.Create(
+            nameof(IsChecked), typeof(bool?), typeof(OPButton), defaultBindingMode: BindingMode.TwoWay);
+        public bool? IsChecked { get => PortableContext.IsChecked; set => PortableContext.IsChecked = value; }
+
+        public static readonly BindableProperty GlyphTrueProperty =
+            BindableProperty.Create(nameof(GlyphTrue), typeof(Enum), typeof(OPButton));
+        public static readonly BindableProperty GlyphFalseProperty =
+            BindableProperty.Create(nameof(GlyphFalse), typeof(Enum), typeof(OPButton));
+        public static readonly BindableProperty GlyphIndeterminateProperty =
+            BindableProperty.Create(nameof(GlyphIndeterminate), typeof(Enum), typeof(OPButton));
+        public Enum? GlyphTrue { get => PortableContext.GlyphTrue; set => PortableContext.GlyphTrue = value; }
+        public Enum? GlyphFalse { get => PortableContext.GlyphFalse; set => PortableContext.GlyphFalse = value; }
+        public Enum? GlyphIndeterminate { get => PortableContext.GlyphIndeterminate; set => PortableContext.GlyphIndeterminate = value; }
+        public Enum? EffectiveGlyph => PortableContext.EffectiveGlyph;
 
         public static readonly BindableProperty GlyphProperty =
         BindableProperty.Create(
@@ -420,29 +441,16 @@ namespace IVSoftware.OnePage.Maui.Clickables
         {
             fontName = null;
             glyph = null;
-            if (Glyph is { } explicitGlyph)
+            var effective = EffectiveGlyph;
+            if (effective is GlyphLiteral literal)
+            {
+                glyph = ((char)literal).ToString();
+                return true;
+            }
+            if (effective is { } explicitGlyph)
             {
                 fontName = explicitGlyph.ToCssFontName();
                 glyph = explicitGlyph.ToGlyph();
-            }
-            else if (OnePageId is { } identity)
-            {
-                var type = identity.GetType();
-                var declaration = type.GetField(identity.ToString())
-                    ?.GetCustomAttribute<OnePageGlyphAttribute>();
-                if (declaration is OnePageGlyphAttribute<GlyphLiteral> literal)
-                {
-                    glyph = literal.Symbol.ToString();
-                    return true;
-                }
-                if (declaration is not null)
-                {
-                    fontName = declaration.FontFamily;
-                    var glyphType = declaration.GlyphType;
-                    _ = GlyphProvider.AppDomainAssemblyCache;
-                    var provider = GlyphProvider.Providers[glyphType];
-                    glyph = provider?[glyphType.Assembly, declaration.GlyphName];
-                }
             }
             return !string.IsNullOrEmpty(fontName) && !string.IsNullOrEmpty(glyph);
         }

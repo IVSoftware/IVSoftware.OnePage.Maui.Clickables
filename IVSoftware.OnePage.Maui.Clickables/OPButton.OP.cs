@@ -184,8 +184,11 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(WidthTracksHeight):
                         OnWidthTracksHeight(EventArgs.Empty);
                         break;
-                    case nameof(Glyph):
+                    case nameof(EffectiveGlyph):
                         OnGlyphChanged(EventArgs.Empty);
+                        break;
+                    case nameof(OPButtonImpl.IsRadioBusy):
+                        RefreshIsEnabledProperty();
                         break;
                     case nameof(Command):
                         OnCommandChanged(EventArgs.Empty);

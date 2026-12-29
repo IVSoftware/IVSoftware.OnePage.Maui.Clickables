@@ -145,6 +145,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 {
                     PortableContext.Configure(type);
                 }
+                // Only explicit configuration decides whether the stack has content.
+                // Re-measuring a retained stack must preserve its owner's visibility.
+                IsVisible = PortableContext.RowCount > 0;
                 ConfigurePlatform(auth);
                 if (auth.Authority == Provenance.Platform &&
                     auth.TryGetValue(nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), out var callback) &&
@@ -327,7 +330,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     if (button is OPButton && isLink && glyphPosition is not null)
                         styleClasses.Add("OPCaptionLinkFeedback");
                     button.StyleClass = styleClasses;
-                    SemanticProperties.SetDescription(button, peer.OnePageId.ToString());
+                    SemanticProperties.SetDescription(button, peer.OnePageId.ToText());
 
                     button.Text = peer.OnePageId.ToString();
                     if (button is OPButton opButton)
@@ -355,7 +358,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 ClearValue(HeightRequestProperty);
                 _hasRowHeightRequest = false;
             }
-            IsVisible = PortableContext.RowCount > 0;
             if (auth.Authority is Provenance.Platform)
             {
                 if (auth.TryGetValue(nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), out var inpc))

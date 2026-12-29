@@ -55,20 +55,6 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
             Status = nameof(Released);
         }
 
-        public bool? IsChecked
-        {
-            get => _isChecked;
-            set
-            {
-                if (!Equals(_isChecked, value))
-                {
-                    _isChecked = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        bool? _isChecked = null;
-
         public string Text
         {
             get => PlatformContext?.Text ?? string.Empty;

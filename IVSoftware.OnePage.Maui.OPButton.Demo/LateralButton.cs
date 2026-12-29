@@ -98,36 +98,7 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
 
         private LateralButtonImpl ButtonImpl => (LateralButtonImpl)PortableContext;
 
-#if true
-        // Rely on the native OPC to update portable. Reacting here will be too late.
-        public static readonly BindableProperty IsCheckedProperty =
-            BindableProperty.Create(
-                nameof(IsChecked),
-                typeof(bool?),
-                typeof(LateralButton),
-                defaultValue: null,
-                defaultBindingMode: BindingMode.TwoWay);
-#else
-        // Rely on the native OPC to update portable. Reacting here will be too late.
-        public static readonly BindableProperty IsCheckedProperty =
-            BindableProperty.Create(
-                nameof(IsChecked),
-                typeof(bool?),
-                typeof(LateralButton),
-                defaultValue: null,
-                defaultBindingMode: BindingMode.TwoWay,
-                propertyChanged: (BindableObject bindable, object oldValue, object newValue) =>
-                {
-                    (bindable as LateralButton)?.IsChecked = (bool?)newValue;
-                });
-#endif
-
         public string Status => ButtonImpl.Status;
-        public bool? IsChecked
-        {
-            get => ButtonImpl.IsChecked;
-            set => ButtonImpl.IsChecked = value;
-        }
 
 #if DEBUG
         [Canonical("MAUI ONLY: Override the MAUI native property change stream. Request native authority")]
