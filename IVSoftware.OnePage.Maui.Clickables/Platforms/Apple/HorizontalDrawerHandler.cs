@@ -90,7 +90,8 @@ internal sealed class AppleDrawerView : UIView, IHorizontalDrawerMotion
         var width = Math.Min(320, Bounds.Width * .8);
         _pane.Bounds = new CGRect(0, 0, width, Bounds.Height);
         _pane.Center = new CGPoint(_edge == MenuDrawerEdge.Right ? Bounds.Width - width / 2 : width / 2, Bounds.Height / 2);
-        if (_animator is null) _pane.Transform = Offset(_open);
+        _pane.Transform = CGAffineTransform.MakeTranslation(0, 0);
+        if (_animator is null) _pane.Alpha = _open ? 1 : 0;
     }
 
     internal void ApplySurface()
@@ -106,9 +107,6 @@ internal sealed class AppleDrawerView : UIView, IHorizontalDrawerMotion
         SetNeedsLayout();
         Synchronize();
     }
-
-    private CGAffineTransform Offset(bool open)
-        => CGAffineTransform.MakeTranslation(open ? 0 : (_edge == MenuDrawerEdge.Right ? 1 : -1) * _pane.Bounds.Width, 0);
 
     public Task PresentAsync(bool presented, MenuDrawerEdge edge)
     {
@@ -149,10 +147,11 @@ internal sealed class AppleDrawerView : UIView, IHorizontalDrawerMotion
         _pane.Hidden = false;
         LayoutIfNeeded();
         var startOpen = _open;
-        if (interactive) _pane.Transform = Offset(startOpen);
+        _pane.Transform = CGAffineTransform.MakeTranslation(0, 0);
+        if (interactive) _pane.Alpha = startOpen ? 1 : 0;
         var animator = new UIViewPropertyAnimator(FlyoutDuration, UIViewAnimationCurve.EaseOut, () =>
         {
-            _pane.Transform = Offset(open);
+            _pane.Alpha = open ? 1 : 0;
             _shade.Alpha = open ? 1 : 0;
         });
         _animator = animator;

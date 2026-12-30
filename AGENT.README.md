@@ -1,5 +1,37 @@
 # Gabriel’s OnePage UI demo acceptance guide
 
+## Drawer crossfade policy
+
+The developer selected crossfades for every drawer transition, including opening,
+dismissal and menu replacement. Native gesture engines still recognize and settle
+edge input. Android projects their offset into opacity at a stationary pane; Apple
+scrubs opacity with its native animator. The shared overlay fades its surface and
+dimmer. Child handoffs retain the outgoing rows only as a temporary non-interactive
+visual layer; source controls are never duplicated, and each retained view has one
+visual owner.
+
+Desired presentation is independent of animation progress. A new request may
+supersede a closing presentation, settling the superseded completion normally.
+Presentation IDs and transition revisions prevent old completion callbacks from
+settling a newer presentation. Declared `IOnePageMenuItemWithChildren` entries keep
+the presentation open on release. Their commands present the child directly in the
+same session: the parent fades in place over 110 ms while the child travels the full
+panel extent from the declared edge over 300 ms with CubicOut easing. The child's
+opacity rises over 200 ms with CubicInOut easing. The panel and shield remain in place.
+Both content layers reject input during the handoff without changing enabled-state
+appearance; panel-water taps are ignored until it settles. The outgoing layer is then
+cleared. Cancellation settles the current content and removes obsolete rows.
+Leaves still dismiss. A command that deliberately closes
+and reopens a different drawer can await the captured close. Completion follows the captured
+closing operation and presentation ID, without re-testing the current IsPresented
+projection. IsPresented changes at request time; the awaiter settles at completion.
+Card glyph and chevron slots are reserved before native handlers exist. Caption
+measurement is refreshed on load; an unavailable or zero native measurement keeps
+the caption column automatic rather than collapsing it on the first opening.
+Native side presentation must not depend on the hidden shared overlay having
+nonzero arranged dimensions. Runtime acceptance is recorded per platform below;
+this policy does not establish mobile runtime acceptance by itself.
+
 When asked to “run acceptance tests” on a list of demos, run only the named
 demos. Read this guide first. Preflight means inspect the sources, references
 and available evidence, then stop before building, launching or interacting.

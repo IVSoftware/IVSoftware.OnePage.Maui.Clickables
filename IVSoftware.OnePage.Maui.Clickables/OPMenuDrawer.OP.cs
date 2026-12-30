@@ -272,6 +272,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
                         RefreshMenuHighlight();
                         break;
                     case nameof(Edge):
+                        if (IsPresented) OnDrawerPresentationChanged();
+                        break;
                     case nameof(Width):
                     case nameof(Height):
                         QueueDrawerPresentation();

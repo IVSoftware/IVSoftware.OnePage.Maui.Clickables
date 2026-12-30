@@ -83,6 +83,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             _header.Add(_chevron);
             _header.AddWithSpan(_underscore, row: 1, column: 0, columnSpan: 3);
             _title.HandlerChanged += (_, _) => UpdateSiblingGeometry();
+            _title.Loaded += (_, _) => UpdateSiblingGeometry();
             _title.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName is nameof(Label.FontSize) or nameof(Label.FontFamily)
@@ -204,7 +205,20 @@ namespace IVSoftware.OnePage.Maui.Clickables
         /// </summary>
         private void UpdateSiblingGeometry()
         {
-            if (ItemContext is not { } context || _title.Handler?.MauiContext is not { } mauiContext) return;
+            if (ItemContext is not { } context) return;
+
+            // Reserve decoration slots before handlers or native font measurements exist.
+            var glyphSize = (_glyphImage as FontImageSource)?.Size ?? (_glyphImage is null ? 0 : 22);
+            _glyph.IsVisible = _glyphImage is not null;
+            _glyph.WidthRequest = _glyph.HeightRequest = glyphSize;
+            var glyphSlot = glyphSize > 0 ? glyphSize + (_button?.ContentLayout.Spacing ?? 12) : 0;
+            var chevronSlot = _chevron.IsVisible ? ChevronWidth + ChevronSpacing : 0;
+            var right = context.Edge == MenuDrawerEdge.Right;
+            _header.ColumnDefinitions[0].Width = new GridLength(right ? chevronSlot : glyphSlot);
+            _header.ColumnDefinitions[2].Width = new GridLength(right ? glyphSlot : chevronSlot);
+            _header.ColumnDefinitions[1].Width = GridLength.Auto;
+            _header.WidthRequest = -1;
+            if (_title.Handler?.MauiContext is not { } mauiContext) return;
 
             _captionMeasure.FontSize = _title.FontSize;
             _captionMeasure.FontFamily = _title.FontFamily;
@@ -230,15 +244,8 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     .Measure(double.PositiveInfinity, double.PositiveInfinity).Width);
             }
             var captionWidth = Math.Ceiling(width);
-            var glyphSize = (_glyphImage as FontImageSource)?.Size ?? (_glyphImage is null ? 0 : 22);
-            _glyph.IsVisible = _glyphImage is not null;
-            _glyph.WidthRequest = _glyph.HeightRequest = glyphSize;
-            var glyphSlot = glyphSize > 0 ? glyphSize + (_button?.ContentLayout.Spacing ?? 12) : 0;
-            var chevronSlot = _chevron.IsVisible ? ChevronWidth + ChevronSpacing : 0;
-            var right = context.Edge == MenuDrawerEdge.Right;
-            _header.ColumnDefinitions[0].Width = new GridLength(right ? chevronSlot : glyphSlot);
+            if (!double.IsFinite(captionWidth) || captionWidth <= 0) return;
             _header.ColumnDefinitions[1].Width = new GridLength(captionWidth);
-            _header.ColumnDefinitions[2].Width = new GridLength(right ? glyphSlot : chevronSlot);
             _header.WidthRequest = glyphSlot + captionWidth + chevronSlot;
         }
     }

@@ -149,19 +149,32 @@ namespace IVSoftware.OnePage.Maui.Clickables
         public Type? this[MenuDrawerEdge key] => ((IReadOnlyDictionary<MenuDrawerEdge, Type?>)PortableContext)[key];
 
         private readonly VerticalStackLayout _items = new() { Spacing = 4 };
+        private readonly VerticalStackLayout _outgoingItems = new()
+        {
+            Spacing = 4,
+            IsVisible = false,
+            InputTransparent = true,
+            CascadeInputTransparent = true,
+        };
+        private readonly Grid _menuLayers = new() { IsClippedToBounds = true };
         private int _transition;
         private bool _presentationQueued;
-        private bool _animateFromEdge = true;
+        private int _menuRevision;
+        private bool _menuChanging;
+        private MenuDrawerEdge? _renderedEdge;
         private double _panelWidth;
         private double _panelHeight;
 
         /// <summary>
-        /// Retains the dimmer, sliding surface, and projected item controls for this drawer lifetime.
+        /// Retains the dimmer, fading surface, and projected item controls for this drawer lifetime.
         /// </summary>
         private void InitializeDrawerPresentation()
         {
             _surface.SetAppThemeColor(BackgroundColorProperty, Colors.White, Color.FromArgb("#1E1E1E"));
-            _surface.Add(new ScrollView { Content = _items });
+            _menuLayers.Add(_outgoingItems);
+            _menuLayers.Add(_items);
+            _surface.Add(new ScrollView { Content = _menuLayers });
+            _surface.Opacity = 0;
             SemanticProperties.SetDescription(_surface, "Menu");
             SemanticProperties.SetDescription(_dimmer, "Dismiss menu");
             var dismiss = new TapGestureRecognizer();
@@ -170,7 +183,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
             var water = new TapGestureRecognizer();
             water.Tapped += (_, e) =>
             {
-                if (IsPresented && e.GetPosition(_items) is { } point &&
+                if (IsPresented && !_menuChanging && e.GetPosition(_items) is { } point &&
                     !_items.Children.OfType<View>().Any(item => item.IsVisible && item.Bounds.Contains(point)))
                 {
                     TryDismiss();
@@ -248,37 +261,92 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         private void RenderDrawerButtons()
         {
-            _items.Children.Clear();
-            foreach (var peer in Buttons)
+            var buttons = Buttons.ToArray();
+            var edge = Edge;
+            var revision = ++_menuRevision;
+            _items.CancelAnimations();
+            _outgoingItems.CancelAnimations();
+            _outgoingItems.Children.Clear();
+            _outgoingItems.IsVisible = false;
+            _menuChanging = IsPresented && _surface.IsVisible && _items.Children.Count > 0 && _renderedEdge == edge;
+            if (_menuChanging)
             {
-                if (peer.PlatformContext is not Button button)
-                {
-                    this.ThrowHard<InvalidOperationException>("The menu button factory must supply a native MAUI Button.");
-                    return;
-                }
-                if (button is IVSoftware.OnePage.Maui.Clickables.OPButton opButton)
-                {
-                    opButton.SetMenuCaption(OPMenuDrawerImpl.GetItemText(peer.OnePageId));
-                }
-                else
-                {
-                    button.Text = OPMenuDrawerImpl.GetItemText(peer.OnePageId);
-                }
-                button.FontSize = 18;
-                button.Padding = new Thickness(16, 8);
-                button.HeightRequest = 48;
-                button.HorizontalOptions = LayoutOptions.Fill;
-                if (button.AutomationId is null)
-                {
-                    button.AutomationId = "MenuDrawer.Item." + peer.OnePageId;
-                    var itemEdge = Edge;
-                    button.HandlerChanged += (_, _) => ApplyItemAlignment(button, itemEdge);
-                }
-                ApplyItemAlignment(button, Edge);
-                _items.Add(GetDrawerItemView(peer, button));
+                // Retain outgoing controls solely as a non-interactive visual layer.
+                _outgoingItems.Opacity = _items.Opacity;
+                _outgoingItems.TranslationX = _items.TranslationX;
+                _outgoingItems.TranslationY = _items.TranslationY;
+                var outgoing = _items.Children.ToArray();
+                _items.Children.Clear();
+                foreach (var item in outgoing) _outgoingItems.Add(item);
+                _outgoingItems.IsVisible = true;
+                _items.InputTransparent = true;
+                _items.Opacity = 0;
+                var distance = Edge is MenuDrawerEdge.Left or MenuDrawerEdge.Right
+                    ? Math.Max(_surface.Width, _panelWidth) : Math.Max(_surface.Height, _panelHeight);
+                _items.TranslationX = edge == MenuDrawerEdge.Left ? -distance : edge == MenuDrawerEdge.Right ? distance : 0;
+                _items.TranslationY = edge == MenuDrawerEdge.Top ? -distance : edge == MenuDrawerEdge.Bottom ? distance : 0;
+                localPopulate();
+                SizeDrawerSurface();
+                _ = localReplaceAsync();
             }
-            _animateFromEdge = true;
-            QueueDrawerPresentation();
+            else
+            {
+                localPopulate();
+                _items.Opacity = 1;
+                _items.TranslationX = _items.TranslationY = 0;
+                _items.InputTransparent = false;
+                QueueDrawerPresentation();
+            }
+
+            #region L o c a l F x
+            void localPopulate()
+            {
+                _items.Children.Clear();
+                foreach (var peer in buttons)
+                {
+                    if (peer.PlatformContext is not Button button)
+                    {
+                        this.ThrowHard<InvalidOperationException>("The menu button factory must supply a native MAUI Button.");
+                        return;
+                    }
+                    if (button is IVSoftware.OnePage.Maui.Clickables.OPButton opButton)
+                        opButton.SetMenuCaption(OPMenuDrawerImpl.GetItemText(peer.OnePageId));
+                    else
+                        button.Text = OPMenuDrawerImpl.GetItemText(peer.OnePageId);
+                    button.FontSize = 18;
+                    button.Padding = new Thickness(16, 8);
+                    button.HeightRequest = 48;
+                    button.HorizontalOptions = LayoutOptions.Fill;
+                    if (button.AutomationId is null)
+                    {
+                        button.AutomationId = "MenuDrawer.Item." + peer.OnePageId;
+                        button.HandlerChanged += (_, _) => ApplyItemAlignment(button, edge);
+                    }
+                    ApplyItemAlignment(button, edge);
+                    var view = GetDrawerItemView(peer, button);
+                    // A retained view has one owner even when configurations share an item.
+                    if (view.Parent is Layout previous) previous.Children.Remove(view);
+                    _items.Add(view);
+                }
+                _renderedEdge = edge;
+            }
+
+            async Task localReplaceAsync()
+            {
+                // Parent fades in place while the child travels fully in from its declared edge.
+                // The panel, dimmer and portable presentation remain unchanged throughout.
+                await Task.WhenAll(
+                    _outgoingItems.FadeToAsync(0, 110, Easing.CubicOut),
+                    _items.TranslateToAsync(0, 0, 300, Easing.CubicOut),
+                    _items.FadeToAsync(1, 200, Easing.CubicInOut));
+                if (revision != _menuRevision) return;
+                _outgoingItems.IsVisible = false;
+                _outgoingItems.Children.Clear();
+                _menuChanging = false;
+                _items.InputTransparent = false;
+                SizeDrawerSurface();
+            }
+            #endregion L o c a l F x
         }
 
         private void OnDrawerPresentationChanged()
@@ -301,23 +369,25 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 if (!_surface.IsVisible || _horizontal?.Motion is not null && Edge is MenuDrawerEdge.Left or MenuDrawerEdge.Right)
                     _dimmer.Opacity = 0;
                 _dimmer.IsVisible = true;
-                _animateFromEdge = true;
                 QueueDrawerPresentation();
             }
             else
             {
+                // Settle a pending replacement before closing; it must not revive obsolete content.
+                if (_menuChanging) RenderDrawerButtons();
                 _ = AnimateDrawerAsync(false);
             }
         }
 
         private void QueueDrawerPresentation()
         {
-            if (!IsPresented || _presentationQueued) return;
+            if (!IsPresented || _presentationQueued || _menuChanging) return;
             _presentationQueued = true;
             Dispatcher.Dispatch(() =>
             {
                 _presentationQueued = false;
-                if (IsPresented && Width > 0 && Height > 0)
+                if (IsPresented && !_menuChanging && ((_horizontal?.Motion is not null &&
+                    Edge is MenuDrawerEdge.Left or MenuDrawerEdge.Right) || Width > 0 && Height > 0))
                     _ = AnimateDrawerAsync(true);
             });
         }
@@ -373,9 +443,10 @@ namespace IVSoftware.OnePage.Maui.Clickables
             if (_horizontal?.Motion is { } native && Edge is MenuDrawerEdge.Left or MenuDrawerEdge.Right)
             {
                 SizeDrawerSurface();
+                _surface.Opacity = 1;
                 _dimmer.IsVisible = true;
                 await native.PresentAsync(opening, Edge);
-                if (revision == _transition && !IsPresented)
+                if (revision == _transition && !opening)
                 {
                     _dimmer.IsVisible = false;
                     TryCompletePresentation(presentationId);
@@ -391,21 +462,14 @@ namespace IVSoftware.OnePage.Maui.Clickables
                 return;
             }
             SizeDrawerSurface();
-            var x = Edge == MenuDrawerEdge.Left ? -_panelWidth
-                : Edge == MenuDrawerEdge.Right ? _panelWidth : 0;
-            var y = Edge == MenuDrawerEdge.Top ? -_panelHeight
-                : Edge == MenuDrawerEdge.Bottom ? _panelHeight : 0;
-            if (opening && _animateFromEdge)
-            {
-                _surface.TranslationX = x;
-                _surface.TranslationY = y;
-                _animateFromEdge = false;
-            }
+            if (!_surface.IsVisible) _surface.Opacity = 0;
+            _surface.TranslationX = _surface.TranslationY = 0;
             _surface.IsVisible = true;
-            await _surface.TranslateToAsync(opening ? 0 : x, opening ? 0 : y, 220,
-                opening ? Easing.CubicOut : Easing.CubicIn);
+            await Task.WhenAll(
+                _surface.FadeToAsync(opening ? 1 : 0, 220, Easing.CubicInOut),
+                _dimmer.FadeToAsync(opening ? 1 : 0, 220, Easing.CubicInOut));
             if (revision != _transition) return;
-            if (!opening && !IsPresented)
+            if (!opening)
             {
                 _surface.IsVisible = false;
                 base.IsVisible = RetainClosedOverlay;

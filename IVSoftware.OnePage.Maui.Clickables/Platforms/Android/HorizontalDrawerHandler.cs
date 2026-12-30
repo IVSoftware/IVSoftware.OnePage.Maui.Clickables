@@ -10,7 +10,7 @@ using AView = Android.Views.View;
 namespace IVSoftware.OnePage.Maui.Clickables;
 
 /// <summary>
-/// Native DrawerLayout owns admission, capture, pointer tracking, and stock settling for both sides.
+/// Native DrawerLayout owns gesture admission and settling; its offset drives a stationary crossfade.
 /// </summary>
 public sealed class AndroidDrawerHost : ContentViewGroup, IHorizontalDrawerMotion
 {
@@ -23,6 +23,7 @@ public sealed class AndroidDrawerHost : ContentViewGroup, IHorizontalDrawerMotio
     private TaskCompletionSource<bool>? _completion;
     private MenuDrawerEdge _edge;
     private bool _asking, _nativeInitiated, _commandedClose, _disconnected;
+    private float _leftProgress, _rightProgress;
 
     internal AndroidDrawerHost(Context context, HorizontalDrawerView view, IMauiContext mauiContext) : base(context)
     {
@@ -33,6 +34,7 @@ public sealed class AndroidDrawerHost : ContentViewGroup, IHorizontalDrawerMotio
         _engine.SetScrimColor(Android.Graphics.Color.Argb(107, 0, 0, 0));
         _left = new FrameLayout(context);
         _right = new FrameLayout(context);
+        _left.Alpha = _right.Alpha = 0;
         _engine.AddView(_left, new DrawerLayout.LayoutParams(1, LayoutParams.MatchParent, (int)GravityFlags.Left));
         _engine.AddView(_right, new DrawerLayout.LayoutParams(1, LayoutParams.MatchParent, (int)GravityFlags.Right));
         _engine.AddDrawerListener(new DrawerEvents(this));
@@ -101,6 +103,8 @@ public sealed class AndroidDrawerHost : ContentViewGroup, IHorizontalDrawerMotio
                 0, 0, (right - left) / density, (bottom - top) / density));
         }
         _engine.Layout(0, 0, right - left, bottom - top);
+        ApplyCrossfade(_left, _leftProgress);
+        ApplyCrossfade(_right, _rightProgress);
     }
 
     internal void ApplySurface()
@@ -162,6 +166,12 @@ public sealed class AndroidDrawerHost : ContentViewGroup, IHorizontalDrawerMotio
 
     private void OnSlide(AView? pane, float offset)
     {
+        if (pane is not null)
+        {
+            if (ReferenceEquals(pane, _right)) _rightProgress = offset;
+            else _leftProgress = offset;
+            ApplyCrossfade(pane, offset);
+        }
         if (_disconnected || offset <= 0 || _view.Owner.IsPresented || _commandedClose || _asking) return;
         _edge = EdgeOf(pane);
         _nativeInitiated = true;
@@ -175,6 +185,16 @@ public sealed class AndroidDrawerHost : ContentViewGroup, IHorizontalDrawerMotio
             }
         }
         finally { _asking = false; }
+    }
+
+    /// <summary>
+    /// Keeps the pane at its admitted edge while native gesture progress controls opacity.
+    /// </summary>
+    private void ApplyCrossfade(AView pane, float progress)
+    {
+        var targetLeft = ReferenceEquals(pane, _right) ? _engine.Width - pane.Width : 0;
+        pane.TranslationX = targetLeft - pane.Left;
+        pane.Alpha = Math.Clamp(progress, 0, 1);
     }
 
     private void OnOpened(AView? pane)
@@ -200,7 +220,8 @@ public sealed class AndroidDrawerHost : ContentViewGroup, IHorizontalDrawerMotio
     {
         var pane = Pane(_edge);
         if (!_engine.IsDrawerVisible(pane)) return false;
-        return x >= pane.Left && x < pane.Right && y >= pane.Top && y < pane.Bottom;
+        var left = pane.Left + pane.TranslationX;
+        return x >= left && x < left + pane.Width && y >= pane.Top && y < pane.Bottom;
     }
 
     private void TapWater(MotionEvent e)
