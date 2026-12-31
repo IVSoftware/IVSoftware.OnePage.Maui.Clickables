@@ -75,9 +75,9 @@ namespace IVSoftware.OnePage.Maui.Clickables
             AutomationId = _hasChildren ? "MenuDrawer.ParentCard" : "MenuDrawer.ItemCard";
             _chevron.IsVisible = _underscore.IsVisible = _hasChildren;
             if (!_hasChildren) _header.RowSpacing = 0;
-            _title.SetAppThemeColor(Label.TextColorProperty, Color.FromArgb("#173F49"), Color.FromArgb("#E5F3F3"));
-            _chevron.SetAppThemeColor(Label.TextColorProperty, Color.FromArgb("#173F49"), Color.FromArgb("#E5F3F3"));
-            _underscore.SetAppThemeColor(BoxView.ColorProperty, Color.FromArgb("#527A80"), Color.FromArgb("#94B6BB"));
+            _title.SetDynamicResource(StyleProperty, "OPMenuCardTitleStyle");
+            _chevron.SetDynamicResource(StyleProperty, "OPMenuCardTitleStyle");
+            _underscore.SetDynamicResource(StyleProperty, "OPMenuCardRuleStyle");
             _header.Add(_glyph);
             _header.Add(_title);
             _header.Add(_chevron);
@@ -115,9 +115,7 @@ namespace IVSoftware.OnePage.Maui.Clickables
         {
             if (_highlighted == highlighted) return;
             _highlighted = highlighted;
-            _border.SetAppThemeColor(BackgroundColorProperty,
-                Color.FromArgb(highlighted ? "#CDEAFF" : "#EEF5F5"),
-                Color.FromArgb(highlighted ? "#225C79" : "#10343E"));
+            _border.SetDynamicResource(StyleProperty, highlighted ? "OPMenuCardHighlightedStyle" : "OPMenuCardStyle");
         }
 
         protected override void OnItemContextChanged(MenuDrawerItemContext context)

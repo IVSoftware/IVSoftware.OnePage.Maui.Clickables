@@ -5,23 +5,46 @@
                     xmlns:portable="clr-namespace:IVSoftware.OnePage.Portable.Interface.Clickables;assembly=IVSoftware.OnePage.Portable.Interface"
                     x:Class="IVSoftware.OnePage.Maui.Clickables.ClickableStyles">
     <!-- Override these keys in app, page or stack resources without replacing controls. -->
-    <Color x:Key="OPHorizontalStackBackgroundLight">#D4E5E1</Color>
-    <Color x:Key="OPHorizontalStackBackgroundDark">#315C65</Color>
+    <Color x:Key="OPHorizontalStackBackgroundLight">#F2F2F2</Color>
+    <Color x:Key="OPHorizontalStackBackgroundDark">#242424</Color>
     <x:Double x:Key="OPStackTopRuleThickness">1</x:Double>
     <x:Double x:Key="OPVerticalStackTopPadding">8</x:Double>
     <Color x:Key="OPVerticalStackBackgroundLight">White</Color>
     <Color x:Key="OPVerticalStackBackgroundDark">#1E1E1E</Color>
-    <Color x:Key="OPVerticalButtonBackgroundLight">#DBEEEA</Color>
-    <Color x:Key="OPVerticalButtonBackgroundDark">#124752</Color>
-    <Color x:Key="OPVerticalButtonBorderLight">#A9CECA</Color>
-    <Color x:Key="OPVerticalButtonBorderDark">#4A777E</Color>
-    <Color x:Key="OPVerticalButtonTextLight">#173F49</Color>
-    <Color x:Key="OPVerticalButtonTextDark">#E5F3F3</Color>
-    <Color x:Key="OPVerticalLinkTextLight">#12343D</Color>
-    <Color x:Key="OPVerticalLinkTextDark">#9AB6BF</Color>
+    <Color x:Key="OPVerticalButtonBackgroundLight">#EFEFEF</Color>
+    <Color x:Key="OPVerticalButtonBackgroundDark">#2C2C2C</Color>
+    <Color x:Key="OPVerticalButtonBorderLight">#CCCCCC</Color>
+    <Color x:Key="OPVerticalButtonBorderDark">#555555</Color>
+    <Color x:Key="OPVerticalButtonTextLight">#202020</Color>
+    <Color x:Key="OPVerticalButtonTextDark">#EEEEEE</Color>
+    <Color x:Key="OPVerticalLinkTextLight">#202020</Color>
+    <Color x:Key="OPVerticalLinkTextDark">#E0E0E0</Color>
     <x:Double x:Key="OPVerticalButtonBorderWidth">1</x:Double>
     <x:Double x:Key="OPVerticalButtonMinimumWidth">120</x:Double>
     <x:Int32 x:Key="OPStackCaptionCornerRadius">5</x:Int32>
+    <Color x:Key="OPNavSearchBarTitleLight">#202020</Color>
+    <Color x:Key="OPNavSearchBarTitleDark">#E0E0E0</Color>
+    <Color x:Key="OPTextLight">#202020</Color>
+    <Color x:Key="OPTextDark">#EEEEEE</Color>
+    <Color x:Key="OPMenuBackgroundLight">#F2F2F2</Color>
+    <Color x:Key="OPMenuBackgroundDark">#242424</Color>
+    <Color x:Key="OPMenuHighlightLight">#DEDEDE</Color>
+    <Color x:Key="OPMenuHighlightDark">#3C3C3C</Color>
+
+    <Style x:Key="OPMenuCardTitleStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={DynamicResource OPTextLight}, Dark={DynamicResource OPTextDark}}" />
+    </Style>
+    <Color x:Key="OPMenuRuleLight">#606060</Color>
+    <Color x:Key="OPMenuRuleDark">#B8B8B8</Color>
+    <Style x:Key="OPMenuCardRuleStyle" TargetType="BoxView">
+        <Setter Property="Color" Value="{AppThemeBinding Light={DynamicResource OPMenuRuleLight}, Dark={DynamicResource OPMenuRuleDark}}" />
+    </Style>
+    <Style x:Key="OPMenuCardStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource OPMenuBackgroundLight}, Dark={DynamicResource OPMenuBackgroundDark}}" />
+    </Style>
+    <Style x:Key="OPMenuCardHighlightedStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource OPMenuHighlightLight}, Dark={DynamicResource OPMenuHighlightDark}}" />
+    </Style>
 
     <!-- Windows supplies pointer feedback through this shared appearance-only base. -->
     <Style x:Key="OPStackHoverStyle" TargetType="Button" />
@@ -42,7 +65,7 @@
     <Style x:Key="OPButtonStyle" TargetType="local:OPButton"
            BaseResourceKey="OPStackHoverStyle">
         <Setter Property="BackgroundColor" Value="Transparent" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light=#12343D, Dark=#9AB6BF}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={DynamicResource OPNavSearchBarTitleLight}, Dark={DynamicResource OPNavSearchBarTitleDark}}" />
         <Setter Property="FontSize" Value="22" />
         <Setter Property="BorderWidth" Value="0" />
         <Setter Property="Padding" Value="0" />
