@@ -107,6 +107,12 @@
                                         <Setter Property="BorderColor" Value="{AppThemeBinding Light=#378276, Dark=#79BAB3}" />
                                     </VisualState.Setters>
                                 </VisualState>
+                                <VisualState Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter TargetName="ButtonSurface" Property="Grid.BackgroundColor" Value="{AppThemeBinding Light=#A8DED5, Dark=#00616B}" />
+                                        <Setter Property="BorderColor" Value="{AppThemeBinding Light=#00616B, Dark=#71F4FF}" />
+                                    </VisualState.Setters>
+                                </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
                     </local:LateralButton>

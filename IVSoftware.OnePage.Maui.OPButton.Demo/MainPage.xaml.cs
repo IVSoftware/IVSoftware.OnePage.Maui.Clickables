@@ -23,6 +23,10 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
             };
             PaddingSlider.ValueChanged += (_, args) =>
                 BindingContext.GlyphAutoPaddingCommand.Execute(args.NewValue);
+#if DEBUG
+            if (Environment.GetEnvironmentVariable("ONEPAGE_VERIFY_QUEUED_CLICK") == "1")
+                VerifyQueuedClick();
+#endif
         }
 
         new MainPageBindingContext BindingContext => (MainPageBindingContext)base.BindingContext;

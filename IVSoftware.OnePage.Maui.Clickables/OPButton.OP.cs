@@ -187,9 +187,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
                     case nameof(EffectiveGlyph):
                         OnGlyphChanged(EventArgs.Empty);
                         break;
-                    case nameof(OPButtonImpl.IsRadioBusy):
-                        RefreshIsEnabledProperty();
-                        break;
                     case nameof(Command):
                         OnCommandChanged(EventArgs.Empty);
                         break;

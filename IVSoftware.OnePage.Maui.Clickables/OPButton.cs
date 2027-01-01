@@ -52,9 +52,6 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         public bool IsLongPress => PortableContext.IsLongPress;
 
-        protected override bool IsEnabledCore =>
-            base.IsEnabledCore && PortableContext is not OPButtonImpl { IsRadioBusy: true };
-
         public static readonly BindableProperty BehaviorProperty = BindableProperty.Create(
             nameof(Behavior), typeof(OnePageButtonBehavior), typeof(OPButton), OnePageButtonBehavior.Momentary);
         public OnePageButtonBehavior Behavior { get => PortableContext.Behavior; set => PortableContext.Behavior = value; }
@@ -178,31 +175,19 @@ namespace IVSoftware.OnePage.Maui.Clickables
             base.Pressed += (sender, nativeArgs) =>
             {
                 var e = new ClickableEventArgs(sender, nativeArgs, ClickableEventType.Pressed);
-                PerformClickableEvent(this, e);
-                if (e.CanExecuteDefault)
-                {
-                    ExecutePressedCommand(sender, e);
-                }
+                DispatchInput(this, e, () => ExecutePressedCommand(sender, e));
             };
 
             base.Clicked += (sender, nativeArgs) =>
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Clicked);
-                PerformClickableEvent(this, e);
-                if (e.CanExecuteDefault)
-                {
-                    ExecuteClickedCommand(sender, e);
-                }
+                DispatchInput(this, e, () => ExecuteClickedCommand(sender, e));
             };
 
             base.Released += (sender, nativeArgs) =>
             {
                 var e = new ClickableEventArgs(nativeArgs, ClickableEventType.Released);
-                PerformClickableEvent(this, e);
-                if (e.CanExecuteDefault)
-                {
-                    ExecuteReleasedCommand(sender, e);
-                }
+                DispatchInput(this, e, () => ExecuteReleasedCommand(sender, e));
             };
 
         }
@@ -466,9 +451,32 @@ namespace IVSoftware.OnePage.Maui.Clickables
 
         public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
-            ((IOnePageClickable)PortableContext).PerformClickableEvent(sender, e);
-            if (e.EventType == ClickableEventType.LongPressed && e.CanExecuteDefault)
-                ExecuteLongPressedCommand(this, e);
+            if (e.EventType == ClickableEventType.LongPressed)
+                DispatchInput(sender, e, () => ExecuteLongPressedCommand(this, e));
+            else
+                PortableContext.PerformClickableEvent(sender, e);
+        }
+
+        private async void DispatchInput(IOnePageClickable sender, ClickableEventArgs e, Action executeDefault)
+        {
+            try
+            {
+                if (PortableContext is OPClickableImpl owner)
+                {
+                    owner.PerformClickableEvent(sender, e, executeDefault);
+                    await e;
+                }
+                else
+                {
+                    PortableContext.PerformClickableEvent(sender, e);
+                    await e;
+                    if (e.CanExecuteDefault) executeDefault();
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // A canceled walk has no native default action.
+            }
         }
 
         private sealed class NormalButtonValues
