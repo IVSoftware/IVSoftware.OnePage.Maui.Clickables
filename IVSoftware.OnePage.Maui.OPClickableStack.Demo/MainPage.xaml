@@ -47,7 +47,8 @@
                 TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
 
         <VerticalStackLayout Grid.Row="3" Spacing="0">
-            <Border Margin="16,4" Padding="12,6" StrokeThickness="0"
+            <Border IsVisible="{Binding IsSimulatorVisible}"
+                    Margin="16,4" Padding="12,6" StrokeThickness="0"
                     MaximumWidthRequest="480"
                     BackgroundColor="{AppThemeBinding Light=#DDF1EF, Dark=#103E47}">
                 <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
