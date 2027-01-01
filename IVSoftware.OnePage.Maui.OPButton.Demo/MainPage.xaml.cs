@@ -9,6 +9,18 @@ namespace IVSoftware.OnePage.Maui.OPButton.Demo
         public MainPage()
         {
             InitializeComponent();
+#if WINDOWS
+            // The raw release runs after MAUI leaves Pressed and before Status changes.
+            CounterBtn.Released += (_, _) =>
+            {
+                if (ButtonSurface.Handler is { PlatformView: Microsoft.UI.Xaml.FrameworkElement { IsLoaded: true } surface } handler)
+                {
+                    handler.UpdateValue(nameof(IView.Background));
+                    var visual = Microsoft.UI.Xaml.Hosting.ElementCompositionPreview.GetElementVisual(surface);
+                    _ = visual.Compositor.RequestCommitAsync();
+                }
+            };
+#endif
             BindingContext.InitializeComponent(
                 CounterBtn,
                 execute => new Command<ILateralButton>(execute),
