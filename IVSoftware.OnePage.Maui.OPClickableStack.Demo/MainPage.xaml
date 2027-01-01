@@ -46,13 +46,31 @@
                 Text="{Binding IconManifest}"
                 TextColor="{AppThemeBinding Light=#526C74, Dark=#A7C4CA}" />
 
-        <Label Grid.Row="3"
-               AutomationId="ClickResponse"
+        <VerticalStackLayout Grid.Row="3" Spacing="0">
+            <Border Margin="16,4" Padding="12,6" StrokeThickness="0"
+                    MaximumWidthRequest="480"
+                    BackgroundColor="{AppThemeBinding Light=#DDF1EF, Dark=#103E47}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="*,96" ColumnSpacing="8" RowDefinitions="Auto,Auto">
+                    <Label Text="Simulated item count" FontFamily="OpenSansSemibold" FontSize="14"
+                           TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+                    <Label Grid.Row="1" AutomationId="StackDemo.CountEvent"
+                           Text="{Binding CollectionEventSummary}" FontSize="13"
+                           TextColor="{AppThemeBinding Light=#296962, Dark=#90D9CB}" />
+                    <Entry Grid.Column="1" Grid.RowSpan="2" AutomationId="StackDemo.CountInput"
+                           SemanticProperties.Description="Simulated item count"
+                           Keyboard="Numeric" ReturnType="Done" Placeholder="0–10000"
+                           Text="{Binding CountText, Mode=TwoWay}"
+                           TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+                </Grid>
+            </Border>
+            <Label AutomationId="ClickResponse"
                Margin="16,8,16,18"
                Text="{Binding StatusLabelText}"
                HorizontalTextAlignment="Center"
                VerticalOptions="Center"
                TextColor="{AppThemeBinding Light=#42616A, Dark=#B9D5D9}" />
+        </VerticalStackLayout>
 
         <op:OPClickableStack
             Grid.Row="4"
