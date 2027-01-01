@@ -52,17 +52,39 @@
                     MaximumWidthRequest="480"
                     BackgroundColor="{AppThemeBinding Light=#DDF1EF, Dark=#103E47}">
                 <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
-                <Grid ColumnDefinitions="*,96" ColumnSpacing="8" RowDefinitions="Auto,Auto">
-                    <Label Text="Simulated item count" FontFamily="OpenSansSemibold" FontSize="14"
-                           TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
-                    <Label Grid.Row="1" AutomationId="StackDemo.CountEvent"
-                           Text="{Binding CollectionEventSummary}" FontSize="13"
-                           TextColor="{AppThemeBinding Light=#296962, Dark=#90D9CB}" />
-                    <Entry Grid.Column="1" Grid.RowSpan="2" AutomationId="StackDemo.CountInput"
-                           SemanticProperties.Description="Simulated item count"
-                           Keyboard="Numeric" ReturnType="Done" Placeholder="0–10000"
-                           Text="{Binding CountText, Mode=TwoWay}"
-                           TextColor="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+                <Grid ColumnDefinitions="*,96" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                    <Grid.Resources>
+                        <Style TargetType="Label">
+                            <Setter Property="FontSize" Value="13" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light=#296962, Dark=#90D9CB}" />
+                        </Style>
+                        <Style TargetType="Entry">
+                            <Setter Property="Keyboard" Value="Numeric" />
+                            <Setter Property="ReturnType" Value="Done" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light=#173F49, Dark=#E5F3F3}" />
+                        </Style>
+                    </Grid.Resources>
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="Simulated item count" FontFamily="OpenSansSemibold" FontSize="14" />
+                        <Label AutomationId="StackDemo.CountEvent" Text="{Binding CollectionEventSummary}" />
+                    </VerticalStackLayout>
+                    <Entry Grid.Column="1" AutomationId="StackDemo.CountInput"
+                           SemanticProperties.Description="Simulated item count" Placeholder="0–10000"
+                           Text="{Binding CountText, Mode=TwoWay}" />
+                    <VerticalStackLayout Grid.Row="1" VerticalOptions="Center">
+                        <Label Text="Selected" FontFamily="OpenSansSemibold" FontSize="14" />
+                        <Label AutomationId="StackDemo.SelectionEvent" Text="{Binding SelectionEventSummary}" />
+                    </VerticalStackLayout>
+                    <Entry Grid.Row="1" Grid.Column="1" AutomationId="StackDemo.SelectedInput"
+                           SemanticProperties.Description="Selected item count"
+                           Text="{Binding SelectedText, Mode=TwoWay}" />
+                    <VerticalStackLayout Grid.Row="2" VerticalOptions="Center">
+                        <Label Text="Checked" FontFamily="OpenSansSemibold" FontSize="14" />
+                        <Label AutomationId="StackDemo.CheckedEvent" Text="{Binding CheckedEventSummary}" />
+                    </VerticalStackLayout>
+                    <Entry Grid.Row="2" Grid.Column="1" AutomationId="StackDemo.CheckedInput"
+                           SemanticProperties.Description="Checked item count"
+                           Text="{Binding CheckedText, Mode=TwoWay}" />
                 </Grid>
             </Border>
             <Label AutomationId="ClickResponse"
